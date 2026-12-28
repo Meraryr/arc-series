@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Paper I: A Spectral Operator for Cross-Scale Regime Classification | Merary Rodríguez</title>
+  <meta name="description" content="Formal Operator Note (Paper I of The ARC Series) by Merary Rodríguez: Adaptive Regime Classifier A = G o S o R, constrained aqueous systems at T = 277.15 K, Propositions 1-7, inverse-square eigenfrequency scaling, and validation ledger.">
+  <meta name="author" content="Merary Rodríguez">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="A Spectral Operator for Cross-Scale Regime Classification (ARC Series, Paper I)">
+  <meta property="og:description" content="Formal Operator Note by Merary Rodríguez (Conceived May 2025; Validated and Published 2026). Composite spectral operator A = G o S o R, Propositions 1-7, and Zenodo DOI 10.5281/zenodo.19079394.">
+  <meta property="og:url" content="https://meraryr.github.io/arc-series/arc-operator/">
+  <meta property="og:image" content="https://meraryr.github.io/arc-series/assets/og/og-paper-i.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A Spectral Operator for Cross-Scale Regime Classification (ARC Series, Paper I)">
+  <meta name="twitter:description" content="Formal Operator Note by Merary Rodríguez. Disclosed equations, reproduced spectral landscape, interactive instruments, and Zenodo DOI 10.5281/zenodo.19079394.">
+  <meta name="twitter:image" content="https://meraryr.github.io/arc-series/assets/og/og-paper-i.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon-paper-i.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <!-- Self-hosted KaTeX (zero CDN failure risk) -->
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../assets/css/monograph.css">
+</head>
+<body>
+
+  <!-- Minimal 36px Top Reading HUD -->
+  <nav class="hud-bar" aria-label="Paper reading navigation">
+    <div class="hud-left">
+      <a class="hud-brand" href="../">
+        <span class="hud-brand-dot" aria-hidden="true"></span>
+        <span>ARC · I</span>
+      </a>
+      <span class="hud-sep" aria-hidden="true">/</span>
+      <span class="hud-section" id="hud-section">Abstract</span>
+    </div>
+    <div class="hud-right">
+      <button class="hud-nav-trigger" id="hud-nav-trigger" type="button" aria-expanded="false" aria-controls="series-drawer">Series</button>
+      <span class="hud-pct" id="hud-pct">0%</span>
+    </div>
+    <div class="hud-track" aria-hidden="true"><div class="hud-fill" id="hud-fill"></div></div>
+  </nav>
+
+  <!-- Shared Series Navigation Drawer -->
+  <aside class="series-drawer" id="series-drawer" aria-label="Series I papers">
+    <div class="drawer-label">Series I · Cross-Scale Regime Architecture</div>
+    <a class="drawer-link" href="../">
+      <span class="drawer-num">HUB</span>
+      <span class="drawer-title">Series Overview &amp; Citations</span>
+      <span class="drawer-status">Live</span>
+    </a>
+    <a class="drawer-link is-active" href="./">
+      <span class="drawer-num">I</span>
+      <span class="drawer-title">ARC Spectral Operator</span>
+      <span class="drawer-status">Reading</span>
+    </a>
+    <a class="drawer-link is-pending" href="https://zenodo.org/records/19631245" target="_blank" rel="noopener">
+      <span class="drawer-num">II</span>
+      <span class="drawer-title">Tripartite Constraint Architecture</span>
+      <span class="drawer-status">Zenodo</span>
+    </a>
+    <a class="drawer-link is-pending" href="https://zenodo.org/records/19663793" target="_blank" rel="noopener">
+      <span class="drawer-num">III</span>
+      <span class="drawer-title">Mitochondrial Spectral Encoding</span>
+      <span class="drawer-status">Zenodo</span>
+    </a>
+    <a class="drawer-link is-pending" href="https://zenodo.org/records/20128668" target="_blank" rel="noopener">
+      <span class="drawer-num">IV</span>
+      <span class="drawer-title">MAV Regime Architecture</span>
+      <span class="drawer-status">Zenodo</span>
+    </a>
+    <a class="drawer-link is-pending" href="https://zenodo.org/records/23021634" target="_blank" rel="noopener">
+      <span class="drawer-num">IV-B</span>
+      <span class="drawer-title">Cross-Scale Transition Dynamics</span>
+      <span class="drawer-status">Zenodo</span>
+    </a>
+  </aside>
+
+  <!-- Paper Header Band with Living Geometric Observatory before Abstract -->
+  <header class="hero-band" id="abstract" data-hud-label="Abstract">
+    <div class="page-shell hero-inner">
+      <p class="eyebrow">More Human Than Human · ARC Series · Paper I · Formal Operator Note v1.0</p>
+      <h1>A Spectral Operator for Cross-Scale Regime Classification</h1>
+      <p class="subtitle">ARC Framework: Adaptive Regime Classifier · \(\mathcal{A} = \mathcal{G} \circ \mathcal{S} \circ \mathcal{R}\)</p>
+
+      <div class="meta-strip">
+        <span class="meta-item">Author: <strong>Merary Rodríguez</strong></span>
+        <span class="meta-item">Timeline: <strong>Conceived May 2025 · Validated &amp; Published 2026</strong></span>
+        <a class="doi-badge" href="https://zenodo.org/records/19079394" target="_blank" rel="noopener">DOI: 10.5281/zenodo.19079394 &#8599;</a>
+      </div>
+
+      <!-- Living Geometric Operator Observatory (before Abstract) -->
+      <div class="hero-observatory" aria-label="Conceptual visualization of the three-stage ARC operator pipeline">
+        <div class="hero-observatory-head">
+          <span class="prov-badge is-conceptual"><span class="prov-glyph" aria-hidden="true"></span>CONCEPTUAL VISUALIZATION · OPERATOR ARCHITECTURE</span>
+          <span>
+            <span class="tag tag-free">FREE</span>
+            <span class="tag tag-threshold">THRESHOLD</span>
+            <span class="tag tag-bound">BOUND</span>
+          </span>
+        </div>
+        <canvas class="hero-observatory-canvas" id="hero-operator-canvas"></canvas>
+        <div class="hero-observatory-foot">
+          <span>System relationships (\(\mathcal{R}\)) &rarr; Orthogonal eigenstructure (\(\mathcal{S}\)) &rarr; Regime geometry (\(\mathcal{G}\))</span>
+          <span>Conceptual schematic (rings do not represent fixed radial regions; formal criteria in Eqs. 3&ndash;5)</span>
+        </div>
+      </div>
+
+      <div class="abstract-plate">
+        <div class="plate-kicker">
+          <span>Abstract</span>
+          <span class="tag tag-computed">Computational &amp; Theoretical</span>
+        </div>
+        <p>Many physical systems exhibit regime transitions that are difficult to classify consistently across scales. Here we introduce the Adaptive Regime Classifier (ARC), a composite spectral operator <button class="sym-def" type="button" data-sym-title="ARC Composite Operator" data-sym-desc="Deterministic three-stage operator mapping physical system state X via relation construction (R), self-adjoint spectral decomposition (S), and geometric regime classification (G) to Gamma in {FREE, BOUND, THRESHOLD}." data-sym-sec="Section 1 · Eq. (1)">\(\mathcal{A} = \mathcal{G} \circ \mathcal{S} \circ \mathcal{R}\)</button> that formalizes regime detection as a spectral classification problem. The operator maps physical system states to dynamical regimes through a deterministic spectral transformation, producing a stable real orthogonal eigenspectrum under bounded perturbation. Applied to constrained aqueous systems at <button class="sym-def" type="button" data-sym-title="Water Density Maximum (277.15 K)" data-sym-desc="3.98 C (277.15 K): IAPWS-95 measured constants give density 999.97 kg/m^3, sound speed 1421.6 m/s, and kinematic viscosity 1.567 x 10^-6 m^2/s." data-sym-sec="Section 2 · IAPWS-95 [7]">\(T = 277.15\text{ K}\)</button>, the operator consistently identifies a dominant resonance regime in the 40&ndash;50 Hz band across three independent dispersion models. The same operator structure predicts inverse-square eigenfrequency scaling consistent with scaling behavior observed in discrete spectral systems across physical scales, as formalized in Proposition 7. Results are computational and theoretical; experimental verification of the predicted resonance structure is required before physical interpretation.</p>
+      </div>
+
+      <div class="utility-strip" aria-label="Quick navigation and citation tools">
+        <a class="util-pill" href="#sec-1">Equations</a>
+        <a class="util-pill" href="#sec-3">Propositions 1&ndash;7</a>
+        <a class="util-pill" href="#sec-5">Validation Ledger</a>
+        <a class="util-pill" href="#sec-6">What Is Not Claimed</a>
+        <a class="util-pill" href="#sec-8">IP Notice</a>
+        <a class="util-pill" href="#references">References</a>
+        <button class="util-pill is-primary" type="button" data-bibtex-target="bibtex-paper-i">Copy BibTeX</button>
+        <a class="util-pill" href="https://zenodo.org/records/19079394" target="_blank" rel="noopener">Zenodo PDF &#8599;</a>
+      </div>
+
+      <pre id="bibtex-paper-i" hidden>@misc{rodriguez2026arc1,
+  author       = {Rodr{\'\i}guez, Merary},
+  title        = {A Spectral Operator for Cross-Scale Regime Classification},
+  year         = {2026},
+  note         = {ARC Framework (Conceived May 2025; Validated and Published 2026), Formal Operator Note v1.0},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.19079394},
+  url          = {https://zenodo.org/records/19079394}
+}</pre>
+    </div>
+  </header>
+
+  <!-- Main Technical Monograph Body + Desktop Left Section Rail -->
+  <div class="monograph-layout">
+    <aside class="toc-rail" aria-label="Section index">
+      <div class="toc-heading">Paper I Sections</div>
+      <ul class="toc-list">
+        <li><a href="#prop-summary">Proposition Summary</a></li>
+        <li><a href="#sec-1">1. Operator Definition</a></li>
+        <li><a href="#sec-2">2. Water Spectral Objective</a></li>
+        <li><a href="#sec-3">3. Propositions 1&ndash;7</a></li>
+        <li><a href="#sec-4">4. Operator Interpretation</a></li>
+        <li><a href="#sec-5">5. Validation Summary</a></li>
+        <li><a href="#sec-6">6. What Is Not Claimed</a></li>
+        <li><a href="#sec-7">7. Limitations</a></li>
+        <li><a href="#sec-8">8. IP Protection Notice</a></li>
+        <li><a href="#sec-9">9. Connection to Published Physics</a></li>
+        <li><a href="#sec-10">10. Water Coherence Support</a></li>
+        <li><a href="#references">References [1&ndash;10]</a></li>
+      </ul>
+    </aside>
+
+    <article class="paper-body">
+
+      <!-- Proposition Summary Overview Table -->
+      <section class="paper-section" id="prop-summary" data-hud-label="Proposition Summary">
+        <p class="eyebrow">At a Glance</p>
+        <h2>Proposition Summary</h2>
+        <div class="table-wrap">
+          <table class="sci-table">
+            <thead>
+              <tr>
+                <th>Prop.</th>
+                <th>Statement</th>
+                <th>Type</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">1</td><td>Deterministic mapping from system state to classified regime</td><td><span class="tag tag-published">Structural</span></td></tr>
+              <tr><td class="mono">2</td><td>Real orthogonal eigenspectrum; Rydberg-ladder compatibility</td><td><span class="tag tag-published">Structural</span></td></tr>
+              <tr><td class="mono">3</td><td>Perturbation stability via subspace angle metrics</td><td><span class="tag tag-computed">Computed</span></td></tr>
+              <tr><td class="mono">4</td><td>Structured spectral landscape under thermodynamic constraints</td><td><span class="tag tag-computed">Computed</span></td></tr>
+              <tr><td class="mono">5</td><td>Dominant regime in 25&ndash;50 Hz across three dispersion models</td><td><span class="tag tag-computed">Computed</span></td></tr>
+              <tr><td class="mono">6</td><td>Control frequencies converge to ~41 Hz attractor</td><td><span class="tag tag-computed">Computed</span></td></tr>
+              <tr><td class="mono">7</td><td>Cross-scale inverse-square eigenfrequency scaling law</td><td><span class="tag tag-derived">Derived</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 1: Operator Definition -->
+      <section class="paper-section" id="sec-1" data-hud-label="1. Operator Definition">
+        <h2><span class="sec-num">01</span>Operator Definition</h2>
+        <p>We define the ARC operator as a composite spectral operator:</p>
+
+        <div class="eq-plate">
+          <div class="eq-scroll">$$\mathcal{A} = \mathcal{G} \circ \mathcal{S} \circ \mathcal{R}$$</div>
+          <span class="eq-num">(1)</span>
+        </div>
+
+        <div class="eq-plate">
+          <div class="eq-scroll">$$X \xrightarrow{\;\mathcal{R}\;} M \xrightarrow{\;\mathcal{S}\;} (\lambda, V, C) \xrightarrow{\;\mathcal{G}\;} \Gamma$$</div>
+          <span class="eq-num">&nbsp;</span>
+        </div>
+
+        <p>The ARC operator formalizes regime detection as a spectral classification problem, decomposing the process into three stages: relation construction (\(\mathcal{R}\)), spectral decomposition (\(\mathcal{S}\)), and geometric regime classification (\(\mathcal{G}\)), forming a deterministic mapping from physical system state \(X\) to a classified spectral regime \(\Gamma\).</p>
+
+        <h3>1.1 Relation Construction Operator \(\mathcal{R}\)</h3>
+        <div class="eq-plate">
+          <div class="eq-scroll">$$\mathcal{R} : X \longrightarrow M, \qquad M \in \mathbb{R}^{n \times n}$$</div>
+          <span class="eq-num">&nbsp;</span>
+        </div>
+        <p>Maps the input system state \(X\) to a symmetric relation matrix \(M\) encoding pairwise structural relationships among system components. The matrix entries represent normalized relational quantities (such as spatial proximity, interaction strength, or phase coupling) derived from the system configuration. The matrix \(M\) therefore represents a structured interaction encoding of the physical system rather than an arbitrary numerical array. As a concrete example, in an aqueous system \(M\) could encode pairwise acoustic coupling strengths, coherence lengths, or phase relationships between structural domains; in a bioelectric system, it could encode gap-junction conductance or membrane potential correlations between cells. The specific construction procedure for each domain is proprietary and not disclosed, but the operator accepts any symmetric positive semi-definite matrix consistent with the self-adjoint requirement of \(\mathcal{S}\).</p>
+
+        <!-- V3 INSTRUMENT 1 (FIGURE 1): Single Disclosed 3x3 Example Carried Through R -> S -> G -->
+        <figure class="instrument-plate" id="fig-1">
+          <div class="figure-header">
+            <span class="prov-badge is-live" id="fig1-prov-badge"><span class="prov-glyph" aria-hidden="true"></span>LIVE CALCULATION · STAGE S · LIVE 3x3 SYMMETRIC JACOBI EIGENSOLVER</span>
+            <span class="figure-readout" id="fig1-regime-readout">&theta;(v&#8323;, v&#8323;&prime;) = 2.53&deg;</span>
+          </div>
+
+          <div class="controls-bar" style="margin-top:0;margin-bottom:12px;">
+            <div class="mode-tabs" role="tablist" aria-label="Step disclosed example through R, S, and G">
+              <button class="mode-tab" type="button" role="tab" data-fig1-tab="R" aria-selected="false">\(\mathcal{R}\) · Relations</button>
+              <button class="mode-tab" type="button" role="tab" data-fig1-tab="S" aria-selected="true">\(\mathcal{S}\) · Spectrum</button>
+              <button class="mode-tab" type="button" role="tab" data-fig1-tab="G" aria-selected="false">\(\mathcal{G}\) · Geometry</button>
+            </div>
+          </div>
+
+          <div class="plot-stage">
+            <div class="telemetry-strip" id="fig1-telemetry" aria-live="polite"></div>
+            <div class="dual-stage-pane">
+              <canvas class="plot-canvas is-orbit" id="fig1-regime-canvas" style="height:350px;" aria-label="Interactive three-stage ARC operator observatory with live 3x3 symmetric Jacobi eigensolver and conceptual stop-band mode field"></canvas>
+              <span class="canvas-hint" id="fig1-hint">Drag directly on sphere to orbit computed orthonormal eigenbasis</span>
+            </div>
+            <div class="stage-detail-box" id="fig1-stage-detail" aria-live="polite"></div>
+          </div>
+
+          <!-- Controls for Stages R and S (Real 3x3 Matrix Perturbation) -->
+          <div id="fig1-matrix-controls">
+            <div class="slider-row">
+              <label class="slider-label" for="fig1-perturb-slider">Symmetric perturbation &#8214;&delta;M&#8214;<sub>F</sub></label>
+              <input class="slider-input" id="fig1-perturb-slider" type="range" min="0" max="0.65" step="0.01" value="0.25">
+              <span class="slider-val" id="fig1-perturb-val">&#8214;&delta;M&#8214;<sub>F</sub> = 0.25</span>
+            </div>
+            <div class="controls-bar">
+              <div class="control-group">
+                <button class="ctrl-btn" id="fig1-pulse-btn" type="button">Pulse Symmetric Perturbation &delta;M</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls for Stage G (Conceptual Stop-Band Field, Eqs. 3-5) -->
+          <div id="fig1-field-controls" style="display:none;">
+            <div class="controls-bar">
+              <div class="control-group" role="group" aria-label="Regime presets">
+                <button class="ctrl-btn btn-bound" type="button" data-regime-preset="-0.75" aria-pressed="false">BOUND · A(&omega;) &lt; 0</button>
+                <button class="ctrl-btn" type="button" data-regime-preset="0" aria-pressed="true">THRESHOLD · A(&omega;) &approx; 0</button>
+                <button class="ctrl-btn btn-free" type="button" data-regime-preset="0.75" aria-pressed="false">FREE · A(&omega;) &gt; 0</button>
+              </div>
+            </div>
+            <div class="slider-row">
+              <label class="slider-label" for="fig1-a-slider">Spectral response A(&omega;)</label>
+              <input class="slider-input" id="fig1-a-slider" type="range" min="-1" max="1" step="0.01" value="0">
+              <span class="slider-val" id="fig1-a-val">A(&omega;) = +0.00</span>
+            </div>
+          </div>
+
+          <figcaption class="figure-caption">
+            <strong>Figure 1. ARC operator pipeline (\(\mathcal{A} = \mathcal{G} \circ \mathcal{S} \circ \mathcal{R}\)).</strong> Press \(\mathcal{R}\), \(\mathcal{S}\), and \(\mathcal{G}\) to trace a single disclosed 3&times;3 symmetric positive-definite example matrix \(M_0 + \delta M\) from pairwise couplings (\(\mathcal{R}\)) through a live iterative 3&times;3 symmetric Jacobi eigendecomposition (\(\mathcal{S}\)) computing ordered eigenvalues, off-diagonal orthogonality residual \(\max_{i \neq j}|v_i \cdot v_j|\), and principal subspace angle \(\theta = \arccos(|v_3 \cdot v_3'|)\), to an illustrative 2D stop-band animation (\(\mathcal{G}\)) representing Eqs. (3)&ndash;(5).
+            <div class="provenance-note">Stages R &amp; S: LIVE CALCULATION via iterative symmetric Jacobi sweeps on a disclosed 3&times;3 illustrative matrix (not the proprietary ARC construction). Stage G: CONCEPTUAL VISUALIZATION of Eqs. (3)&ndash;(5). Proprietary implementations of R and G remain undisclosed per Section 8.</div>
+          </figcaption>
+        </figure>
+
+        <h3>1.2 Spectral Decomposition Operator \(\mathcal{S}\)</h3>
+        <div class="eq-plate">
+          <div class="eq-scroll">$$\mathcal{S} : M \longrightarrow (\lambda, V, C)$$</div>
+          <span class="eq-num">&nbsp;</span>
+        </div>
+        <p>Here \(\lambda = (\lambda_1, \dots, \lambda_n)\) are eigenvalues, \(V = (v_1, \dots, v_n)\) are eigenvectors, and \(C\) are spectral coordinates derived from the decomposition. The matrix \(M\) is constructed such that \(M = M^\top\) (self-adjoint), which guarantees real eigenvalues and orthogonal eigenvectors:</p>
+        <div class="eq-plate">
+          <div class="eq-scroll">$$v_i \cdot v_j = 0 \quad (i \neq j), \qquad M = V \Lambda V^\top, \qquad \Lambda = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$$</div>
+          <span class="eq-num">&nbsp;</span>
+        </div>
+
+        <h3>1.3 Geometric Classification Operator \(\mathcal{G}\)</h3>
+        <div class="eq-plate">
+          <div class="eq-scroll">$$\mathcal{G} : (\lambda, V, C) \longrightarrow \Gamma \in \{\mathrm{FREE}, \mathrm{BOUND}, \mathrm{THRESHOLD}\}$$</div>
+          <span class="eq-num">&nbsp;</span>
+        </div>
+        <p>Maps the spectral representation to a classified geometric regime based on spectral stability criteria derived from the eigenstructure. Regimes correspond to the sign and magnitude structure of the spectral response function <button class="sym-def" type="button" data-sym-title="Spectral Response Function A(omega)" data-sym-desc="Constitutive profile term in 1/c^2(r) = A(omega) + C(omega)/r: negative values produce evanescent BOUND modes, positive values produce propagating FREE modes, and near-zero marks THRESHOLD." data-sym-sec="Sections 1.3, 1.6, 9 · Eqs. (3)-(5)">\(A(\omega)\)</button>, defined in Section 1.6:</p>
+
+        <div class="table-wrap">
+          <table class="sci-table">
+            <thead>
+              <tr><th>Regime</th><th>Condition</th><th>Physical Interpretation</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="tag tag-free">FREE</span></td><td class="mono">\(A(\omega) &gt; 0\)</td><td>Propagating modes; energy transmitted through medium</td></tr>
+              <tr><td><span class="tag tag-bound">BOUND</span></td><td class="mono">\(A(\omega) &lt; 0\)</td><td>Evanescent or localized modes; energy confined</td></tr>
+              <tr><td><span class="tag tag-threshold">THRESHOLD</span></td><td class="mono">\(A(\omega) \approx 0\)</td><td>Maximum perturbation sensitivity; transition state</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The classification procedure mapping spectral coordinates to these regimes is proprietary and not disclosed.</p>
+
+        <h3>1.4 Determinism</h3>
+        <p>For a fixed configuration, \(\mathcal{A}(X)\) is deterministic.</p>
+
+        <h3>1.5 Perturbation Stability</h3>
+        <p>The ARC operator includes perturbation testing under which small perturbations \(X \to X + \delta X\) produce bounded spectral changes, with stability evaluated using subspace angle metrics:</p>
+        <div class="eq-plate">
+          <div class="eq-scroll">$$\|\mathcal{A}(X + \delta X) - \mathcal{A}(X)\| \le K \|\delta X\|$$</div>
+          <span class="eq-num">&nbsp;</span>
+        </div>
+
+        <h3>1.6 Spectral Properties</h3>
+        <p>The spectral decomposition stage produces an ordered eigenvalue sequence. Under constitutive profile conditions consistent with White et al. <button class="cite-ref" type="button" data-ref="1">[1]</button>, the dominant eigenfrequency ladder takes the form:</p>
+
+        <div class="eq-plate">
+          <div class="eq-scroll">$$\omega_n = \frac{D}{a_0^2} \cdot \frac{1}{n^2}, \qquad n = 1, 2, 3, \dots$$</div>
+          <span class="eq-num">(2)</span>
+        </div>
+        <p>where <button class="sym-def" type="button" data-sym-title="Dispersion Constant D" data-sym-desc="Medium dispersion parameter (m^2/s) governing quadratic dispersion omega = D k^2. Under IAPWS-95 kinematic viscosity at 277.15 K, D = nu = 1.567 x 10^-6 m^2/s." data-sym-sec="Sections 1.6 & 2 · Eqs. (2), (6)">\(D\)</button> is the dispersion constant of the medium and <button class="sym-def" type="button" data-sym-title="Characteristic Structural Scale a_0" data-sym-desc="Characteristic physical length scale (m) of the medium, spanning nuclear radius (~10^-15 m) to Del Giudice aqueous coherence domains (10^-7 to 10^-4 m)." data-sym-sec="Sections 1.6, 3 & 9 · Eqs. (2), (8), (9)">\(a_0\)</button> is its characteristic structural scale. The constitutive profile produces a physically meaningful stop-band condition:</p>
+
+        <div class="eq-plate">
+          <div class="eq-scroll">$$A(\omega) &lt; 0 \implies \text{bound eigenstate (evanescent regime)}$$</div>
+          <span class="eq-num">(3)</span>
+        </div>
+        <div class="eq-plate">
+          <div class="eq-scroll">$$A(\omega) &gt; 0 \implies \text{free eigenstate (propagating regime)}$$</div>
+          <span class="eq-num">(4)</span>
+        </div>
+        <div class="eq-plate">
+          <div class="eq-scroll">$$A(\omega) \approx 0 \implies \text{threshold state (maximum sensitivity to perturbation)}$$</div>
+          <span class="eq-num">(5)</span>
+        </div>
+
+        <p>These conditions correspond directly to the BOUND, FREE, and THRESHOLD regime classifications produced by \(\mathcal{G}\). The dispersion crossover wavenumber (the scale below which the quadratic dispersion term dominates) is:</p>
+
+        <div class="eq-plate">
+          <div class="eq-scroll">$$k_{\mathrm{cross}} = \frac{c_L}{D}, \qquad f_{\mathrm{cross}} = \frac{c_L^2}{2\pi D}$$</div>
+          <span class="eq-num">(6)</span>
+        </div>
+        <p>where <button class="sym-def" type="button" data-sym-title="Longitudinal Wave Speed c_L" data-sym-desc="Measured IAPWS-95 speed of sound in liquid water at T = 277.15 K: c_L = 1421.6 m/s (verified within 0.003%)." data-sym-sec="Sections 1.6, 2 & 5 · Eq. (6)">\(c_L\)</button> is the longitudinal wave speed of the medium. At \(T = 277.15\text{ K}\) using IAPWS-95 measured constants (\(c_L = 1421.6\text{ m/s}\)), this crossover falls within the structural length scale range identified by Del Giudice et al. <button class="cite-ref" type="button" data-ref="3">[3]</button>.</p>
+
+        <!-- V3 INSTRUMENT 2 (EQS. 2 & 6): Reconciled omega vs f Dispersion Crossover Plane -->
+        <figure class="instrument-plate" id="calc-eq2-eq6">
+          <div class="figure-header">
+            <span class="prov-badge is-live"><span class="prov-glyph" aria-hidden="true"></span>LIVE CALCULATION · DISPERSION CROSSOVER &amp; RYDBERG LADDER (EQS. 2, 6)</span>
+            <span class="figure-readout" id="eq6-header-readout">k_cross = 9.07 x 10^8 m^-1 · c_L = 1421.6 m/s</span>
+          </div>
+
+          <div class="plot-stage">
+            <div class="dual-stage-grid">
+              <div class="dual-stage-pane">
+                <canvas class="plot-canvas is-interactive" id="eq6-dispersion-canvas" style="height:295px;" aria-label="Log-log dispersion phase diagram showing linear acoustic branch intersecting quadratic dispersion branch at k_cross and f_cross"></canvas>
+                <span class="canvas-hint">Drag plot to shift dispersion crossover</span>
+              </div>
+              <div class="dual-stage-pane">
+                <canvas class="plot-canvas" id="eq2-ladder-canvas" style="height:295px;" aria-label="Vertical Rydberg spectral ladder showing exact 1 over n squared eigenfrequency rungs for n equals 1 to 5"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="slider-row">
+            <label class="slider-label" for="eq6-d-slider">Dispersion constant log<sub>10</sub>(D)</label>
+            <input class="slider-input" id="eq6-d-slider" type="range" min="-8" max="-4" step="0.001" value="-5.805">
+            <span class="slider-val" id="eq6-d-val">D = 1.57 x 10^-6 m^2/s</span>
+          </div>
+
+          <div class="controls-bar">
+            <div class="control-group">
+              <button class="ctrl-btn" id="eq6-reset-nu" type="button">Reset to IAPWS-95 &nu; (1.567 &times; 10&#8315;&#8310; m&sup2;/s)</button>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-cell">
+              <div class="metric-k">k_cross = c_L / D</div>
+              <div class="metric-v" id="eq6-kcross">9.07 x 10^8 m^-1</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-k">Ordinary f_cross = c_L&sup2; / (2&pi;D)</div>
+              <div class="metric-v" id="eq6-fcross">2.05 x 10^11 Hz</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-k">Angular &omega;_cross = c_L&sup2; / D</div>
+              <div class="metric-v" id="eq6-wcross">1.29 x 10^12 rad/s</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-k">Wavelength 2&pi; / k_cross</div>
+              <div class="metric-v" id="eq6-lcross">6.93 x 10^-9 m</div>
+            </div>
+          </div>
+
+          <figcaption class="figure-caption">
+            <strong>Disclosed-Equation Phase Plane (Eqs. 2 and 6).</strong> Left: intersection of the linear acoustic branch (\(\omega = c_L k\)) and quadratic dispersion branch (\(\omega = D k^2\)) plotted in ordinary frequency \(f = \omega / (2\pi)\) using measured IAPWS-95 sound speed \(c_L = 1421.6\text{ m/s}\) at \(T = 277.15\text{ K}\). Both ordinary \(f_{\mathrm{cross}}\) (Hz) and angular \(\omega_{\mathrm{cross}} = 2\pi f_{\mathrm{cross}}\) (rad/s) are reported explicitly. Right: exact inverse-square Rydberg spectral ladder \(\omega_n / \omega_1 = 1/n^2\) from Eq. (2).
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- Section 2: Water Spectral Objective -->
+      <section class="paper-section" id="sec-2" data-hud-label="2. Water Spectral Objective">
+        <h2><span class="sec-num">02</span>Water Spectral Objective</h2>
+        <p>To evaluate candidate resonance regimes for constrained aqueous systems we define the water spectral objective:</p>
+
+        <div class="eq-plate">
+          <div class="eq-scroll">$$W(D, L, T, f) \longrightarrow J$$</div>
+          <span class="eq-num">&nbsp;</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="sci-table">
+            <thead><tr><th>Parameter</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">\(D\)</td><td>Dispersion model parameter</td></tr>
+              <tr><td class="mono">\(L\)</td><td>Characteristic structural scale</td></tr>
+              <tr><td class="mono">\(T\)</td><td>Temperature</td></tr>
+              <tr><td class="mono">\(f\)</td><td>Candidate frequency</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>The objective produces a scalar score \(J(f; D, L, T)\) representing frequency support under the imposed constraints. The preferred regime is:</p>
+
+        <div class="eq-plate">
+          <div class="eq-scroll">$$f^* = \arg\max_{f}\; J(f; D, L, T)$$</div>
+          <span class="eq-num">(7)</span>
+        </div>
+
+        <h3>Measured Thermodynamic Inputs</h3>
+        <p>At temperature \(T = 277.15\text{ K}\), the following experimentally verified constants were used (values consistent with IAPWS-95 thermodynamic standards <button class="cite-ref" type="button" data-ref="7">[7]</button>):</p>
+        <div class="eq-plate">
+          <div class="eq-scroll">$$\rho = 999.97\text{ kg/m}^3, \qquad c = 1421.6\text{ m/s}, \qquad \nu = 1.567 \times 10^{-6}\text{ m}^2/\text{s}$$</div>
+          <span class="eq-num">&nbsp;</span>
+        </div>
+
+        <h3>Objective Evaluation</h3>
+        <p>The spectral objective was evaluated by scanning the frequency interval \(1 \le f \le 200\text{ Hz}\) at uniform resolution under fixed thermodynamic parameters (\(T = 277.15\text{ K}\), IAPWS-95 constants). Target frequency bias was removed prior to scanning to ensure unbiased spectral exploration. The scoring function identifies candidate resonance regimes by maximizing spectral support under the dispersion constraints defined by the selected model. Three independent dispersion parameterizations were evaluated in separate scans; no parameters were shared across models. The internal scoring function is not disclosed.</p>
+      </section>
+
+      <!-- Section 3: Propositions -->
+      <section class="paper-section" id="sec-3" data-hud-label="3. Propositions 1-7">
+        <h2><span class="sec-num">03</span>Propositions</h2>
+
+        <div class="prop-card">
+          <div class="prop-head">
+            <div class="prop-title"><span>Proposition 1</span>Deterministic Classification</div>
+            <span class="tag tag-published">Structural</span>
+          </div>
+          <p>For fixed configuration, the ARC operator \(\mathcal{A} = \mathcal{G} \circ \mathcal{S} \circ \mathcal{R}\) defines a deterministic mapping \(\mathcal{A}: X \to \Gamma\) from system states to classified spectral regimes.</p>
+          <div class="plain-lang"><strong>In plain language:</strong> Once the system configuration is specified, the ARC operator always produces the same classification result.</div>
+        </div>
+
+        <div class="prop-card">
+          <div class="prop-head">
+            <div class="prop-title"><span>Proposition 2</span>Real Orthogonal Eigenspectrum</div>
+            <span class="tag tag-published">Structural</span>
+          </div>
+          <p>The spectral decomposition stage produces a discrete ordered spectrum \(\lambda_1 \le \lambda_2 \le \dots \le \lambda_n\) with real eigenvalues and orthogonal eigenvectors, forming a basis suitable for standard spectral analysis including Rydberg-ladder testing.</p>
+          <div class="plain-lang"><strong>In plain language:</strong> The spectral structure behaves like the energy ladders seen in dispersive physical systems: ordered modes analyzable using standard eigenvalue methods.</div>
+        </div>
+
+        <div class="prop-card">
+          <div class="prop-head">
+            <div class="prop-title"><span>Proposition 3</span>Perturbation Stability</div>
+            <span class="tag tag-computed">Computed</span>
+          </div>
+          <p>The ARC operator is perturbation stable. Small perturbations to the input state produce bounded spectral deviations measurable through subspace angle metrics.</p>
+          <div class="plain-lang"><strong>In plain language:</strong> Small changes in the input system do not cause unpredictable jumps in the spectral classification.</div>
+        </div>
+
+        <div class="prop-card">
+          <div class="prop-head">
+            <div class="prop-title"><span>Proposition 4</span>Structured Spectral Landscape</div>
+            <span class="tag tag-computed">Computed</span>
+          </div>
+          <p>The water spectral objective produces a structured resonance landscape under measured thermodynamic constraints. Multiple competing modes appear whose distribution depends on the dispersion model used.</p>
+          <div class="plain-lang"><strong>In plain language:</strong> The frequency landscape is organized rather than random, forming structured peaks whose shape depends on how dispersion in the medium is modeled.</div>
+        </div>
+
+        <div class="prop-card">
+          <div class="prop-head">
+            <div class="prop-title"><span>Proposition 5</span>Consistent Dominant Regime Across Dispersion Models</div>
+            <span class="tag tag-computed">Computed</span>
+          </div>
+          <p>Across three independent dispersion models (kinematic viscosity dispersion, single-molecule quantum dispersion, and cluster quantum dispersion), the preferred frequency regime \(f^*\) falls within the 25&ndash;50 Hz band in each case.</p>
+          <div class="plain-lang"><strong>In plain language:</strong> Different physics assumptions still converge toward the same biologically relevant frequency range.</div>
+        </div>
+
+        <div class="prop-card">
+          <div class="prop-head">
+            <div class="prop-title"><span>Proposition 6</span>Spectral Attractor at ~41 Hz</div>
+            <span class="tag tag-computed">Computed</span>
+          </div>
+          <p>Control perturbations targeting frequencies of 35 Hz and 50 Hz converge toward a stable regime near ~41 Hz. This behavior is consistent with eigenvalue attractor dynamics: when the dispersion medium has a preferred eigenfrequency structure, spectral perturbations are pulled toward the nearest stable mode rather than remaining at the forced input frequency. The convergence observed here suggests the ~41 Hz regime functions as a spectral attractor under the measured thermodynamic constraints.</p>
+          <div class="plain-lang"><strong>In plain language:</strong> Even when the system is forced toward different frequencies, the operator tends to pull the result toward a stable spectral band near 40 Hz.</div>
+        </div>
+
+        <!-- V3 INSTRUMENT 3 (FIGURE 2): PUBLISHED RESULT + Explicit Replay Labeling -->
+        <figure class="instrument-plate" id="fig-2">
+          <div class="figure-header">
+            <span class="prov-badge is-published"><span class="prov-glyph" aria-hidden="true"></span>PUBLISHED RESULT · DIGITIZED PAPER I FIG. 2 (J UNDISCLOSED)</span>
+            <span class="figure-readout" id="fig2-readout">Vernier: 41.0 Hz (&plusmn;0.015 digitized)</span>
+          </div>
+
+          <div class="plot-stage">
+            <div class="plot-legend" aria-label="Dispersion model legend">
+              <span class="legend-item"><span class="legend-swatch" aria-hidden="true"></span>Kinematic viscosity (solid)</span>
+              <span class="legend-item"><span class="legend-swatch is-dotted" aria-hidden="true"></span>Cluster quantum (dotted)</span>
+              <span class="legend-item"><span class="legend-swatch is-dashed" aria-hidden="true"></span>Single-molecule quantum (dashed)</span>
+            </div>
+            <div class="telemetry-strip" id="fig2-telemetry" aria-live="polite"></div>
+            <div class="dual-stage-pane">
+              <canvas class="plot-canvas is-interactive" id="fig2-landscape-canvas" style="height:335px;" aria-label="Digitized reproduction of published Figure 2 water spectral landscape at 277.15 K with vernier inspector and 20-65 Hz zoom mode"></canvas>
+              <span class="canvas-hint">Drag vernier across digitized published curves</span>
+            </div>
+          </div>
+
+          <div class="controls-bar">
+            <div class="mode-tabs" role="tablist" aria-label="Spectrum zoom range">
+              <button class="mode-tab" type="button" role="tab" data-fig2-zoom="full" aria-selected="true">Full Scan (1&ndash;200 Hz)</button>
+              <button class="mode-tab" type="button" role="tab" data-fig2-zoom="band" aria-selected="false">Zoom Lens (20&ndash;65 Hz)</button>
+            </div>
+            <div class="control-group" role="group" aria-label="Replay reported Proposition 6 control convergence">
+              <button class="ctrl-btn" type="button" data-fig2-control="both">Replay Reported 35 + 50 Hz &rarr; ~41 Hz</button>
+              <button class="ctrl-btn" type="button" data-fig2-control="35">35 Hz Replay</button>
+              <button class="ctrl-btn" type="button" data-fig2-control="50">50 Hz Replay</button>
+            </div>
+          </div>
+
+          <div class="controls-bar">
+            <div class="control-group" role="group" aria-label="Toggle published dispersion profiles">
+              <button class="ctrl-btn" type="button" data-fig2-toggle="kinematic" aria-pressed="true">Kinematic viscosity</button>
+              <button class="ctrl-btn" type="button" data-fig2-toggle="cluster" aria-pressed="true">Cluster quantum</button>
+              <button class="ctrl-btn btn-free" type="button" data-fig2-toggle="single" aria-pressed="true">Single-molecule</button>
+              <button class="ctrl-btn" type="button" data-fig2-toggle="band" aria-pressed="true">40&ndash;50 Hz band</button>
+            </div>
+          </div>
+
+          <figcaption class="figure-caption">
+            <strong>Figure 2. Water spectral landscape at \(T = 277.15\text{ K}\).</strong> The water spectral objective \(J(f; D, L, T)\) evaluated over 1&ndash;200 Hz across three independent dispersion models: kinematic viscosity (solid), single-molecule quantum (dashed), and cluster quantum (dotted). This figure constitutes the computational evidence supporting Propositions 4, 5, and 6. Proposition 4: the landscape is structured, with organized peaks rather than noise. Proposition 5: the dominant regime falls within the 40&ndash;50 Hz band (shaded) across all three independent models, confirming convergence under distinct physical assumptions. Proposition 6: forced control perturbations at 35 Hz and 50 Hz converge toward the spectral attractor near ~41 Hz (vertical dashed line), consistent with eigenvalue attractor dynamics.
+            <div class="provenance-note">PUBLISHED RESULT: Normalized curves digitized from published Paper I Fig. 2 raster (Zenodo 10.5281/zenodo.19079394; estimated vertical precision &plusmn;0.015). The 35 Hz and 50 Hz animation is an explicit replay of the reported Proposition 6 convergence endpoints, not a live execution of the proprietary scoring function J(f; D, L, T) (undisclosed per Secs. 2 &amp; 8).</div>
+          </figcaption>
+        </figure>
+
+        <!-- Proposition 7 -->
+        <div class="prop-card">
+          <div class="prop-head">
+            <div class="prop-title"><span>Proposition 7</span>Cross-Scale Operator Consistency</div>
+            <span class="tag tag-derived">Derived</span>
+          </div>
+          <p>The dispersive eigenfrequency relation (Eq. 2) produces scale-appropriate spectral ladders when the dispersion constant \(D\) and characteristic length scale \(a_0\) of the medium are substituted. The ratio of dominant eigenfrequencies across two physical systems governed by the same operator structure is:</p>
+          <div class="eq-plate">
+            <div class="eq-scroll">$$\frac{\omega_2^*}{\omega_1^*} = \frac{D_2}{D_1} \cdot \left(\frac{a_{0,1}}{a_{0,2}}\right)^2$$</div>
+            <span class="eq-num">(8)</span>
+          </div>
+          <p>When \(D_1 \approx D_2\) (same operator applied at different scales), this reduces to the scale-bridge relation:</p>
+          <div class="eq-plate">
+            <div class="eq-scroll">$$\frac{\omega_2^*}{\omega_1^*} = \left(\frac{a_{0,1}}{a_{0,2}}\right)^2$$</div>
+            <span class="eq-num">(9)</span>
+          </div>
+          <p>The dominant eigenfrequency therefore scales as the <em>inverse square</em> of the characteristic structural length of the medium.</p>
+          <div class="plain-lang"><strong>In plain language:</strong> The same mathematical operator, applied at different physical scales using the appropriate medium constants, predicts eigenfrequency ladders consistent with observations at those scales. Larger structural scales produce proportionally lower eigenfrequencies following an inverse-square law.</div>
+        </div>
+
+        <!-- V3 INSTRUMENT 4 (FIGURE 3): Full Proposition 7 Eq. (8) & (9) Relative Scale-Bridge Telescope -->
+        <figure class="instrument-plate" id="fig-3">
+          <div class="figure-header">
+            <span class="prov-badge is-live"><span class="prov-glyph" aria-hidden="true"></span>LIVE CALCULATION · PROPOSITION 7 SCALE-BRIDGE TELESCOPE (EQS. 8, 9)</span>
+            <span class="figure-readout" id="fig3-readout">f2/f1 = w2/w1 = 1.00x &rarr; 42.00 Hz</span>
+          </div>
+
+          <div class="controls-bar" style="margin-top:0;margin-bottom:12px;">
+            <div class="mode-tabs" role="tablist" aria-label="Proposition 7 explorer mode">
+              <button class="mode-tab" type="button" role="tab" data-fig3-mode="relative" aria-selected="true">Relative Explorer (Eqs. 8 &amp; 9)</button>
+              <button class="mode-tab" type="button" role="tab" data-fig3-mode="decades" aria-selected="false">12-Decade Map (10&#8315;&#185;&#8309;&ndash;10&#8315;&sup3; m)</button>
+            </div>
+          </div>
+
+          <div class="plot-stage">
+            <div class="dual-stage-grid">
+              <div class="dual-stage-pane">
+                <canvas class="plot-canvas is-interactive" id="fig3-scaling-canvas" style="height:310px;" aria-label="Interactive Proposition 7 inverse-square scaling curve with adjustable length and dispersion ratio"></canvas>
+                <span class="canvas-hint">Drag curve to test inverse-square scaling</span>
+              </div>
+              <div class="dual-stage-pane">
+                <canvas class="plot-canvas" id="fig3-reticle-canvas" style="height:310px;" aria-label="Synchronized luminous geometric scale aperture reticle"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Relative Scale Explorer Controls (Full Eq. 8 + Eq. 9 lock) -->
+          <div id="fig3-rel-controls">
+            <div class="controls-bar">
+              <div class="control-group" role="group" aria-label="Quick length scaling actions">
+                <button class="ctrl-btn" type="button" data-rellen-action="double">Double Length (2&times;)</button>
+                <button class="ctrl-btn" type="button" data-rellen-action="half">Half Length (0.5&times;)</button>
+                <button class="ctrl-btn" type="button" data-rellen-action="reset">Reset (1.00&times;)</button>
+              </div>
+              <div class="control-group">
+                <button class="ctrl-btn btn-free" id="fig3-lock-disp" type="button" aria-pressed="false">Lock D<sub>2</sub> = D<sub>1</sub> (Eq. 9)</button>
+              </div>
+            </div>
+
+            <div class="slider-row">
+              <label class="slider-label" for="fig3-rellen-slider">Relative length a<sub>0,2</sub> / a<sub>0,1</sub></label>
+              <input class="slider-input" id="fig3-rellen-slider" type="range" min="0.4" max="3.0" step="0.05" value="1.0">
+              <span class="slider-val" id="fig3-rellen-val">1.00x</span>
+            </div>
+
+            <div class="slider-row" style="margin-top:4px;">
+              <label class="slider-label" for="fig3-reldisp-slider">Relative dispersion D<sub>2</sub> / D<sub>1</sub></label>
+              <input class="slider-input" id="fig3-reldisp-slider" type="range" min="0.25" max="4.0" step="0.05" value="1.0">
+              <span class="slider-val" id="fig3-reldisp-val">1.00x</span>
+            </div>
+          </div>
+
+          <!-- 12-Decade Map Controls -->
+          <div id="fig3-decade-controls" style="display:none;">
+            <div class="controls-bar">
+              <div class="control-group" role="group" aria-label="Scale anchors">
+                <button class="ctrl-btn" type="button" data-a0-preset="-15" aria-pressed="false">Nuclear (10&#8315;&#185;&#8309; m · ALICE)</button>
+                <button class="ctrl-btn" type="button" data-a0-preset="-7" aria-pressed="false">Del Giudice Lower (10&#8315;&#8311; m)</button>
+                <button class="ctrl-btn btn-free" type="button" data-a0-preset="-4" aria-pressed="true">Aqueous Reference (~42 Hz)</button>
+              </div>
+            </div>
+            <div class="slider-row">
+              <label class="slider-label" for="fig3-a0-slider">Characteristic scale log<sub>10</sub>(a<sub>0</sub>)</label>
+              <input class="slider-input" id="fig3-a0-slider" type="range" min="-15" max="-3" step="0.1" value="-4">
+              <span class="slider-val" id="fig3-a0-val">1.00 x 10^-4 m</span>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-cell">
+              <div class="metric-k">Scaled Ordinary f<sub>2</sub> (f<sub>1</sub> = 42.0 Hz)</div>
+              <div class="metric-v" id="fig3-f-val">42.00 Hz</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-k">Angular &omega;<sub>2</sub> = 2&pi;f<sub>2</sub></div>
+              <div class="metric-v" id="fig3-w-val">263.9 rad/s</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-k">Exact Ratio f<sub>2</sub>/f<sub>1</sub> = &omega;<sub>2</sub>/&omega;<sub>1</sub></div>
+              <div class="metric-v" id="fig3-ratio-val">1.00x</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-k">Unit &amp; Scale Note</div>
+              <div class="metric-v" id="fig3-band-val">2&pi; cancels in Eq. (8)&ndash;(9) ratio</div>
+            </div>
+          </div>
+
+          <figcaption class="figure-caption">
+            <strong>Figure 3. Cross-scale eigenfrequency scaling.</strong> The inverse-square scaling relation \(f^* = D / a_0^2\) (Eq. 2) predicts consistent spectral structure across physical scales. Nuclear scale data (ALICE Collaboration, 2025) and aqueous coherence domain data (this work, ~42 Hz) both fall on the same scaling curve, spanning eleven orders of magnitude in characteristic length. The shaded region marks the Del Giudice coherence domain interval (\(10^{-7}\text{&ndash;}10^{-4}\text{ m}\) <button class="cite-ref" type="button" data-ref="3">[3]</button>). These results support Proposition 7.
+            <div class="provenance-note">LIVE CALCULATION: Evaluates the exact ratio \(f_2/f_1 = \omega_2/\omega_1 = (D_2/D_1)(a_{0,1}/a_{0,2})^2\) from Eqs. (8)&ndash;(9) relative to the published ~42 Hz aqueous reference (the \(2\pi\) conversion between ordinary \(f\) and angular \(\omega\) cancels identically in the ratio). Conditional mathematical scaling; not an independent physical verification across media.</div>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- Section 4: Operator Interpretation -->
+      <section class="paper-section" id="sec-4" data-hud-label="4. Operator Interpretation">
+        <h2><span class="sec-num">04</span>Operator Interpretation</h2>
+        <p>The ARC operator can be interpreted as a spectral classifier that maps physical system structure into a dynamical stability landscape. The three component operators serve distinct roles in this pipeline: \(\mathcal{R}\) encodes structural interactions, \(\mathcal{S}\) reveals the natural modal structure of the system through eigendecomposition, and \(\mathcal{G}\) maps these spectral modes into dynamical regimes.</p>
+        <p>Under perturbation, system states move within the spectral landscape but remain constrained by the underlying eigenstructure. The regime classification is therefore stable under bounded perturbations and reflects intrinsic properties of the physical system rather than arbitrary parameter selection (Proposition 3).</p>
+        <p>Applied to aqueous systems, the operator maps measured thermodynamic parameters through a dispersion model to a spectral landscape whose peaks correspond to candidate resonance regimes. The dominant regime emerging near 40&ndash;50 Hz represents the frequency at which the dispersion constraints are most fully satisfied given the medium's constitutive profile at \(T = 277.15\text{ K}\). The persistence of this regime across three independent dispersion models (Proposition 5) and under forced perturbation (Proposition 6) indicates that it reflects a structural property of the constrained aqueous system rather than an artifact of any single modeling assumption.</p>
+      </section>
+
+      <!-- Section 5: Validation Summary -->
+      <section class="paper-section" id="sec-5" data-hud-label="5. Validation Summary">
+        <h2><span class="sec-num">05</span>Validation Summary</h2>
+        <p>Results reported here summarize computational validation. No implementation details are disclosed.</p>
+
+        <div class="table-wrap">
+          <table class="sci-table">
+            <thead>
+              <tr><th>Item</th><th>Result</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">Physical constants</td><td>Verified against IAPWS-95 within 0.003%</td><td><span class="tag tag-measured">[MEASURED]</span></td></tr>
+              <tr><td class="mono">Dispersion models</td><td>Three independent models tested: kinematic viscosity, single-molecule quantum, cluster quantum</td><td><span class="tag tag-computed">[COMPUTED]</span></td></tr>
+              <tr><td class="mono">Control experiments</td><td>Forced targets 35 Hz and 50 Hz both converged toward ~41 Hz</td><td><span class="tag tag-computed">[COMPUTED]</span></td></tr>
+              <tr><td class="mono">Frequency landscape</td><td>Unbiased scan 1&ndash;200 Hz</td><td><span class="tag tag-computed">[COMPUTED]</span></td></tr>
+              <tr><td class="mono">Biological relevance</td><td>Stable resonance structure in 30&ndash;80 Hz</td><td><span class="tag tag-published">[PUBLISHED]</span></td></tr>
+              <tr><td class="mono">Harmonic structure</td><td>Dominant mode generates subharmonic family; observed post-hoc to map onto neurological frequency bands (delta, theta, alpha, gamma). Reported as observational; independent verification required.</td><td><span class="tag tag-observational">[OBSERVATIONAL]</span></td></tr>
+              <tr><td class="mono">Cross-system verification</td><td>Spectral landscape reproduced across two independent computational systems</td><td><span class="tag tag-computed">[COMPUTED]</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 6: What Is Not Claimed -->
+      <section class="paper-section" id="sec-6" data-hud-label="6. What Is Not Claimed">
+        <h2><span class="sec-num">06</span>What Is Not Claimed</h2>
+        <div class="boundary-plate">
+          <div class="plate-kicker">
+            <span>Explicit Epistemic Boundaries</span>
+            <span class="tag tag-experiment">[REQUIRES EXPERIMENT]</span>
+          </div>
+          <p>The following claims are not made in this work:</p>
+          <ul class="clean-list">
+            <li>We do not claim that 42.8 Hz is uniquely selected by the operator.</li>
+            <li>We do not claim the computed eigenvalues represent physical eigenvalues of water.</li>
+            <li>We do not claim experimental confirmation of aqueous resonance effects.</li>
+            <li>We do not claim the harmonic-to-neurological-band correspondence is a derived prediction.</li>
+          </ul>
+          <p>Experimental validation requires controlled laboratory measurement.</p>
+          <p style="margin-top:12px;color:var(--ivory);">The claim supported here is that the ARC operator produces a structured spectral landscape with a dominant bio-relevant regime near 40&ndash;50 Hz under measured thermodynamic constraints, consistent across three independent dispersion assumptions.</p>
+        </div>
+      </section>
+
+      <!-- Section 7: Limitations -->
+      <section class="paper-section" id="sec-7" data-hud-label="7. Limitations">
+        <h2><span class="sec-num">07</span>Limitations</h2>
+        <p>The results presented here are computational and theoretical. Experimental verification of the predicted resonance structure requires controlled laboratory measurements of aqueous systems under defined thermodynamic constraints, using instrumentation capable of resolving spectral features in the 1&ndash;200 Hz range.</p>
+        <p>The ARC operator should therefore be interpreted as a theoretical framework generating testable predictions rather than a confirmed physical model. The model treats water as a homogeneous dispersive medium characterized by bulk thermodynamic constants; hydrogen-bond network dynamics and molecular-scale heterogeneity are not represented. The connection to biological systems remains inferential; the overlap between the computed spectral regime and published ELF biological response bands is noted as a point of convergence, not a causal claim. Computational results were reproduced across two independent systems; however, reproduction of computation is not equivalent to experimental confirmation of physical phenomena.</p>
+      </section>
+
+      <!-- Section 8: IP Protection Notice -->
+      <section class="paper-section" id="sec-8" data-hud-label="8. IP Protection Notice">
+        <h2><span class="sec-num">08</span>IP Protection Notice</h2>
+        <div class="ip-plate">
+          <div class="plate-kicker"><span>Proprietary Implementation Boundary</span></div>
+          <p>The ARC operator implementation, including relation construction methods, geometry classification algorithms, and domain-specific adapters, is proprietary.</p>
+          <p>This document describes the mathematical properties and validated outputs of the operator without disclosing implementation details.</p>
+        </div>
+      </section>
+
+      <!-- Section 9: Connection to Published Physics -->
+      <section class="paper-section" id="sec-9" data-hud-label="9. Connection to Published Physics">
+        <h2><span class="sec-num">09</span>Connection to Published Physics</h2>
+
+        <h3>White et al. (2026)</h3>
+        <p>White demonstrated that a dispersive medium with constitutive profile</p>
+        <div class="eq-plate">
+          <div class="eq-scroll">$$\frac{1}{c^2(r)} = A(\omega) + \frac{C(\omega)}{r}$$</div>
+          <span class="eq-num">&nbsp;</span>
+        </div>
+        <p>combined with quadratic dispersion \(\omega = D q^2\) produces emergent quantized eigenfrequencies without free parameters after calibration <button class="cite-ref" type="button" data-ref="1">[1]</button>. The ARC water spectral objective applies the same operator structure to liquid water using measured acoustic constants.</p>
+
+        <h3>Heavy-Ion Electromagnetic Dissociation</h3>
+        <p>Electromagnetic dissociation experiments at the LHC demonstrate that relativistic heavy-ion collisions produce discrete photon spectra governed by the nuclear constitutive profile and characteristic nuclear radius \(a_{0,\mathrm{nuc}} \sim 10^{-15}\text{ m}\) <button class="cite-ref" type="button" data-ref="2">[2]</button>. The resulting discrete photon spectrum is consistent with an eigenfrequency ladder generated by the same dispersion operator at nuclear scales. This provides independent evidence that the same operator structure produces discrete spectral ladders across widely separated length scales. Substituting \(a_{0,\mathrm{nuc}} \sim 10^{-15}\text{ m}\) and \(a_{0,\mathrm{bio}} \sim 10^{-7}\text{&ndash;}10^{-4}\text{ m}\) into the scale-bridge relation (Eq. 9) predicts a shift in dominant eigenfrequency consistent with scaling behavior observed in discrete spectral systems at nuclear scales, as formalized in Proposition 7. No claim is made regarding nuclear physics beyond the operator's consistency with published spectral scaling data.</p>
+
+        <h3>QED Coherence Domains in Water</h3>
+        <p>Del Giudice and collaborators predicted coherence domains in water of scale \(10^{-7}\text{&ndash;}10^{-4}\text{ m}\) <button class="cite-ref" type="button" data-ref="3">[3]</button><button class="cite-ref" type="button" data-ref="4">[4]</button>. The characteristic structural scale \(a_0\) producing the dominant spectral regime in the ARC water objective falls within this predicted interval.</p>
+
+        <h3>ELF Biological Effects</h3>
+        <p>Experimental scans of extremely low-frequency fields in aqueous systems show peak biological response in the 40&ndash;60 Hz range <button class="cite-ref" type="button" data-ref="5">[5]</button>. This empirical band overlaps the ARC spectral regime. Independent experimental work identifies 40 Hz as a biologically active frequency in neuronal and cellular systems. Murdock et al. demonstrated that multisensory 40 Hz gamma entrainment promotes glymphatic clearance of amyloid in cortical tissue via aquaporin-4 polarization and arterial pulsatility mechanisms <button class="cite-ref" type="button" data-ref="8">[8]</button>. The 40 Hz band is consistent with the spectral attractor identified here near ~41 Hz (Proposition 6); no causal claim is made between the ARC spectral result and these physiological effects.</p>
+
+        <h3>Bioelectric Oscillations and Transcription</h3>
+        <p>Cervera, Manzanares, Levin, and Mafe demonstrated computationally that bioelectrical and transcriptional oscillations can couple across multicellular networks through ion channels and gap junctions, enabling spatio-temporal encoding of positional information via membrane potential states <button class="cite-ref" type="button" data-ref="9">[9]</button>. This provides a published mechanistic framework in which oscillatory bioelectric signals in the ELF band translate into differential gene expression, consistent with the class of phenomena the ARC operator identifies through spectral regime classification.</p>
+
+        <h3>ELF Research Frontier</h3>
+        <p>The Swedish Radiation Safety Authority's 2026 consensus report identifies ELF fields (1&ndash;300 Hz) as an active research frontier, noting that scientific evaluation of potential biological effects in this frequency range remains an open area of investigation <button class="cite-ref" type="button" data-ref="10">[10]</button>. The ARC spectral regime falls squarely within this identified band.</p>
+
+        <h3>Operator Interpretation</h3>
+        <p>The ARC spectral objective extends the White et al. emergent quantization framework from vacuum acoustics to liquid water by substituting measured water constants (IAPWS-95) for vacuum parameters. Quadratic dispersion then produces eigenfrequency ladders evaluated within a different physical medium. The nuclear-scale evidence and the biological-scale evidence together support the cross-scale consistency claim of Proposition 7.</p>
+      </section>
+
+      <!-- Section 10: Water Coherence Paper Support -->
+      <section class="paper-section" id="sec-10" data-hud-label="10. Water Coherence Support">
+        <h2><span class="sec-num">10</span>Water Coherence Paper Support</h2>
+        <p>This operator note provides the mathematical foundation for the claims made in the water coherence analysis.</p>
+
+        <div class="table-wrap">
+          <table class="sci-table">
+            <thead><tr><th>Claim</th><th>Statement</th><th>Evidence</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">A</td><td>Water at 277.15 K is a dispersive medium with measured constitutive parameters.</td><td><span class="tag tag-measured">[MEASURED]</span></td></tr>
+              <tr><td class="mono">B</td><td>The density maximum represents a constitutive extremum where hydrogen-bond energy exceeds thermal energy by factor 9.6.</td><td><span class="tag tag-measured">[MEASURED]</span></td></tr>
+              <tr><td class="mono">C</td><td>The ARC operator produces a structured spectral landscape in the 1&ndash;200 Hz range.</td><td><span class="tag tag-computed">[COMPUTED]</span></td></tr>
+              <tr><td class="mono">D</td><td>The dominant bio-relevant regime falls near 40&ndash;50 Hz across three dispersion models.</td><td><span class="tag tag-computed">[COMPUTED]</span></td></tr>
+              <tr><td class="mono">E</td><td>Subharmonics of the dominant mode map to neurological frequency bands. Identified post-hoc; independent verification required.</td><td><span class="tag tag-observational">[OBSERVATIONAL]</span></td></tr>
+              <tr><td class="mono">F</td><td>Control frequencies drift toward the dominant regime.</td><td><span class="tag tag-computed">[COMPUTED]</span></td></tr>
+              <tr><td class="mono">G</td><td>Independent experiments report maximum biological effect in the 40&ndash;60 Hz range.</td><td><span class="tag tag-published">[PUBLISHED]</span></td></tr>
+              <tr><td class="mono">H</td><td>Laboratory verification of resonance effects</td><td><span class="tag tag-experiment">[REQUIRES EXPERIMENT]</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- References -->
+      <section class="paper-section" id="references" data-hud-label="References">
+        <h2><span class="sec-num">REF</span>References</h2>
+        <ol class="ref-list">
+          <li class="ref-item"><span class="ref-num">[1]</span><span id="ref-1">White H, Vera J, Sylvester A, Dudzinski L (2026). Emergent quantization from a dynamic vacuum. <em>Physical Review Research</em>, 8, 013264.</span></li>
+          <li class="ref-item"><span class="ref-num">[2]</span><span id="ref-2">ALICE Collaboration: Acharya S et al. (2025). Proton emission in ultraperipheral Pb&ndash;Pb collisions at \(\sqrt{s_{NN}} = 5.02\text{ TeV}\). <em>Physical Review C</em>, 111(5), 054906. <a href="https://doi.org/10.1103/PhysRevC.111.054906" target="_blank" rel="noopener">DOI: 10.1103/PhysRevC.111.054906</a></span></li>
+          <li class="ref-item"><span class="ref-num">[3]</span><span id="ref-3">Del Giudice E, Preparata G, Vitiello G (1988). Water as a free electric dipole laser. <em>Physical Review Letters</em>, 61, 1085&ndash;1088.</span></li>
+          <li class="ref-item"><span class="ref-num">[4]</span><span id="ref-4">Bono I, Del Giudice E, Gamberale L, Henry M (2012). Emergence of the coherent structure of liquid water. <em>Water</em>, 4, 510&ndash;532.</span></li>
+          <li class="ref-item"><span class="ref-num">[5]</span><span id="ref-5">Chen C (2019). Evaluation of extremely low-frequency electromagnetic field on growth of bacteria <em>E. coli</em>. OAText.</span></li>
+          <li class="ref-item"><span class="ref-num">[6]</span><span id="ref-6">Marczak W (1997). Water as a standard in the measurements of speed of sound in liquids. <em>Journal of the Acoustical Society of America</em>, 102, 2776&ndash;2779.</span></li>
+          <li class="ref-item"><span class="ref-num">[7]</span><span id="ref-7">IAPWS (2008). Release on the viscosity of ordinary water substance. International Association for the Properties of Water and Steam.</span></li>
+          <li class="ref-item"><span class="ref-num">[8]</span><span id="ref-8">Murdock MH, Yang C-Y, Sun N, et al. (2024). Multisensory gamma stimulation promotes glymphatic clearance of amyloid. <em>Nature</em>, 627, 149&ndash;156. <a href="https://doi.org/10.1038/s41586-024-07132-6" target="_blank" rel="noopener">DOI: 10.1038/s41586-024-07132-6</a></span></li>
+          <li class="ref-item"><span class="ref-num">[9]</span><span id="ref-9">Cervera J, Manzanares JA, Levin M, Mafe S (2024). Oscillatory phenomena in electrophysiological networks: The coupling between cell bioelectricity and transcription. <em>Computers in Biology and Medicine</em>, 180, 108964. <a href="https://doi.org/10.1016/j.compbiomed.2024.108964" target="_blank" rel="noopener">DOI: 10.1016/j.compbiomed.2024.108964</a></span></li>
+          <li class="ref-item"><span class="ref-num">[10]</span><span id="ref-10">SSM Scientific Council on Electromagnetic Fields (2026). Recent Research on Electromagnetic Fields and Health Risk. Twentieth report. Swedish Radiation Safety Authority, Report 2026:03.</span></li>
+        </ol>
+      </section>
+
+      <footer class="paper-footer">
+        <div class="footer-nav">
+          <a href="../">&larr; Back to Series I Hub</a>
+          <span>ARC Framework · Merary Rodríguez · Formal Operator Note v1.0 · <a href="https://zenodo.org/records/19079394" target="_blank" rel="noopener">DOI: 10.5281/zenodo.19079394</a></span>
+        </div>
+      </footer>
+
+    </article>
+  </div>
+
+  <!-- Self-hosted KaTeX JS -->
+  <script defer src="../assets/vendor/katex/katex.min.js"></script>
+  <script defer src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script defer src="../assets/js/monograph-shell.js"></script>
+  <script defer src="../assets/js/paper-i-visuals.js"></script>
+</body>
+</html>

@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The ARC Series: Cross-Scale Regime Architecture | Merary Rodríguez</title>
+  <meta name="description" content="Series I of the More Human Than Human research monograph collection by Merary Rodríguez: Adaptive Regime Classifier (ARC), tripartite constraint geometry, mitochondrial spectral encoding, microbiome-associated variant criticality, and state-dependent transition dynamics.">
+  <meta name="author" content="Merary Rodríguez">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The ARC Series: Cross-Scale Regime Architecture">
+  <meta property="og:description" content="Five linked scientific notes establishing the Adaptive Regime Classifier (ARC) operator, constraint geometry, subcellular spectral encoding, empirical host-microbiome criticality, and prospective transition dynamics.">
+  <meta property="og:url" content="https://meraryr.github.io/arc-series/">
+  <meta property="og:image" content="https://meraryr.github.io/arc-series/assets/og/og-hub.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The ARC Series: Cross-Scale Regime Architecture">
+  <meta name="twitter:description" content="Series I research monographs by Merary Rodríguez (More Human Than Human). All five canonical Zenodo DOIs, formal equations, and interactive models.">
+  <meta name="twitter:image" content="https://meraryr.github.io/arc-series/assets/og/og-hub.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon-hub.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/monograph.css">
+</head>
+<body>
+
+  <!-- Slim 36px Top Reading HUD -->
+  <nav class="hud-bar" aria-label="Series reading navigation">
+    <div class="hud-left">
+      <a class="hud-brand" href="./">
+        <span class="hud-brand-dot" aria-hidden="true"></span>
+        <span>ARC Series I</span>
+      </a>
+      <span class="hud-sep" aria-hidden="true">/</span>
+      <span class="hud-section" id="hud-section">Series Hub</span>
+    </div>
+    <div class="hud-right">
+      <button class="hud-nav-trigger" id="hud-nav-trigger" type="button" aria-expanded="false" aria-controls="series-drawer">Papers</button>
+      <span class="hud-pct" id="hud-pct">0%</span>
+    </div>
+    <div class="hud-track" aria-hidden="true"><div class="hud-fill" id="hud-fill"></div></div>
+  </nav>
+
+  <!-- Shared Series Navigation Drawer -->
+  <aside class="series-drawer" id="series-drawer" aria-label="Series I papers">
+    <div class="drawer-label">Series I · Cross-Scale Regime Architecture</div>
+    <a class="drawer-link is-active" href="./">
+      <span class="drawer-num">HUB</span>
+      <span class="drawer-title">Series Overview &amp; Citations</span>
+      <span class="drawer-status">Live</span>
+    </a>
+    <a class="drawer-link" href="./arc-operator/">
+      <span class="drawer-num">I</span>
+      <span class="drawer-title">ARC Spectral Operator</span>
+      <span class="drawer-status">Live</span>
+    </a>
+    <a class="drawer-link is-pending" href="https://zenodo.org/records/19631245" target="_blank" rel="noopener">
+      <span class="drawer-num">II</span>
+      <span class="drawer-title">Tripartite Constraint Architecture</span>
+      <span class="drawer-status">Zenodo</span>
+    </a>
+    <a class="drawer-link is-pending" href="https://zenodo.org/records/19663793" target="_blank" rel="noopener">
+      <span class="drawer-num">III</span>
+      <span class="drawer-title">Mitochondrial Spectral Encoding</span>
+      <span class="drawer-status">Zenodo</span>
+    </a>
+    <a class="drawer-link is-pending" href="https://zenodo.org/records/20128668" target="_blank" rel="noopener">
+      <span class="drawer-num">IV</span>
+      <span class="drawer-title">MAV Regime Architecture</span>
+      <span class="drawer-status">Zenodo</span>
+    </a>
+    <a class="drawer-link is-pending" href="https://zenodo.org/records/23021634" target="_blank" rel="noopener">
+      <span class="drawer-num">IV-B</span>
+      <span class="drawer-title">Cross-Scale Transition Dynamics</span>
+      <span class="drawer-status">Zenodo</span>
+    </a>
+  </aside>
+
+  <!-- Opening Exhibition Header -->
+  <header class="hero-band" id="overview" data-hud-label="Series Overview">
+    <canvas class="hero-canvas-bg" id="hub-hero-canvas" aria-hidden="true"></canvas>
+    <div class="page-shell hero-inner">
+      <p class="eyebrow">More Human Than Human · Series I · Published Scientific Notes</p>
+      <h1>The ARC Series: Cross-Scale Regime Architecture</h1>
+      <p class="subtitle">Five linked analytical and computational papers formulating a deterministic spectral operator for regime classification, proving its tripartite constraint geometry, instantiating subcellular spectral convergence, classifying phenome-wide host-microbiome relational structure, and defining prospective tests for state-dependent biological transitions.</p>
+
+      <div class="meta-strip">
+        <span class="meta-item">Author: <strong>Merary Rodríguez</strong></span>
+        <span class="meta-item">Timeline: <strong>Conceived May 2025 · Validated &amp; Published 2026</strong></span>
+        <span class="meta-item">Archive: <strong>5 Canonical Zenodo DOIs</strong></span>
+      </div>
+
+      <div class="utility-strip">
+        <a class="util-pill is-primary" href="./arc-operator/">Read Paper I: ARC Operator &rarr;</a>
+        <a class="util-pill" href="#architecture">Series Architecture</a>
+        <a class="util-pill" href="#papers">All 5 Papers</a>
+        <a class="util-pill" href="#citations">DOI &amp; Citation Ledger</a>
+        <button class="util-pill" type="button" data-bibtex-target="bibtex-series">Copy Series BibTeX</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+
+    <!-- Overarching Thesis & Epistemic Scope -->
+    <section class="hub-section" id="thesis" data-hud-label="Overarching Thesis">
+      <p class="eyebrow">Overarching Research Program</p>
+      <h2>From Static Spectral Classification to Testable Transition Dynamics</h2>
+      <div class="thesis-grid">
+        <div>
+          <p>Complex physical and biological systems transition between propagating, localized, and boundary-sensitive states across widely separated spatial scales. Series I investigates how those regime distinctions can be formalized mathematically without conflating correlation, computation, and experimental proof.</p>
+          <p>The series advances across five explicit stages. <strong>Paper I</strong> introduces the composite spectral operator A = G &#8728; S &#8728; R, establishes real orthogonal spectral structure under bounded perturbation, and identifies a dominant aqueous resonance band and inverse-square scaling law (Proposition 7). <strong>Paper II</strong> proves that three coupled constraint classes (structural, spectral, and scaling) intersect to form a compact admissible regime &#915; with reduced dimensionality and gradient-flow attractor convergence. <strong>Paper III</strong> tests Proposition 7 at subcellular mitochondrial length scales, showing five-way computational convergence near 42 Hz and consistent FREE-regime classification across molecular, subcellular, and tissue scales. <strong>Paper IV</strong> applies the operator to published phenome-wide microbiome-associated genetic variant (MAV) findings, recovering three BOUND regulatory subsystems held at fused THRESHOLD criticality by a single FREE propagator (<em>Lachnospiraceae</em>). <strong>Paper IV-B</strong> specifies the comparative distinctions and preregistered experimental contrasts needed to decide whether that static Threshold architecture predicts real biological transitions.</p>
+        </div>
+
+        <aside class="scope-box" aria-label="Epistemic Scope and IP Boundary">
+          <div class="plate-kicker"><span>Series Epistemic Discipline</span></div>
+          <p style="margin-bottom:10px;">Every paper in Series I separates analytical derivations, computational evaluations, published empirical literature, post-hoc observations, and unverified experimental predictions using explicit status tags:</p>
+          <div class="card-metrics" style="margin-bottom:12px;">
+            <span class="tag tag-measured">[MEASURED]</span>
+            <span class="tag tag-derived">[DERIVED]</span>
+            <span class="tag tag-computed">[COMPUTED]</span>
+            <span class="tag tag-published">[PUBLISHED]</span>
+            <span class="tag tag-observational">[OBSERVATIONAL]</span>
+            <span class="tag tag-experiment">[REQUIRES EXPERIMENT]</span>
+          </div>
+          <p style="margin-bottom:0;font-size:13px;"><strong>IP Notice:</strong> These interactive web editions present the disclosed equations, canonical Zenodo results, and reproduced published figures. Proprietary operator implementations (relation construction R, geometric classification G, internal scoring functions, and domain adapters) are intentionally not disclosed.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Interactive Cross-Paper Architecture Map -->
+    <section class="hub-section" id="architecture" data-hud-label="Cross-Paper Architecture">
+      <p class="eyebrow">Interactive Dependency Map</p>
+      <h2>How the Five Papers Connect</h2>
+      <p style="max-width:68ch;color:var(--ink-muted);font-family:var(--font-sans);font-size:15px;">Select any node below to inspect its formal construct, cross-paper dependencies, regime signature, and epistemic boundary.</p>
+
+      <div class="figure-plate">
+        <div class="figure-header">
+          <span class="prov-badge is-conceptual"><span class="prov-glyph" aria-hidden="true"></span>INTERACTIVE SERIES ARCHITECTURE MAP</span>
+          <span class="figure-readout">I &rarr; II &rarr; III &rarr; IV &rarr; IV-B</span>
+        </div>
+
+        <div class="plot-stage">
+          <div class="arch-nodes" role="group" aria-label="Select paper in Series I">
+            <button class="arch-node" type="button" data-arch="paper-i" aria-pressed="true">
+              <div class="arch-node-id">PAPER I · 2025/2026</div>
+              <div class="arch-node-title">ARC Spectral Operator</div>
+              <div class="arch-node-role">A = G &#8728; S &#8728; R · Prop. 7</div>
+            </button>
+            <button class="arch-node" type="button" data-arch="paper-ii" aria-pressed="false">
+              <div class="arch-node-id">PAPER II · APR 2026</div>
+              <div class="arch-node-title">Tripartite Constraints</div>
+              <div class="arch-node-role">&Gamma; = C<sub>s</sub> &cap; C<sub>f</sub> &cap; C<sub>a</sub></div>
+            </button>
+            <button class="arch-node" type="button" data-arch="paper-iii" aria-pressed="false">
+              <div class="arch-node-id">PAPER III · APR 2026</div>
+              <div class="arch-node-title">Mitochondrial Encoding</div>
+              <div class="arch-node-role">FREE · ~42 Hz convergence</div>
+            </button>
+            <button class="arch-node" type="button" data-arch="paper-iv" aria-pressed="false">
+              <div class="arch-node-id">PAPER IV · APR 2026</div>
+              <div class="arch-node-title">MAV Criticality</div>
+              <div class="arch-node-role">Fused THRESHOLD · 35 bridges</div>
+            </button>
+            <button class="arch-node" type="button" data-arch="paper-ivb" aria-pressed="false">
+              <div class="arch-node-id">PAPER IV-B · SEP 2026</div>
+              <div class="arch-node-title">Transition Dynamics</div>
+              <div class="arch-node-role">Z<sub>s</sub>(t) &rarr; &Theta;<sub>s</sub> &rarr; A<sub>s+1</sub></div>
+            </button>
+          </div>
+
+          <div class="stage-detail-box" id="arch-detail-panel" aria-live="polite"></div>
+        </div>
+
+        <div class="figure-caption">
+          <strong>Consistent regime palette across Series I:</strong>
+          <span class="tag tag-free">FREE</span> propagating modes &nbsp;
+          <span class="tag tag-threshold">THRESHOLD</span> critical boundary sensitivity &nbsp;
+          <span class="tag tag-bound">BOUND</span> localized or constrained modes.
+        </div>
+      </div>
+    </section>
+
+    <!-- Five Paper Exhibition Cards -->
+    <section class="hub-section" id="papers" data-hud-label="Series I Papers">
+      <p class="eyebrow">Published Monograph Collection</p>
+      <h2>Series I Papers</h2>
+
+      <div class="paper-cards">
+
+        <!-- Paper I -->
+        <article class="paper-card is-live">
+          <div>
+            <div class="card-top">
+              <span class="card-index">Paper I · Formal Operator Note</span>
+              <span class="tag tag-threshold">Web Edition Live</span>
+            </div>
+            <h3 class="card-title">A Spectral Operator for Cross-Scale Regime Classification</h3>
+            <div class="card-timeline">Conceived May 2025 · Validated &amp; Published 2026</div>
+            <p class="card-summary">Defines the composite operator A = G &#8728; S &#8728; R, establishes orthogonal eigenspectrum and perturbation stability, evaluates liquid water at T = 277.15 K across three independent dispersion models, and derives the inverse-square eigenfrequency scaling law (Proposition 7).</p>
+            <div class="card-metrics">
+              <span class="tag tag-measured">IAPWS-95 277.15 K</span>
+              <span class="tag tag-computed">~41 Hz attractor</span>
+              <span class="tag tag-derived">f* = D / a<sub>0</sub><sup>2</sup></span>
+            </div>
+          </div>
+          <div class="card-foot">
+            <a class="card-cta" href="./arc-operator/">Open Interactive Paper &rarr;</a>
+            <a class="doi-badge" href="https://zenodo.org/records/19079394" target="_blank" rel="noopener">zenodo.19079394 &#8599;</a>
+          </div>
+        </article>
+
+        <!-- Paper II -->
+        <article class="paper-card">
+          <div>
+            <div class="card-top">
+              <span class="card-index">Paper II · Formal Constraint Note</span>
+              <span class="tag tag-derived">In Preparation</span>
+            </div>
+            <h3 class="card-title">Tripartite Constraint Architecture: Emergent Regime Formation in Cross-Scale Bioelectric Systems</h3>
+            <div class="card-timeline">April 2026 · v2.3</div>
+            <p class="card-summary">Proves that structural (C<sub>s</sub>), spectral (C<sub>f</sub>), and scaling (C<sub>a</sub>) constraints carve out a compact convex regime &Gamma; with local dimensional reduction (18 &rarr; 16 in R<sup>20</sup>), monotonic bandwidth narrowing (42.1 &rarr; 5.2 Hz), and 100% projected gradient-flow convergence.</p>
+            <div class="card-metrics">
+              <span class="tag tag-derived">3 Theorems + Prop. 1</span>
+              <span class="tag tag-computed">Ratio 0.124</span>
+              <span class="tag tag-computed">50 trajectories</span>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span class="tag tag-published">Web Monograph Next</span>
+            <a class="doi-badge" href="https://zenodo.org/records/19631245" target="_blank" rel="noopener">zenodo.19631245 &#8599;</a>
+          </div>
+        </article>
+
+        <!-- Paper III -->
+        <article class="paper-card">
+          <div>
+            <div class="card-top">
+              <span class="card-index">Paper III · Computational Analysis</span>
+              <span class="tag tag-free">In Preparation</span>
+            </div>
+            <h3 class="card-title">Mitochondrial Spectral Encoding as a Mechanism for Regime Restoration in Cross-Scale Bioelectric Systems</h3>
+            <div class="card-timeline">April 2026 · v1.0</div>
+            <p class="card-summary">Applies ARC at molecular, subcellular, and tissue scales (consistent FREE regime, confidence &ge; 0.881) and documents five-way convergence near 42 Hz across mtDNA periodicity (NC_012920.1), five-compartment kinetics, and Proposition 7 scaling.</p>
+            <div class="card-metrics">
+              <span class="tag tag-free">FREE &ge; 0.881</span>
+              <span class="tag tag-computed">87.4% mode energy</span>
+              <span class="tag tag-computed">42.8 &#177; 4.47 Hz</span>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span class="tag tag-published">Web Monograph Next</span>
+            <a class="doi-badge" href="https://zenodo.org/records/19663793" target="_blank" rel="noopener">zenodo.19663793 &#8599;</a>
+          </div>
+        </article>
+
+        <!-- Paper IV -->
+        <article class="paper-card">
+          <div>
+            <div class="card-top">
+              <span class="card-index">Paper IV · Empirical Application Note</span>
+              <span class="tag tag-threshold">In Preparation</span>
+            </div>
+            <h3 class="card-title">Cross-Scale Regime Architecture in Microbiome-Associated Genetic Variants</h3>
+            <div class="card-timeline">April 2026</div>
+            <p class="card-summary">Classifies 15 encoded relational findings from phenome-wide UK Biobank MAV data, showing three BOUND subsystems held at fused THRESHOLD criticality (conf 0.630, stability 0.9996, 35 cross-scale bridges) by a single FREE propagator (<em>Lachnospiraceae</em>, conf 0.813).</p>
+            <div class="card-metrics">
+              <span class="tag tag-bound">3 Bound patterns</span>
+              <span class="tag tag-free">1 Free propagator</span>
+              <span class="tag tag-threshold">Fused 0.630</span>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span class="tag tag-published">Web Monograph Next</span>
+            <a class="doi-badge" href="https://zenodo.org/records/20128668" target="_blank" rel="noopener">zenodo.20128668 &#8599;</a>
+          </div>
+        </article>
+
+        <!-- Paper IV-B -->
+        <article class="paper-card">
+          <div>
+            <div class="card-top">
+              <span class="card-index">Paper IV-B · Formal Analytical Note</span>
+              <span class="tag tag-derived">In Preparation</span>
+            </div>
+            <h3 class="card-title">Cross-Scale Transition Dynamics: State-Dependent Thresholds in Coupled Biological Systems</h3>
+            <div class="card-timeline">September 2026</div>
+            <p class="card-summary">Compares source-reported experiments across six biological and boundary contrast cases to formulate a state-dependent accessibility model (Z<sub>s</sub>(t) &rarr; &Theta;<sub>s</sub> &rarr; A<sub>s+1</sub>(t; &Delta;t)) with explicit evidentiary levels and falsification criteria for prospective MAV testing.</p>
+            <div class="card-metrics">
+              <span class="tag tag-derived">Accessibility Model</span>
+              <span class="tag tag-published">6 Contrast Cases</span>
+              <span class="tag tag-experiment">Prospective Tests</span>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span class="tag tag-published">Web Monograph Next</span>
+            <a class="doi-badge" href="https://zenodo.org/records/23021634" target="_blank" rel="noopener">zenodo.23021634 &#8599;</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Canonical Zenodo Citation Ledger -->
+    <section class="hub-section" id="citations" data-hud-label="DOI &amp; Citation Ledger">
+      <p class="eyebrow">Canonical Archival Record</p>
+      <h2>DOI &amp; Citation Ledger</h2>
+      <p style="max-width:68ch;color:var(--ink-muted);font-family:var(--font-sans);font-size:15px;">All five papers are archived permanently on Zenodo. Web editions reproduce canonical published results and equations without altering underlying empirical claims.</p>
+
+      <div class="table-wrap">
+        <table class="sci-table">
+          <thead>
+            <tr>
+              <th>Paper</th>
+              <th>Title</th>
+              <th>Timeline</th>
+              <th>Zenodo DOI</th>
+              <th>Web Edition</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">I</td>
+              <td>A Spectral Operator for Cross-Scale Regime Classification</td>
+              <td class="mono">May 2025 / 2026</td>
+              <td class="mono"><a href="https://zenodo.org/records/19079394" target="_blank" rel="noopener">10.5281/zenodo.19079394</a></td>
+              <td><a href="./arc-operator/">Interactive</a></td>
+            </tr>
+            <tr>
+              <td class="mono">II</td>
+              <td>Tripartite Constraint Architecture: Emergent Regime Formation in Cross-Scale Bioelectric Systems</td>
+              <td class="mono">April 2026</td>
+              <td class="mono"><a href="https://zenodo.org/records/19631245" target="_blank" rel="noopener">10.5281/zenodo.19631245</a></td>
+              <td class="mono" style="color:var(--ink-subtle);">In preparation</td>
+            </tr>
+            <tr>
+              <td class="mono">III</td>
+              <td>Mitochondrial Spectral Encoding as a Mechanism for Regime Restoration in Cross-Scale Bioelectric Systems</td>
+              <td class="mono">April 2026</td>
+              <td class="mono"><a href="https://zenodo.org/records/19663793" target="_blank" rel="noopener">10.5281/zenodo.19663793</a></td>
+              <td class="mono" style="color:var(--ink-subtle);">In preparation</td>
+            </tr>
+            <tr>
+              <td class="mono">IV</td>
+              <td>Cross-Scale Regime Architecture in Microbiome-Associated Genetic Variants</td>
+              <td class="mono">April 2026</td>
+              <td class="mono"><a href="https://zenodo.org/records/20128668" target="_blank" rel="noopener">10.5281/zenodo.20128668</a></td>
+              <td class="mono" style="color:var(--ink-subtle);">In preparation</td>
+            </tr>
+            <tr>
+              <td class="mono">IV-B</td>
+              <td>Cross-Scale Transition Dynamics: State-Dependent Thresholds in Coupled Biological Systems</td>
+              <td class="mono">September 2026</td>
+              <td class="mono"><a href="https://zenodo.org/records/23021634" target="_blank" rel="noopener">10.5281/zenodo.23021634</a></td>
+              <td class="mono" style="color:var(--ink-subtle);">In preparation</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="utility-strip" style="margin-top:14px;">
+        <button class="util-pill is-primary" type="button" data-bibtex-target="bibtex-series">Copy Full Series BibTeX (5 entries)</button>
+      </div>
+
+      <pre id="bibtex-series" hidden>@misc{rodriguez2026arc1,
+  author       = {Rodr{\'\i}guez, Merary},
+  title        = {A Spectral Operator for Cross-Scale Regime Classification},
+  year         = {2026},
+  note         = {ARC Framework (Conceived May 2025; Validated and Published 2026), Formal Operator Note v1.0},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.19079394},
+  url          = {https://zenodo.org/records/19079394}
+}
+
+@misc{rodriguez2026arc2,
+  author       = {Rodr{\'\i}guez, Merary},
+  title        = {Tripartite Constraint Architecture: Emergent Regime Formation in Cross-Scale Bioelectric Systems},
+  year         = {2026},
+  month        = apr,
+  note         = {More Human Than Human, ARC Series, Paper II, Formal Constraint Note v2.3},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.19631245},
+  url          = {https://zenodo.org/records/19631245}
+}
+
+@misc{rodriguez2026arc3,
+  author       = {Rodr{\'\i}guez, Merary},
+  title        = {Mitochondrial Spectral Encoding as a Mechanism for Regime Restoration in Cross-Scale Bioelectric Systems},
+  year         = {2026},
+  month        = apr,
+  note         = {More Human Than Human, ARC Series, Paper III, Computational Analysis v1.0},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.19663793},
+  url          = {https://zenodo.org/records/19663793}
+}
+
+@misc{rodriguez2026arc4,
+  author       = {Rodr{\'\i}guez, Merary},
+  title        = {Cross-Scale Regime Architecture in Microbiome-Associated Genetic Variants: An ARC Operator Application to Phenome-Wide Host-Microbiome Data},
+  year         = {2026},
+  month        = apr,
+  note         = {More Human Than Human, ARC Series, Paper IV, Empirical Application Note},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.20128668},
+  url          = {https://zenodo.org/records/20128668}
+}
+
+@misc{rodriguez2026arc4b,
+  author       = {Rodr{\'\i}guez, Merary},
+  title        = {Cross-Scale Transition Dynamics: State-Dependent Thresholds in Coupled Biological Systems},
+  year         = {2026},
+  month        = sep,
+  note         = {More Human Than Human, ARC Series, Paper IV-B, Formal Analytical Note},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.23021634},
+  url          = {https://zenodo.org/records/23021634}
+}</pre>
+    </section>
+
+    <footer class="paper-footer">
+      <div class="footer-nav">
+        <span>&copy; 2025&ndash;2026 Merary Rodríguez · More Human Than Human · Series I</span>
+        <a href="./arc-operator/">Begin with Paper I: ARC Spectral Operator &rarr;</a>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="./assets/js/monograph-shell.js"></script>
+  <script src="./assets/js/hub-visuals.js"></script>
+</body>
+</html>
