@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s), tau=2*Math.PI, {sin,cos,abs,sqrt}=Math;
 const gold='#edc182',blue='#8abaf5',teal='#6ecfba',white='#f6ecda',rust='#e38871',dim='#aab6c7';
 const colors=[teal,blue,gold,rust,'#c2a8e8'],five=[0,1,2,3,4];
 function surface(el){
-  const c=el.getContext('2d');
+  const c=ArcInk.context(el);
   function draw(t){
     const w=el.clientWidth,h=el.clientHeight,d=Math.min(3,devicePixelRatio);
     if(!w||!h)return;
@@ -217,7 +217,7 @@ hero.onkeydown=e=>{
   else tilt+=e.key==='ArrowUp'?-.14:.14;
   architecture();
 };
-new ResizeObserver(architecture).observe(hero);
+new ResizeObserver(architecture).observe(hero);window.addEventListener('arc-theme',()=>architecture());
 motion(hero,dt=>{
   if(!origin){
     ramp=Math.min(1,ramp+dt/1.8);
@@ -359,7 +359,7 @@ function lab(name,formula,note,read,draw,steps){
   if(living)root.querySelector('[data-reset]').addEventListener('click',()=>{
     sequence=true;scene.time=scene.turn=progress=0;pose(1);render();
   });
-  refresh();new ResizeObserver(render).observe(el);
+  refresh();new ResizeObserver(render).observe(el);window.addEventListener('arc-theme',()=>render());
 }
 lab('variants',tex`d(v)=\sum_{j=1}^{13}\mathbf{1}[v_j=v]`,
  'Count the table rows for the selected variant. ',

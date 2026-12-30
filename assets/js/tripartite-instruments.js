@@ -8,7 +8,7 @@
   function graph(c,x0,x1,y0,y1,xt,yt,xLabel,yLabel){
     const w=c.clientWidth,h=c.clientHeight-(c.closest('#intersection,#rank')?92:0),d=Math.min(devicePixelRatio||1,2);
     c.width=Math.round(w*d);c.height=Math.round(c.clientHeight*d);
-    const g=c.getContext('2d');g.scale(d,d);
+    const g=ArcInk.context(c);g.scale(d,d);
     const L=40,T=35,W=w-L-24,H=h-80;
     const X=v=>L+(v-x0)/(x1-x0)*W,Y=v=>T+H-(v-y0)/(y1-y0)*H;
     const text=(s,x,y,col,align='center')=>{
@@ -36,7 +36,7 @@
   // Parallel projection. Every section is sampled directly from the same
   // teaching model as the flat plot. Only the sheet of ink has perspective.
   function relief(c,id,s){
-    const g=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight;
+    const g=ArcInk.context(c),w=c.clientWidth,h=c.clientHeight;
     const gain=id==='intersection',ranked=id==='rank';
     const depth=gain?s.f/60-1/3:ranked?(s.b+.6)/1.2:s.alpha;
     const xName=gain?'Gain u':ranked?'Coordinate w':'Frequency (Hz)';
@@ -207,12 +207,12 @@
       if(changeView)changeView(s.surface===1);
       set(s);
     });
-    new ResizeObserver(draw).observe(c);draw();
+    new ResizeObserver(draw).observe(c);window.addEventListener('arc-theme',()=>draw());draw();
   }
 
   // A one-dimensional readout of the very same slice, with its original x scale.
   function rail(c,map,low,high,probe,from,to,caption,note,color){
-    const g=c.getContext('2d'),y=c.clientHeight-39;
+    const g=ArcInk.context(c),y=c.clientHeight-39;
     g.restore();
     g.fillStyle='#080f19';g.fillRect(0,y-51,c.clientWidth,90);
     g.textAlign='left';g.font='11px monospace';g.fillStyle=ivory;
@@ -306,7 +306,7 @@
     guide.textContent='Tolerance sets a cutoff of '+fmt(cutoff)+' Hz. '+(cutoff<=30?
       'The 30 Hz limit keeps the blue band fixed. Select Tight, then move tolerance to change its width.':
       'This sets the left edge of the blue band. Raising tolerance widens it toward 30 Hz.');
-    const band=c.getContext('2d').createLinearGradient(X(a.lo),0,X(70),0);
+    const band=ArcInk.context(c).createLinearGradient(X(a.lo),0,X(70),0);
     band.addColorStop(0,blue+'50');band.addColorStop(.5,blue+'20');band.addColorStop(1,blue+'43');
     rect(a.lo,.755,70,1,band);
     path([[cutoff,.755],[cutoff,1]],teal,2,false,[3,3]);
@@ -319,7 +319,7 @@
     }
     const arc=(lo,hi)=>series(300,t=>{const f=lo+(hi-lo)*t;return [f,J(a.score(f))]});
     // Fill only the admissible portion beneath the actual objective.
-    const ink=c.getContext('2d').createLinearGradient(0,Y(.755),0,Y(1));
+    const ink=ArcInk.context(c).createLinearGradient(0,Y(.755),0,Y(1));
     ink.addColorStop(0,'#edc18203');ink.addColorStop(1,'#edc1829a');
     path([[a.lo,.755],...arc(a.lo,70),[70,.755]],ink,1,true);
     for(const f of a.peaks)path([[f,.755],[f,J(a.max)]],gold,1.2,false,[2,3]);
@@ -461,7 +461,7 @@
         const A=segment[0],B=segment[1];
         const dx=X(B[0])-X(A[0]),dy=Y(B[1])-Y(A[1]),len=Math.hypot(dx,dy);
         if(len>25){
-          const ctx=c.getContext('2d');
+          const ctx=ArcInk.context(c);
           ctx.save();ctx.translate(X(A[0])+dx*.58,Y(A[1])+dy*.58);ctx.rotate(Math.atan2(dy,dx));
           ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(5,0);ctx.lineTo(-4,-4);ctx.lineTo(-4,4);ctx.fill();ctx.restore();
         }

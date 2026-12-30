@@ -74,6 +74,11 @@ const PublishedFigures = (() => {
     };
     bar.append(label,button);
     before.before(bar);
+    if(host.id!=='fig-2'){
+      const sync=()=>{if(host.classList.contains('original-plate')!==ArcInk.light())button.click()};
+      sync();
+      window.addEventListener('arc-theme',sync);
+    }
     return bar;
   }
 

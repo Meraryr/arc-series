@@ -25,6 +25,8 @@
   <link rel="stylesheet" href="../assets/css/finding.css">
   <script defer src="../assets/js/spectral-ink.js"></script>
   <link rel="canonical" href="https://meraryr.github.io/arc-series/arc-operator/">
+  <link rel="stylesheet" href="../assets/css/appearance.css">
+  <script src="../assets/js/appearance.js"></script>
 </head>
 <body>
   <nav class="hud-bar" aria-label="Publication">
@@ -36,6 +38,11 @@
     <div class="reading-position"><span id="hud-section">Paper I</span><span id="hud-pct">0%</span></div>
     <div class="hud-right">
       <a href="#abstract">Abstract</a><a href="#instruments">Instruments</a><a href="#references">References</a>
+      <button id="appearance" type="button" aria-label="White background" aria-pressed="false" title="White background">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+          <path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>
+        </svg><span></span></button>
       <button class="hud-nav-trigger" id="hud-nav-trigger" type="button" aria-expanded="false" aria-controls="series-drawer" aria-label="ARC Series menu"><span>ARC Series　⌄</span><svg aria-hidden="true" width="18" height="16" viewBox="0 0 18 16"><path stroke="currentColor" d="M0 2h18M0 8h18M0 14h18"/></svg></button>
     </div>
     <div class="hud-track" aria-hidden="true"><div class="hud-fill" id="hud-fill"></div></div>
@@ -117,8 +124,8 @@
           <span>Abstract</span>
           <span class="tag tag-computed">Computational &amp; Theoretical</span>
         </div>
-        <p>The Adaptive Regime Classifier <button class="sym-def" type="button" data-sym-title="ARC Composite Operator" data-sym-desc="Deterministic three-stage operator mapping physical system state X via relation construction (R), self-adjoint spectral decomposition (S), and geometric regime classification (G) to Gamma in {FREE, BOUND, THRESHOLD}." data-sym-sec="Section 1 · Eq. (1)">\(\mathcal{A} = \mathcal{G} \circ \mathcal{S} \circ \mathcal{R}\)</button> maps interactions in a physical system to a spectrum and uses its geometry to distinguish FREE, THRESHOLD and BOUND regimes.</p>
-        <p>For constrained water at <button class="sym-def" type="button" data-sym-title="Water reference (277.15 K)" data-sym-desc="4.00 C (277.15 K): Paper I uses density 999.97 kg/m^3, sound speed 1421.6 m/s, and kinematic viscosity 1.567 x 10^-6 m^2/s." data-sym-sec="Section 2 · Paper I inputs">\(T = 277.15\text{ K}\)</button>, three dispersion models place the dominant spectral peaks in the 40–50 Hz band. Paper I reports that controls initialized at 35 and 50 Hz both moved toward 41 Hz. At fixed dispersion and mode index, the model predicts that doubling the structural length divides the eigenfrequency by four.</p>
+        <p>The Adaptive Regime Classifier <button class="sym-def" type="button" data-sym-title="ARC Composite Operator" aria-label="ARC Composite Operator" data-sym-desc="Deterministic three-stage operator mapping physical system state X via relation construction (R), self-adjoint spectral decomposition (S), and geometric regime classification (G) to Gamma in {FREE, BOUND, THRESHOLD}." data-sym-sec="Section 1 · Eq. (1)">\(\mathcal{A} = \mathcal{G} \circ \mathcal{S} \circ \mathcal{R}\)</button> maps interactions in a physical system to a spectrum and uses its geometry to distinguish FREE, THRESHOLD and BOUND regimes.</p>
+        <p>For constrained water at <button class="sym-def" type="button" data-sym-title="Water reference (277.15 K)" aria-label="Water reference (277.15 K)" data-sym-desc="4.00 C (277.15 K): Paper I uses density 999.97 kg/m^3, sound speed 1421.6 m/s, and kinematic viscosity 1.567 x 10^-6 m^2/s." data-sym-sec="Section 2 · Paper I inputs">\(T = 277.15\text{ K}\)</button>, three dispersion models place the dominant spectral peaks in the 40–50 Hz band. Paper I reports that controls initialized at 35 and 50 Hz both moved toward 41 Hz. At fixed dispersion and mode index, the model predicts that doubling the structural length divides the eigenfrequency by four.</p>
       </div>
       <div class="utility-strip" aria-label="Quick navigation and citation tools">
         <a class="util-pill" href="#sec-1">Equations</a>
@@ -304,7 +311,7 @@
           <div class="eq-scroll">$$\mathcal{G} : (\lambda, V, C) \longrightarrow \Gamma \in \{\mathrm{FREE}, \mathrm{BOUND}, \mathrm{THRESHOLD}\}$$</div>
           <span class="eq-num">&nbsp;</span>
         </div>
-        <p>Maps the spectral representation to a classified geometric regime based on spectral stability criteria derived from the eigenstructure. Regimes correspond to the sign and magnitude structure of the spectral response function <button class="sym-def" type="button" data-sym-title="Spectral Response Function A(omega)" data-sym-desc="Constitutive profile term in 1/c^2(r) = A(omega) + C(omega)/r: negative values produce evanescent BOUND modes, positive values produce propagating FREE modes, and near-zero marks THRESHOLD." data-sym-sec="Sections 1.3, 1.6, 9 · Eqs. (3)-(5)">\(A(\omega)\)</button>, defined in Section 1.6:</p>
+        <p>Maps the spectral representation to a classified geometric regime based on spectral stability criteria derived from the eigenstructure. Regimes correspond to the sign and magnitude structure of the spectral response function <button class="sym-def" type="button" data-sym-title="Spectral Response Function A(omega)" aria-label="Spectral Response Function A(omega)" data-sym-desc="Constitutive profile term in 1/c^2(r) = A(omega) + C(omega)/r: negative values produce evanescent BOUND modes, positive values produce propagating FREE modes, and near-zero marks THRESHOLD." data-sym-sec="Sections 1.3, 1.6, 9 · Eqs. (3)-(5)">\(A(\omega)\)</button>, defined in Section 1.6:</p>
         <div class="table-wrap">
           <table class="sci-table">
             <thead>
@@ -332,7 +339,7 @@
           <div class="eq-scroll">$$\omega_n = \frac{D}{a_0^2} \cdot \frac{1}{n^2}, \qquad n = 1, 2, 3, \dots$$</div>
           <span class="eq-num">(2)</span>
         </div>
-        <p>where <button class="sym-def" type="button" data-sym-title="Dispersion Constant D" data-sym-desc="Medium dispersion parameter (m^2/s) governing quadratic dispersion omega = D k^2. For the kinematic viscosity example at 277.15 K, D = nu = 1.567 x 10^-6 m^2/s." data-sym-sec="Sections 1.6 & 2 · Eqs. (2), (6)">\(D\)</button> is the dispersion constant of the medium and <button class="sym-def" type="button" data-sym-title="Characteristic Structural Scale a_0" data-sym-desc="Characteristic physical length scale (m) of the medium, spanning nuclear radius (~10^-15 m) to Del Giudice aqueous coherence domains (10^-7 to 10^-4 m)." data-sym-sec="Sections 1.6, 3 & 9 · Eqs. (2), (8), (9)">\(a_0\)</button> is its characteristic structural scale. The constitutive profile produces a physically meaningful stop-band condition:</p>
+        <p>where <button class="sym-def" type="button" data-sym-title="Dispersion Constant D" aria-label="Dispersion Constant D" data-sym-desc="Medium dispersion parameter (m^2/s) governing quadratic dispersion omega = D k^2. For the kinematic viscosity example at 277.15 K, D = nu = 1.567 x 10^-6 m^2/s." data-sym-sec="Sections 1.6 & 2 · Eqs. (2), (6)">\(D\)</button> is the dispersion constant of the medium and <button class="sym-def" type="button" data-sym-title="Characteristic Structural Scale a_0" aria-label="Characteristic Structural Scale a_0" data-sym-desc="Characteristic physical length scale (m) of the medium, spanning nuclear radius (~10^-15 m) to Del Giudice aqueous coherence domains (10^-7 to 10^-4 m)." data-sym-sec="Sections 1.6, 3 & 9 · Eqs. (2), (8), (9)">\(a_0\)</button> is its characteristic structural scale. The constitutive profile produces a physically meaningful stop-band condition:</p>
         <div class="eq-plate" id="regime-equations" data-equation="bound">
           <div class="eq-scroll">$$A(\omega) &lt; 0 \implies \text{bound eigenstate (evanescent regime)}$$</div>
           <span class="eq-num">(3)</span>
@@ -350,7 +357,7 @@
           <div class="eq-scroll">$$k_{\mathrm{cross}} = \frac{c_L}{D}, \qquad f_{\mathrm{cross}} = \frac{c_L^2}{2\pi D}$$</div>
           <span class="eq-num">(6)</span>
         </div>
-        <p>where <button class="sym-def" type="button" data-sym-title="Longitudinal Wave Speed c_L" data-sym-desc="Paper I reference speed of sound in liquid water at T = 277.15 K: c_L = 1421.6 m/s." data-sym-sec="Sections 1.6, 2 & 5 · Eq. (6)">\(c_L\)</button> is the longitudinal wave speed of the medium. The default values give a wavelength of approximately 6.93 nm, below the 100 nm to 100 µm comparison interval discussed alongside Del Giudice et al. <button class="cite-ref" type="button" data-ref="3">[3]</button> in Section 6. The crossover wavelength and the structural parameter \(a_0\) are distinct quantities.</p>
+        <p>where <button class="sym-def" type="button" data-sym-title="Longitudinal Wave Speed c_L" aria-label="Longitudinal Wave Speed c_L" data-sym-desc="Paper I reference speed of sound in liquid water at T = 277.15 K: c_L = 1421.6 m/s." data-sym-sec="Sections 1.6, 2 & 5 · Eq. (6)">\(c_L\)</button> is the longitudinal wave speed of the medium. The default values give a wavelength of approximately 6.93 nm, below the 100 nm to 100 µm comparison interval discussed alongside Del Giudice et al. <button class="cite-ref" type="button" data-ref="3">[3]</button> in Section 6. The crossover wavelength and the structural parameter \(a_0\) are distinct quantities.</p>
         <!-- V3 INSTRUMENT 2 (EQS. 2 & 6): Reconciled omega vs f Dispersion Crossover Plane -->
         <figure class="instrument-plate" id="calc-eq2-eq6">
           <div class="tools">

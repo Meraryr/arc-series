@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const $=q=>document.querySelector(q);
-  const canvas=$('#hub-hero-canvas'),ctx=canvas.getContext('2d');
+  const canvas=$('#hub-hero-canvas'),ctx=ArcInk.context(canvas);
   const tau=2*Math.PI,{sin,cos}=Math;
   const inks=['#ebc282','#7bd6c1','#88bdf2','#e58c74','#c6a6ea'];
   const sample=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i*tau/n));
@@ -102,7 +102,7 @@
     else return;
     e.preventDefault();draw();
   };
-  new ResizeObserver(draw).observe(canvas);
+  new ResizeObserver(draw).observe(canvas);window.addEventListener('arc-theme',()=>draw());
   Publication.animate(canvas,dt=>{if(!drag){drift+=dt*tau/72;draw()}});
   const drawer=$('#series-drawer'),trigger=$('#hud-nav-trigger');
   drawer.onclick=e=>{if(e.target.closest('a'))trigger.click()};

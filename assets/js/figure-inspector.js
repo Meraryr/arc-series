@@ -39,7 +39,7 @@ const FigureInspector = ({canvas, source, plot, frame, pixelX, setup}) => {
     const x=(pane-sw*scale)/2,y=wide?(h-sh*scale)/2:12;
     const at=f=>x+(pixelX(f)-sx)*scale;
     const top=y+(plot.top-sy)*scale,bottom=y+(plot.bottom-sy)*scale;
-    ctx.drawImage(PublishedFigures.raster(image),sx,sy,sw,sh,x,y,sw*scale,sh*scale);
+    ctx.drawImage(ArcInk.light() ? image : PublishedFigures.raster(image),sx,sy,sw,sh,x,y,sw*scale,sh*scale);
     if(state.band){
       ctx.fillStyle='#69e3c92b';ctx.fillRect(at(40),top,at(50)-at(40),bottom-top);
     }

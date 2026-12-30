@@ -2,7 +2,7 @@
 // their common volume is exactly the cube [-h,h]^3.
 (() => {
   const canvas=document.querySelector('#intersection-model');
-  const ctx=canvas.getContext('2d');
+  const ctx=ArcInk.context(canvas);
   const tau=2*Math.PI, colors=['#e5be7d','#86bcfa','#61d6bc'];
   let yaw=.73, tilt=.57, drag;
   const layers=[0,1,2].map(i=>{
@@ -95,5 +95,5 @@
   };
   document.querySelector('#home-view').onclick=reset;
   Publication.animate(canvas,dt=>{if(!drag){rotate(.075*dt,0)}});
-  new ResizeObserver(draw).observe(canvas);draw();
+  new ResizeObserver(draw).observe(canvas);window.addEventListener('arc-theme',()=>draw());draw();
 })();

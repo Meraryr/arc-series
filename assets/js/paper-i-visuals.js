@@ -22,7 +22,7 @@
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
     }
-    const ctx = canvas.getContext('2d');
+    const ctx = ArcInk.context(canvas);
     // Start every instrument frame with the same paint state across tabs and resets.
     if (canvas.classList.contains("plot-canvas")) {ctx.restore();ctx.save();ctx.beginPath();}
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -2171,6 +2171,7 @@
     });
     Publication.animate(reticleCanvas,dt=>{drawFig3(true,dt);});
     window.addEventListener('resize',renderAll);
+    window.addEventListener('arc-theme',renderAll);
   }
   let referencePhase=0, samplePhase=0;
   function renderAll(){
