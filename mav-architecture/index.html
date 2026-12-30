@@ -93,7 +93,7 @@
 <section class="reading" id="abstract" data-hud-label="Overview">
 <p class="edition-line">Empirical Application Note · April 2026</p>
 <div class="abstract-plate"><div class="plate-kicker"><span>At the boundary between regimes</span></div>
-<p>How can three localized regulatory patterns coexist with a propagating one? Paper IV applies the Adaptive Regime Classifier to published associations between the human genome, gut microbiome and disease.</p>
+<p>How can three localized regulatory patterns coexist with a propagating one? Paper IV applies the Adaptive Regime Classifier to an encoding of host–microbiome associations and one contextual observation from the author’s ARC analysis.</p>
 <p id="validation">Across four biological scales, ARC assigns the combined structure to <strong>THRESHOLD</strong>. The paper identifies <em>Lachnospiraceae</em> as the sole FREE pattern and proposes that it connects the three BOUND subsystems.</p>
 <div class="findings"><div>Findings<strong>15</strong></div><div>Bridges<strong>35</strong></div><div>Stability<strong>0.9996</strong></div></div></div>
 <pre hidden id="citation">@misc{rodriguez2026arc4,
@@ -125,8 +125,8 @@
 <div class="presets"><button class="ctrl-btn" data-set="2">Celiac disease</button><button class="ctrl-btn" data-set="13">DVT · C</button><button class="ctrl-btn" data-eq aria-expanded="false">Equation</button></div>
 <figcaption class="figure-caption">The signed contrast compares the two published odds ratios. Zero means equal estimates. These are odds ratios for the indicated allele, not individual risk predictions.</figcaption></figure></section>
 <section class="paper-section" id="patterns" data-hud-label="Regime architecture">
-<h2><span class="sec-num">03 </span>Three localized patterns and one propagator</h2><p>Paper IV organizes fifteen findings into four groups. ARC V9.2 classifies each group separately, then runs the operator on the complete set. Only the combined analysis returns THRESHOLD.</p>
-<p>The triadic loop links the host variant, microbial composition and disease. The other patterns concern <em>Lachnospiraceae</em>, the proposed Heart–Liver–Gut axis of rs11751024, and PD-1/TCR immune phase gating with HLA clustering.</p>
+<h2><span class="sec-num">03 </span>Three localized patterns and one propagator</h2><p>Paper IV groups fifteen encoded entries into four patterns. ARC V9.2 classified each pattern separately and then all fifteen together. Only the combined analysis returned THRESHOLD.</p>
+<p>The triadic loop links the host variant, microbial composition and disease. The other patterns concern <em>Lachnospiraceae</em>, the proposed Heart–Liver–Gut axis of rs11751024, and the proposed link between PD-1/TCR phase gating and HLA clustering.</p>
 <figure class="instrument-plate" id="patterns-lab">
 <div class="tools"><span class="prov-badge is-live">ARC V9.2 · Reported</span><div><button class="ctrl-btn" data-run>Play</button><button class="ctrl-btn" data-reset>Reset</button><button class="ctrl-btn" data-share>Copy link</button></div></div>
 <div class="guide-row"><button class="ctrl-btn" data-guide>Explore the Finding</button><span data-step></span></div>
@@ -140,7 +140,7 @@
 <div class="original4"><img loading="lazy" src="../assets/figures/iv-1.png" alt="Three BOUND patterns within the proposed Lachnospiraceae field."></div>
 <a href="../assets/figures/iv-1.png" target="_blank" rel="noopener">Open the original at full resolution ↗</a></details>
 <details class="side4"><summary>How the 15 findings were encoded</summary>
-<p>The author selected directed relationships between at least two biological entities and recorded condition, outcome, direction, scale, strength, p-value and context. Where effect sizes were unavailable, significance informed strength. P1–P4 contain 4, 4, 3 and 4 findings. These are author-constructed inputs, distinct from the 13 replicated PNAS rows.</p>
+<p>The four patterns contain 4, 4, 3 and 4 entries. Each records condition, outcome, direction, scale, strength, a p-value field and context. These author-constructed inputs are distinct from the 13 replicated PNAS rows. The recovered 42 Hz entry has strength 0.89. Its assigned field value of 0.001 has no documented statistical derivation and cannot establish significance.</p>
 <p>ARC constructs relations, performs spectral decomposition and classifies the geometry. The paper reports reproduction in two computational environments. This edition displays those results and calculates descriptive comparisons from them.</p></details></section>
 <section class="paper-section" id="fusion" data-hud-label="Fusion cascade">
 <h2><span class="sec-num">04 </span>What changes under fusion?</h2>
@@ -196,9 +196,9 @@
 <p>The paper predicts a shift toward BOUND with reduced <em>Lachnospiraceae</em>, a positive association between abundance and 40–45 Hz tissue activity, and nonlinear responses near the proposed boundary. It also predicts spatial enrichment along the rs11751024 anatomical axis and different signal classifications in carriers and non-carriers. These remain open empirical questions.</p></details>
 <details class="scientific-notes" id="notes"><summary>Scientific notes · Sources and scope</summary>
 <p>The manuscript is dated April 2026 and the DOI was issued in May. The biobank instruments use <a href="https://doi.org/10.1073/pnas.2200551119">Markowitz et al. [4], Table 2</a>. The authors share <a href="https://doi.org/10.6084/m9.figshare.16900330.v1">PheWAS summary statistics</a> and <a href="https://doi.org/10.6084/m9.figshare.16893406.v1">variant annotations</a> on Figshare. The regime and fusion instruments follow Paper IV. The reported classifications describe encoded relationships and do not establish causal effects or a measured critical transition.</p>
-<p>Section 2.3 attributes one P2 contextual item to unpublished ARC work from May 2025. Page 14 instead states that all inputs were published. The item is treated here as author context pending clarification.</p>
-<p>Section 7 explores links with immune, metabolic, neural and endocrine signaling. These studies provide biological context. Reference [14] has a mismatched DOI and cannot substantiate the specific checkpoint claim as cited.</p></details>
-<details class="side4"><summary>References · Paper IV [1–14]</summary><ol class="refs"><li><a href="https://doi.org/10.5281/zenodo.19079394">Rodríguez M. (2026). The ARC Operator: Spectral Regime Classification Across Scales. Zenodo ↗</a></li>
+<p><strong>Input provenance.</strong> P2 includes an approximately 42 Hz observation from Rodríguez’s unpublished May 2025 ARC analysis as context for the <em>Lachnospiraceae</em> abundance threshold. Markowitz et al. did not report it. Its contribution to the classifications has not been isolated.</p>
+<p><strong>Checkpoint therapy.</strong> Vacca et al. [14] review microbial associations with treatment response. Frankel et al. [15] found <em>Dorea formicigenerans</em> enriched among pembrolizumab responders. Oscillatory PD-1/TCR phase gating is the author’s hypothesis.</p></details>
+<details class="side4"><summary>References · Revised Paper IV [1–15]</summary><ol class="refs"><li><a href="https://doi.org/10.5281/zenodo.19079394">Rodríguez M. (2026). The ARC Operator: Spectral Regime Classification Across Scales. Zenodo ↗</a></li>
 <li><a href="https://doi.org/10.5281/zenodo.19631245">Rodríguez M. (2026). Tripartite Constraint Architecture: Emergent Regime Formation in Cross-Scale Bioelectric Systems. Zenodo ↗</a></li>
 <li><a href="https://doi.org/10.5281/zenodo.19663793">Rodríguez M. (2026). Mitochondrial Spectral Encoding as a Mechanism for Regime Restoration in Cross-Scale Bioelectric Systems. Zenodo ↗</a></li>
 <li><a href="https://doi.org/10.1073/pnas.2200551119">Markowitz et al. · Microbiome-associated human genetic variants impact phenome-wide disease risk · PNAS 119(26) ↗</a></li>
@@ -211,7 +211,9 @@
 <li><a href="https://doi.org/10.3389/fimmu.2025.1513599">Deng et al. · Autoimmune neurological diseases ↗</a></li>
 <li><a href="https://doi.org/10.1016/j.cell.2024.09.019">Wu et al. · Core microbiome signature ↗</a></li>
 <li><a href="https://doi.org/10.1007/s12035-025-04846-0">Ramadan et al. · Gut–brain axis ↗</a></li>
-<li>The printed DOI resolves to <a href="https://doi.org/10.1111/1751-2980.12763">issue information</a>. The title matches <a href="https://doi.org/10.3390/microorganisms8040573">Vacca et al. (2020)</a>. Intended source unconfirmed.</li></ol></details></section><footer class="paper-footer"><div class="footer-nav"><a href="../mitochondrial-encoding/">← Paper III</a><a href="#top">Back to opening ↑</a></div></footer></article></div></main>
+<li><a href="https://doi.org/10.3390/microorganisms8040573">Vacca et al. (2020) · The controversial role of human gut Lachnospiraceae ↗</a></li>
+<li><a href="https://doi.org/10.1016/j.neo.2017.08.004">Frankel et al. (2017) · Gut microbiota and immune checkpoint therapy efficacy in melanoma ↗</a></li></ol>
+<p>These sources support the revised discussion. The <a href="https://doi.org/10.1111/1751-2980.12763">original DOI for [14]</a> identifies issue information. The historical selection remains unconfirmed.</p></details></section><footer class="paper-footer"><div class="footer-nav"><a href="../mitochondrial-encoding/">← Paper III</a><a href="#top">Back to opening ↑</a></div></footer></article></div></main>
 <div id="figure-equation" role="tooltip" hidden><strong></strong><div class="stage-math"></div><span></span><div class="equation-value"></div></div>
 <script defer src="../assets/vendor/katex/katex.min.js"></script>
 <script defer src="../assets/vendor/katex/auto-render.min.js"></script>
