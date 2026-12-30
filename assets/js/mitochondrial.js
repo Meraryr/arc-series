@@ -86,10 +86,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
 // Lamellar morphology after Jans et al. Fig. 6. Coordinates are schematic.
 // A single rigid view transform acts AFTER the curved body is constructed.
 const hero=$('#organelle'),paint=surface(hero);
-const homeYaw=.32,homeRoll=.48;
+const homeYaw=.39,homeRoll=.59;
+let isolated=false,orbit=0,settle=0;
 let yaw=homeYaw,roll=homeRoll,elapsed=0;
 const degrees=a=>Math.round(Math.atan2(sin(a),cos(a))*360/tau);
-const syncHero=inspect(hero,'View geometry · Whole mitochondrion',
+const syncHero=inspect(hero,'View geometry · Membrane rotation',
  String.raw`p'=R_y(\theta)R_x(\phi)\,p`,
  'The same rotation applies to both membranes and every crista. Local changes in spacing are illustrative.',
  ()=> 'Yaw '+degrees(yaw)+'° · Roll '+degrees(roll)+'°');
@@ -99,17 +100,20 @@ const wall=.854;
 // end meet the inner boundary membrane in the same local coordinates.
 const sheets=[-.831,-.705,-.554,-.393,-.25,-.109,.046,.217,.378,.516,.678,.819]
  .map((u,i)=>{
-   const bow=.054*cos(i*1.31),skew=.024*sin(2.11*i);
+   // A gently warped, flattened lumen tapers into two slit-like necks.
+   // Rotate the entire local cross section, keeping both lips on the wall.
+   const tilt=.16*sin(i*1.73),bow=.023*cos(i*1.31);
    const mesh=sample(24,s=>{
      const a=tau*s;
      return sample(36,t=>{
        const v=2*t-1,mid=1-v*v;
-       const wide=.09+(.48+.08*sin(i*2.25))*(1-v**6);
-       const x=u+skew*v+mid*(bow+.017*sin(v*5+i))+
-         (.016+.022*mid)*cos(a);
-       const z=wide*sin(a);
+       const neck=.085+.019*sin(i+v);
+       const wide=neck+(.46+.087*sin(i*2.25))*(1-v**8)**1.6;
+       const z=wide*sin(a)+.035*mid*cos(5*v+i);
        const y=v*sqrt(wall*wall-z*z);
-       return [x,y,z];
+       const x=u+.011*v*sin(i*2.11)+mid*(bow+.009*sin(5*v+i+3*z))
+         +(.012+.010*mid)*cos(a)+.012*z;
+       return [x,y*cos(tilt)-z*sin(tilt),z*cos(tilt)+y*sin(tilt)];
      });
    });
    return {mesh,col:i%3===1?blue:teal};
@@ -124,7 +128,7 @@ function shift(i,t){
  const pair=Math.floor(i/2);
  const d=approach(t,[12,-1,6,19,1,15][pair],5+pair%3)
        +.61*approach(t,[0,10,20,4,16,-2][pair],6);
- return (i%2?-1:1)*.032*d;
+ return (i%2?-1:1)*.015*d;
 }
 function organelle(){
  paint(({w,h,c,line,ring})=>{
@@ -162,17 +166,40 @@ function organelle(){
          .86,front?.14+.43*(1-depth)**2:.43,8);
      }
    }
-   envelope(false);
-   const layers=sheets.map(({mesh,col},i)=>{
-     const dx=shift(i,elapsed);
-     const rows=mesh.map(row=>row.map(([u,y,z],k)=>{
-       const v=(k-18)/18;
-       return project(u+dx*(.32+.68*v*v),y,z);
+   if(!isolated)envelope(false);
+   // Keep a section of inner boundary membrane around each opening.
+   // The first contour reuses the junction vertices exactly.
+   function collar(row){
+     const cx=row.reduce((sum,p)=>sum+p[0],0)/row.length;
+     const angle=Math.atan2(row[0][2],row[0][1]);
+     const rings=sample(9,t=>row.map(([u,y,z],j)=>{
+       const a=tau*j/24;
+       const theta=Math.atan2(z,y);
+       const gap=Math.atan2(sin(theta-angle),cos(theta-angle));
+       const phi=theta+t*(Math.sign(gap)*.57*abs(sin(a))-gap);
+       return shell(u+t*(cx+.176*cos(a)-u),phi,wall);
      }));
-     return {col,rows,depth:rows[0][18][2]};
-   });
+     for(const path of rings)spectralInk(c,path,blue,.9,.67,3);
+     for(let j=0;j<24;j++)spectralInk(c,rings.map(r=>r[j]),blue,.83,.55,3);
+   }
+   if(isolated){
+     const [x,y]=project(.046,0,0);
+     c.scale(1.73,1.73);c.translate(-x,-y);
+   }
+   const layers=sheets.map(({mesh,col},i)=>{
+     if(isolated&&i!==6)return null;
+     const dx=shift(i,elapsed);
+     const local=mesh.map(row=>row.map(([u,y,z],k)=>{
+       const v=(k-18)/18;
+       return [u+dx*(.32+.68*v*v),y,z];
+     }));
+     const rows=local.map(row=>row.map(p=>project(...p)));
+     return {col,local,rows,depth:rows[0][18][2]};
+   }).filter(Boolean);
    layers.sort((a,b)=>a.depth-b.depth);
-   for(const {col,rows} of layers){
+   for(const {col,rows,local} of layers){
+     const patch=k=>collar(local.map(r=>r[k]));
+     if(isolated)for(const k of [0,36])if(rows[0][k][2]<0)patch(k);
      // Composite the front of each thin sheet over the more distant sheets.
      // This keeps the axial view from summing a dozen transparent grids.
      const facingFactor=-sn;
@@ -181,6 +208,12 @@ function organelle(){
      for(const [x,y] of outline)c.lineTo(x,y);
      c.closePath();
      c.fillStyle='rgba(9,24,33,'+(.18+.70*abs(sn))+')';c.fill();
+     // Soft depth cue across the face, retaining the spectral line drawing.
+     const near=rows[6][18][2]>rows[18][18][2]?6:18;
+     const far=24-near;
+     const tint=c.createLinearGradient(...rows[far][18].slice(0,2),...rows[near][18].slice(0,2));
+     tint.addColorStop(0,col+'0d');tint.addColorStop(.68,col+'46');tint.addColorStop(1,col+'17');
+     c.fillStyle=tint;c.fill();
      const [x,y]=rows[0][18],r=m*.113;
      const wash=c.createRadialGradient(x,y,0,x,y,r);
      wash.addColorStop(0,col+'24');wash.addColorStop(1,col+'00');
@@ -190,13 +223,19 @@ function organelle(){
      rows.slice(0,-1).forEach((row,k)=>{
        const rim=k===6||k===18;
        const facing=facingFactor*cos(k*tau/24);
-       if(!rim&&k%2)return;
+       if(!isolated&&!rim&&k%2)return;
        spectralInk(c,row,col,rim?1.53:.86,rim?.99:.58+.25*facing,6);
      });
      for(const k of [0,36]){
-       line(cross(k),gold,1.2);
+       if(isolated&&rows[0][k][2]>=0)patch(k);
+       line(cross(k),gold,isolated?2:1.2);
        spectralInk(c,cross(k),white,.8,.74,4);
      }
+   }
+   if(isolated)return;
+   for(let j=0;j<16;j++){
+     const a=tau*j/16;
+     spectralInk(c,sample(72,t=>shell(-cos(t*Math.PI),a,wall)),teal,.76,.28,6);
    }
    envelope(true);
    for(const a of [-roll,Math.PI-roll]){
@@ -206,10 +245,6 @@ function organelle(){
        line(edge,col+'30',4);
        line(edge,col,width);c.globalAlpha=1;
      }
-   }
-   // The side rails turn with the junctions and reveal roll even end-on.
-   for(const a of [0,Math.PI]){
-     spectralInk(c,sample(120,t=>shell(-cos(t*Math.PI),a,wall)),gold,1.45,.94);
    }
  });syncHero();
 }
@@ -267,11 +302,24 @@ hero.addEventListener('pointermove',e=>{
 });
 function release(e){
   if(e.pointerId!==origin?.id)return;
-  origin=null;
+  settle=2;origin=null;
 }
 for(const event of ['pointerup','pointercancel','lostpointercapture'])hero.addEventListener(event,release);
-$('#home').onclick=()=>{yaw=homeYaw;roll=homeRoll;elapsed=0;organelle()};
+const fold=$('#fold');
+let savedView;
+function setFold(on){
+  if(on)savedView=[yaw,roll];
+  isolated=on;
+  [yaw,roll]=on?[.58,.91]:savedView||[homeYaw,homeRoll];
+  fold.textContent=on?'Whole view':'One fold';
+  hero.closest('.model').classList.toggle('isolated',on);
+  $('#view-note').textContent=on?'Gold junctions · Blue inner boundary membrane':'Drag to rotate · Tap for math';
+  settle=2;organelle();
+}
+fold.onclick=()=>setFold(!isolated);
+$('#home').onclick=()=>{savedView=null;orbit=elapsed=0;setFold(false)};
 hero.onkeydown=e=>{
+  settle=2;
   if(e.key==='Home')return $('#home').click();
   if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
   e.preventDefault();
@@ -283,6 +331,12 @@ new ResizeObserver(organelle).observe(hero);window.addEventListener('arc-theme',
 motion(hero,dt=>{
   if(origin)return;
   elapsed=(elapsed+dt)%29;
+  // A bounded change of camera angle, shared by shell and attached folds.
+  settle=Math.max(0,settle-dt);
+  const next=orbit+dt*.32*Math.max(0,1-settle);
+  yaw+=.26*(sin(next)-sin(orbit));
+  roll+=.24*(sin(next*.72)-sin(orbit*.72));
+  orbit=next;
   organelle();
 });
 
