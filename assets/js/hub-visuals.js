@@ -1,192 +1,132 @@
-/* ==========================================================================
-   SERIES HUB VISUALS: Ambient Coordinate Wavefield & Cross-Paper Map
-   ========================================================================== */
-
-(function () {
+(() => {
   'use strict';
-
-  // 1. Subtle technical eigenmode background canvas in hero
-  const bgCanvas = document.getElementById('hub-hero-canvas');
-  if (bgCanvas && bgCanvas.getContext) {
-    const ctx = bgCanvas.getContext('2d');
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let rafId = null;
-    let t = 0;
-
-    function resize() {
-      const rect = bgCanvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      bgCanvas.width = Math.max(1, Math.round(rect.width * dpr));
-      bgCanvas.height = Math.max(1, Math.round(rect.height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      draw(rect.width, rect.height);
-    }
-
-    function draw(w, h) {
-      ctx.clearRect(0, 0, w, h);
-
-      // Subtle architectural coordinate grid
-      ctx.strokeStyle = 'rgba(225, 187, 123, 0.09)';
-      ctx.lineWidth = 1;
-      const stepX = w < 600 ? 48 : 72;
-      const stepY = 48;
-      for (let x = stepX; x < w; x += stepX) {
-        ctx.beginPath();
-        ctx.moveTo(x + 0.5, 0);
-        ctx.lineTo(x + 0.5, h);
-        ctx.stroke();
-      }
-      for (let y = stepY; y < h; y += stepY) {
-        ctx.beginPath();
-        ctx.moveTo(0, y + 0.5);
-        ctx.lineTo(w, y + 0.5);
-        ctx.stroke();
-      }
-
-      // Three harmonic eigenmode envelopes (n = 1, 2, 3)
-      const modes = [
-        { n: 1, amp: h * 0.14, color: 'rgba(225, 187, 123, 0.42)', speed: 0.35 },
-        { n: 2, amp: h * 0.08, color: 'rgba(104, 184, 158, 0.30)', speed: -0.25 },
-        { n: 3, amp: h * 0.05, color: 'rgba(255, 240, 215, 0.22)', speed: 0.18 }
-      ];
-      const baseY = h * 0.58;
-
-      modes.forEach((m) => {
-        ctx.beginPath();
-        ctx.strokeStyle = m.color;
-        ctx.lineWidth = 1.25;
-        for (let x = 0; x <= w; x += 4) {
-          const u = x / Math.max(1, w);
-          const env = Math.sin(Math.PI * u);
-          const y = baseY - env * m.amp * Math.sin(Math.PI * m.n * u * 2.2 + t * m.speed);
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
+  const $=q=>document.querySelector(q);
+  const canvas=$('#hub-hero-canvas'),ctx=canvas.getContext('2d');
+  const tau=2*Math.PI,{sin,cos}=Math;
+  const inks=['#ebc282','#7bd6c1','#88bdf2','#e58c74','#c6a6ea'];
+  const sample=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i*tau/n));
+  // Each paper has one closed centerline. The surrounding strands are a
+  // wireframe sleeve swept along it. The geometry is a collection emblem.
+  const curves=inks.map((color,i)=>{
+    const mesh=sample(144,t=>{
+      const a=.80*sin(t)+i*tau/5-Math.PI/2;
+      const r=.48+.32*cos(t);
+      const z=.17*sin(2*t)+.09*cos(t);
+      const dx=-.32*sin(t),dy=.80*r*cos(t),length=Math.hypot(dx,dy);
+      return sample(20,v=>{
+        const phi=v+2*t;
+        const l=.083*cos(phi),R=r-l*dy/length,D=l*dx/length;
+        return [R*cos(a)-D*sin(a),R*sin(a)+D*cos(a),z+.081*sin(phi)];
       });
-    }
-
-    function tick() {
-      t += 0.012;
-      const rect = bgCanvas.getBoundingClientRect();
-      draw(rect.width, rect.height);
-      rafId = window.requestAnimationFrame(tick);
-    }
-
-    window.addEventListener('resize', resize, { passive: true });
-    resize();
-    if (!reduced) {
-      rafId = window.requestAnimationFrame(tick);
-    }
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden && rafId) {
-        window.cancelAnimationFrame(rafId);
-        rafId = null;
-      } else if (!document.hidden && !reduced && !rafId) {
-        rafId = window.requestAnimationFrame(tick);
-      }
     });
-  }
-
-  // 2. Interactive Cross-Paper Architecture Inspector
-  const details = {
-    'paper-i': {
-      title: 'Paper I: A Spectral Operator for Cross-Scale Regime Classification',
-      role: 'Mathematical Foundation · Operator Definition (A = G &#8728; S &#8728; R)',
-      regime: 'THRESHOLD / Dominant 40&ndash;50 Hz band (Prop. 5: 25&ndash;50 Hz) · ~41 Hz attractor',
-      tagClass: 'tag-threshold',
-      feeds: 'Supplies the composite spectral operator A = G &#8728; S &#8728; R, self-adjoint eigendecomposition guarantees, stop-band regime criteria (FREE, BOUND, THRESHOLD), and the Proposition 7 inverse-square scaling law (f* = D / a<sub>0</sub><sup>2</sup>) used throughout Papers II, III, and IV.',
-      boundary: 'Computational and theoretical. Internal construction of R, classification algorithm G, and water objective J(f; D, L, T) are proprietary and undisclosed per Section 8.',
-      doi: 'https://zenodo.org/records/19079394',
-      doiText: '10.5281/zenodo.19079394',
-      pageHref: './arc-operator/',
-      pageLabel: 'Open Interactive Monograph'
-    },
-    'paper-ii': {
-      title: 'Paper II: Tripartite Constraint Architecture',
-      role: 'Constraint Geometry · Compact Admissible Regime (&Gamma; = C<sub>s</sub> &cap; C<sub>f</sub> &cap; C<sub>a</sub>)',
-      regime: 'ANALYTICAL + COMPUTED · Dim. reduction 18 &rarr; 16 (k = 2) · Bandwidth 42.1 &rarr; 5.2 Hz',
-      tagClass: 'tag-derived',
-      feeds: 'Proves that structural (C<sub>s</sub>), spectral (C<sub>f</sub>), and scaling (C<sub>a</sub>) constraints intersect in a closed, convex, bounded regime &Gamma; with reduced dimensionality, monotonic spectral narrowing under structural tightening, and attractor convergence. Defines pathological escape across boundary &part;&Gamma;.',
-      boundary: 'Analytical derivations and R<sup>20</sup> computational evaluations (n = 5,000 samples; 50 trajectories). Experimental bioelectric verification across spatial scales is required.',
-      doi: 'https://zenodo.org/records/19631245',
-      doiText: '10.5281/zenodo.19631245',
-      pageHref: null,
-      pageLabel: 'Interactive Monograph in Preparation'
-    },
-    'paper-iii': {
-      title: 'Paper III: Mitochondrial Spectral Encoding',
-      role: 'Subcellular Instantiation · Regime Restoration Mechanism',
-      regime: 'FREE across molecular (0.924), subcellular (0.881), tissue (0.918) · ~42 Hz five-way convergence',
-      tagClass: 'tag-free',
-      feeds: 'Applies Paper I Proposition 7 to mitochondrial membrane-domain length scales (a<sub>0</sub> &sim; 10<sup>&minus;6</sup> m) and instantiates the regime-restoration mechanism anticipated in Paper II. Connects mtDNA periodicity (NC_012920.1), five-compartment kinetic coherence (42.8 &plusmn; 4.47 Hz), and dominant eigenmode loading (87.4% structural energy).',
-      boundary: 'Computational and analytical. Application of ARC to symbolic mtDNA sequences is noted as an extrapolation requiring independent confirmation.',
-      doi: 'https://zenodo.org/records/19663793',
-      doiText: '10.5281/zenodo.19663793',
-      pageHref: null,
-      pageLabel: 'Interactive Monograph in Preparation'
-    },
-    'paper-iv': {
-      title: 'Paper IV: Cross-Scale Regime Architecture in Microbiome-Associated Genetic Variants',
-      role: 'Empirical Application · Phenome-Wide Host-Microbiome Dataset (PNAS 2022)',
-      regime: 'FUSED THRESHOLD (conf 0.630, stability 0.9996) · 3 Bound subsystems + 1 Free propagator',
-      tagClass: 'tag-threshold',
-      feeds: 'Applies ARC to 15 encoded relational findings from published UK Biobank MAV data across four biological scales. Separates three Bound regulatory patterns from a sole Free propagator (<em>Lachnospiraceae</em>, conf 0.813), yielding fused Threshold criticality with 35 cross-scale bridges and one organism-to-tissue geometry phase transition.',
-      boundary: 'Computational analysis of published findings packets; does not constitute independent physical measurement of MAV-microbiome dynamics. Motivates Paper IV-B.',
-      doi: 'https://zenodo.org/records/20128668',
-      doiText: '10.5281/zenodo.20128668',
-      pageHref: null,
-      pageLabel: 'Interactive Monograph in Preparation'
-    },
-    'paper-ivb': {
-      title: 'Paper IV-B: Cross-Scale Transition Dynamics',
-      role: 'Prospective Dynamic Interpretation · State-Dependent Accessibility Model',
-      regime: 'FORMAL SYNTHESIS · Z<sub>s</sub>(t) &rarr; Admissibility &Theta;<sub>s</sub> &rarr; Accessible Set A<sub>s+1</sub>(t; &Delta;t)',
-      tagClass: 'tag-derived',
-      feeds: 'Translates Paper IV static Threshold architecture into a testable dynamic research program. Compares source-reported experiments across neural plasticity, connexin coupling, planarian regeneration, bacterial tracking, cardiac partial recovery, and a nonliving boundary comparison to separate admissibility, accessibility, realization, and falsification criteria.',
-      boundary: 'Comparative analytical framework and prospective test program; does not experimentally validate MAV dynamics or assert a shared molecular mechanism across systems.',
-      doi: 'https://zenodo.org/records/23021634',
-      doiText: '10.5281/zenodo.23021634',
-      pageHref: null,
-      pageLabel: 'Interactive Monograph in Preparation'
-    }
-  };
-
-  const panel = document.getElementById('arch-detail-panel');
-  const buttons = document.querySelectorAll('.arch-node');
-
-  function renderArch(key) {
-    const d = details[key];
-    if (!d || !panel) return;
-    buttons.forEach((b) => {
-      b.setAttribute('aria-pressed', b.getAttribute('data-arch') === key ? 'true' : 'false');
-    });
-
-    const ctaHtml = d.pageHref
-      ? `<a class="util-pill is-primary" href="${d.pageHref}">${d.pageLabel} &rarr;</a>`
-      : `<span class="tag tag-published">${d.pageLabel}</span>`;
-
-    panel.innerHTML = `
-      <div class="plate-kicker">
-        <span>${d.role}</span>
-        <span class="tag ${d.tagClass}">${d.regime}</span>
-      </div>
-      <h3 style="margin:0 0 10px;font-family:var(--font-serif);font-size:20px;color:var(--ivory);">${d.title}</h3>
-      <p style="margin:0 0 10px;font-family:var(--font-sans);font-size:14px;color:var(--ink);">${d.feeds}</p>
-      <p style="margin:0 0 14px;font-family:var(--font-sans);font-size:13px;color:var(--ink-muted);"><strong style="color:var(--gold);font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;">Epistemic Boundary:</strong> ${d.boundary}</p>
-      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
-        ${ctaHtml}
-        <a class="doi-badge" href="${d.doi}" target="_blank" rel="noopener">Zenodo DOI: ${d.doiText} &#8599;</a>
-      </div>
-    `;
-  }
-
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', () => renderArch(btn.getAttribute('data-arch')));
+    return {color,mesh};
   });
-
-  if (buttons.length > 0) {
-    renderArch('paper-i');
+  let turn=0,tilt=.34,drag,drift=0;
+  function draw(){
+    const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio,2.5);
+    if(!w||!h)return;
+    if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){
+      canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
+    }
+    ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
+    ctx.translate(w/2,h/2);
+    const R=.512*Math.min(w,h);
+    const glow=ctx.createRadialGradient(0,0,0,0,0,R);
+    glow.addColorStop(0,'#edbb7133');glow.addColorStop(.21,'#739fb01f');glow.addColorStop(1,'#3d669900');
+    ctx.fillStyle=glow;ctx.fillRect(-R,-R,2*R,2*R);
+    for(const r of [.27,.61,.91]){
+      ctx.beginPath();ctx.arc(0,0,R*r,0,tau);
+      ctx.strokeStyle='#adc4e024';ctx.lineWidth=.8;ctx.stroke();
+    }
+    for(let i=0;i<100;i++){
+      const t=i*tau/100,r=i%5?.898:.874;
+      ctx.strokeStyle=i%5?'#95b4da40':'#e7bd7877';
+      ctx.beginPath();ctx.moveTo(.91*R*cos(t),.91*R*sin(t));ctx.lineTo(r*R*cos(t),r*R*sin(t));ctx.stroke();
+    }
+    const a=turn+drift,b=tilt+.17*sin(2*drift);
+    const ca=cos(a),sa=sin(a),cb=cos(b),sb=sin(b);
+    function project([x,y,z]){
+      const u=x*ca-y*sa,v=x*sa+y*ca,depth=v*sb+z*cb,k=R/(1-.17*depth);
+      return [k*u,k*(v*cb-z*sb),depth*1.6];
+    }
+    // Sort short sections in camera space so each crossing has a near side.
+    const pieces=[];
+    curves.forEach(({color,mesh})=>{
+      const rows=mesh.map(row=>row.map(project));
+      for(let j=0;j<144;j+=8)pieces.push({rows,color,j,z:rows[j+4][0][2]});
+    });
+    pieces.sort((a,b)=>a.z-b.z);
+    for(const {rows,color,j} of pieces){
+      for(let k=j;k<j+8;k+=4)spectralInk(ctx,rows[k],color,.8,.43,5);
+      for(let i=0;i<20;i++){
+        const edge=i%5===0;
+        const points=[];
+        for(let k=j;k<=j+8;k++)points.push(rows[k][i]);
+        spectralInk(ctx,points,color,edge?1.28:.74,edge?.99:.71,8);
+      }
+    }
   }
+  const card=$('#curve'),button=$('#geometry');
+  function inspect(show){
+    card.hidden=!show;
+    button.textContent=show?'Close geometry':'Inspect geometry';
+    button.setAttribute('aria-expanded',String(show));
+  }
+  button.onclick=()=>inspect(card.hidden);
+  canvas.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,turn,tilt};
+    canvas.setPointerCapture(e.pointerId);
+  };
+  canvas.onpointermove=e=>{
+    if(drag?.id!==e.pointerId)return;
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(!drag.moved&&Math.hypot(dx,dy)<7)return;
+    if(!drag.moved)inspect(false);
+    drag.moved=true;
+    turn=drag.turn+dx*.009;tilt=drag.tilt+dy*.009;draw();
+  };
+  for(const event of ['pointerup','pointercancel','lostpointercapture']){
+    canvas.addEventListener(event,e=>{
+      if(drag?.id!==e.pointerId)return;
+      if(!drag.moved&&event==='pointerup')inspect(card.hidden);
+      drag=null;
+    });
+  }
+  $('#home').onclick=()=>{turn=drift=0;tilt=.34;inspect(false);draw()};
+  canvas.onkeydown=e=>{
+    if(e.key==='Home')$('#home').click();
+    else if(e.key==='Enter'||e.key===' ')inspect(card.hidden);
+    else if(e.key==='ArrowRight'||e.key==='ArrowLeft')turn+=e.key==='ArrowRight'?.16:-.16;
+    else if(e.key==='ArrowUp'||e.key==='ArrowDown')tilt+=e.key==='ArrowUp'?-.16:.16;
+    else return;
+    e.preventDefault();draw();
+  };
+  new ResizeObserver(draw).observe(canvas);
+  Publication.animate(canvas,dt=>{if(!drag){drift+=dt*tau/72;draw()}});
+  const drawer=$('#series-drawer'),trigger=$('#hud-nav-trigger');
+  drawer.onclick=e=>{if(e.target.closest('a'))trigger.click()};
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape')return;
+    inspect(false);
+    if(drawer.classList.contains('is-open')){trigger.click();trigger.focus()}
+  });
+  const steps=Array.from(document.querySelectorAll('.steps button'));
+  const articles=document.querySelectorAll('#arch-detail-panel article');
+  function select(i){
+    steps.forEach((btn,k)=>{
+      btn.setAttribute('aria-pressed',String(i===k));
+      articles[k].hidden=i!==k;
+    });
+  }
+  steps.forEach((btn,i)=>{
+    btn.onclick=()=>select(i);
+    btn.onkeydown=e=>{
+      const dir={ArrowLeft:-1,ArrowRight:1,ArrowUp:-1,ArrowDown:1}[e.key];
+      if(!dir)return;
+      e.preventDefault();
+      const j=(i+dir+steps.length)%steps.length;
+      select(j);steps[j].focus();
+    };
+  });
 })();

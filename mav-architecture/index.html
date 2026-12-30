@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Paper IV · Cross-Scale Regime Architecture in Microbiome-Associated Genetic Variants | Merary Rodríguez</title>
+  <meta name="description" content="Trace associations across two biobanks and explore the four patterns classified in ARC Paper IV.">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon-hub.svg">
+  <!-- Self-hosted KaTeX (zero CDN failure risk) -->
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../assets/css/monograph.css">
+  <link rel="stylesheet" href="../assets/css/publication.css">
+<link rel="stylesheet" href="../assets/css/mav.css">
+  <link rel="canonical" href="https://meraryr.github.io/arc-series/mav-architecture/">
+</head>
+<body>
+
+  <nav class="hud-bar" aria-label="Publication">
+    <a class="mast" href="../">
+      <svg width="39" height="39" viewBox="-22 -22 44 44" fill="none" stroke="currentColor" aria-hidden="true">
+        <circle r="16"/><ellipse rx="8" ry="20" transform="rotate(40)"/><ellipse rx="8" ry="20" transform="rotate(-40)"/><path d="M0 -22V22M-21 0H21"/><circle r="3" fill="currentColor"/>
+      </svg>More Human Than Human
+    </a>
+    <div class="reading-position"><span id="hud-section">Paper IV</span><span id="hud-pct">0%</span></div>
+    <div class="hud-right">
+      <a href="#abstract">Overview</a><a href="#instruments">Instruments</a><a href="#references">References</a>
+      <button class="hud-nav-trigger" id="hud-nav-trigger" type="button" aria-expanded="false" aria-controls="series-drawer" aria-label="ARC Series menu"><span>ARC Series　⌄</span><svg aria-hidden="true" width="18" height="16" viewBox="0 0 18 16"><path stroke="currentColor" d="M0 2h18M0 8h18M0 14h18"/></svg></button>
+    </div>
+    <div class="hud-track" aria-hidden="true"><div class="hud-fill" id="hud-fill"></div></div>
+  </nav>
+
+  <!-- Shared Series Navigation Drawer -->
+  <aside class="series-drawer" id="series-drawer" aria-label="Series I papers">
+    <div class="drawer-label">Paper IV</div>
+    <a class="drawer-link" href="#top">Opening</a>
+    <a class="drawer-link" href="#instruments">Research instruments</a>
+    <a class="drawer-link" href="#validation">Computational findings</a>
+    <a class="drawer-link" href="#notes">Scientific notes</a>
+    <a class="drawer-link" href="#references">References</a>
+    <div class="drawer-label">Series I · Cross-Scale Regime Architecture</div>
+    <a class="drawer-link" href="../">
+      <span class="drawer-num">HUB</span>
+      <span class="drawer-title">Series Overview &amp; Citations</span>
+      <span class="drawer-status">Live</span>
+    </a>
+    <a class="drawer-link" href="../arc-operator/">I　 ARC Spectral Operator</a>
+    <a class="drawer-link" href="../tripartite-constraint/">II　 Tripartite Constraint Architecture</a>
+    <a class="drawer-link" href="../mitochondrial-encoding/">III　 Mitochondrial spectral encoding</a>
+    <a class="drawer-link is-active" href="#top">IV　 Cross-scale regime architecture</a>
+      <a class="drawer-link" href="../transition-dynamics/">IV-B　 Transition dynamics</a>
+  </aside>
+  <header class="cover" id="top" data-hud-label="Paper IV">
+    <div class="spread">
+      <div class="title-block">
+        <p class="eyebrow">ARC Series　/　Paper IV</p>
+
+<h1>Cross-Scale<br><i>Regime</i> Architecture</h1>
+<p class="sub">in Microbiome-Associated Genetic Variants</p>
+<div class="byline">Merary Rodríguez <span>·</span> <span>2026</span></div>
+<a class="record" href="https://zenodo.org/records/20128668">DOI 10.5281/zenodo.20128668 ↗</a>
+<div class="actions"><a href="#instruments">Explore instruments ↓</a><button data-bibtex-target="citation">Copy BibTeX</button></div>
+</div>
+<div class="model"><canvas tabindex="0" id="architecture" aria-label="Three closed paths and a crossing path around a common center. Drag or use arrow keys to rotate. Tap or press Enter for the operator."></canvas>
+<div class="model-bar"><small>Conceptual · Drag to rotate · Tap for ARC</small><button data-run></button><button id="home" aria-label="Reset view">↺</button></div></div></div></header>
+<nav id="instruments" aria-label="Research instruments"><div class="rule">Research instruments</div><div class="directory">
+<a href="#variants"><small>01 <span>↘</span></small><svg viewBox="0 0 200 62" aria-hidden="true"></svg>Variant atlas</a>
+<a href="#odds"><small>02 <span>↘</span></small><svg viewBox="0 0 200 62" aria-hidden="true"></svg>Biobank pairs</a>
+<a href="#patterns"><small>03 <span>↘</span></small><svg viewBox="0 0 200 62" aria-hidden="true"></svg>Regime architecture</a>
+<a href="#fusion"><small>04 <span>↘</span></small><svg viewBox="0 0 200 62" aria-hidden="true"></svg>Fusion cascade</a>
+</div></nav><main>
+<section class="reading" id="abstract" data-hud-label="Overview">
+<p class="edition-line">Empirical Application Note · April 2026</p>
+<div class="abstract-plate"><div class="plate-kicker"><span>At the boundary between regimes</span></div>
+<p>How can three localized regulatory patterns coexist with a propagating one? Paper IV applies the Adaptive Regime Classifier to published associations between the human genome, gut microbiome and disease.</p>
+<p id="validation">Across four biological scales, ARC assigns the combined structure to <strong>THRESHOLD</strong>. The paper identifies <em>Lachnospiraceae</em> as the sole FREE pattern and proposes that it connects the three BOUND subsystems.</p>
+<div class="findings"><div>Findings<strong>15</strong></div><div>Bridges<strong>35</strong></div><div>Stability<strong>0.9996</strong></div></div></div>
+<pre hidden id="citation">@misc{rodriguez2026arc4,
+author={Merary Rodríguez},
+title={Cross-Scale Regime Architecture in Microbiome-Associated Genetic Variants: An ARC Operator Application to Phenome-Wide Host–Microbiome Data},
+year={2026}, doi={10.5281/zenodo.20128668}
+}</pre></section>
+<div class="monograph-layout"><aside class="toc-rail"><div class="toc-heading">Paper IV</div><ul class="toc-list"><li><a href="#variants">1. Variant atlas</a></li><li><a href="#odds">2. Biobank pairs</a></li><li><a href="#patterns">3. Regime architecture</a></li><li><a href="#fusion">4. Fusion cascade</a></li><li><a href="#notes">Scientific notes</a></li></ul></aside><article class="paper-body"><section class="paper-section" id="variants" data-hud-label="Variant atlas">
+<h2><span class="sec-num">01</span>From a variant to a phenotype</h2><p>Markowitz et al. assembled microbiome-associated variants from 11 studies. Of 31 significant phenotype associations in Vanderbilt BioVU, 13 replicated in the UK Biobank across five variants. Select a variant to trace every row in which it appears. The same variant can enter different comparisons through different alleles.</p>
+<figure class="instrument-plate" id="variants-lab">
+<div class="tools"><span class="prov-badge is-live">PNAS · Table 2</span><div><button class="ctrl-btn" data-run>Play</button><button class="ctrl-btn" data-reset>Reset</button><button class="ctrl-btn" data-share>Copy link</button></div></div>
+<div class="plot-stage"><canvas class="plot-canvas" tabindex="0" aria-label="Five variants linked to thirteen phenotype rows. Tap or focus for equation." aria-describedby="variants-result"></canvas></div>
+<div class="result" id="variants-result" role="status"></div>
+<label for="variant">Variant<output for="variant"></output></label>
+<input type="range" id="variant" name="variant" min="1" max="5" step="1" value="1">
+<div class="presets"><button class="ctrl-btn" data-set="1">rs11751024</button><button class="ctrl-btn" id="compare">Compare odds ↓</button><button class="ctrl-btn" data-eq aria-expanded="false">Equation</button></div>
+<figcaption class="figure-caption">Each line follows one published row. Compare odds opens the first row for the selected variant. For rs11751024 the psoriasis comparison uses allele A. The other four use allele C. The diagram records associations without assigning a direction of causation.</figcaption></figure></section>
+<section class="paper-section" id="odds" data-hud-label="Biobank pairs">
+<h2><span class="sec-num">02</span>What replicates across cohorts?</h2><p>The published odds ratios point in the same direction across the two biobanks for all thirteen comparisons. Their magnitudes differ. Follow a pair across the logarithmic axis to see how much the estimates differ for a particular allele and phenotype.</p>
+<figure class="instrument-plate" id="odds-lab">
+<div class="tools"><span class="prov-badge is-live">Published odds ratios · Live log contrast</span><div><button class="ctrl-btn" data-run>Play</button><button class="ctrl-btn" data-reset>Reset</button><button class="ctrl-btn" data-share>Copy link</button></div></div>
+<div class="plot-stage"><canvas class="plot-canvas" tabindex="0" aria-label="Gold BioVU and blue UK Biobank estimates on a shared logarithmic axis. Tap or focus for equation." aria-describedby="odds-result"></canvas></div>
+<div class="result" id="odds-result" role="status"></div>
+<label for="pair">Table row<output for="pair"></output></label>
+<input type="range" id="pair" name="pair" min="1" max="13" step="1" value="1">
+<div class="presets"><button class="ctrl-btn" data-set="2">Celiac disease</button><button class="ctrl-btn" data-set="13">DVT · C</button><button class="ctrl-btn" data-eq aria-expanded="false">Equation</button></div>
+<figcaption class="figure-caption">The signed contrast compares the two published odds ratios. Zero means equal estimates. These are odds ratios for the indicated allele, not individual risk predictions.</figcaption></figure></section>
+<section class="paper-section" id="patterns" data-hud-label="Regime architecture">
+<h2><span class="sec-num">03</span>Three localized patterns and one propagator</h2><p>Paper IV organizes fifteen findings into four groups. ARC V9.2 classifies each group separately, then runs the operator on the complete set. Only the combined analysis returns THRESHOLD.</p>
+<p>The triadic loop links the host variant, microbial composition and disease. The other patterns concern <em>Lachnospiraceae</em>, the proposed Heart–Liver–Gut axis of rs11751024, and PD-1/TCR immune phase gating with HLA clustering.</p>
+<figure class="instrument-plate" id="patterns-lab">
+<div class="tools"><span class="prov-badge is-live">ARC V9.2 · Reported</span><div><button class="ctrl-btn" data-run>Play</button><button class="ctrl-btn" data-reset>Reset</button><button class="ctrl-btn" data-share>Copy link</button></div></div>
+<div class="guide-row"><button class="ctrl-btn" data-guide>Explore the Finding</button><span data-step></span></div>
+<div class="plot-stage"><canvas class="plot-canvas" tabindex="0" aria-label="Drag sideways or use arrow keys to rotate. Four reported components and their fused classification. Tap or focus for equation." aria-describedby="patterns-result"></canvas></div>
+<div class="guide-copy" hidden aria-live="polite"></div>
+<div class="result" id="patterns-result" role="status"></div>
+<label for="pattern">ARC run<output for="pattern"></output></label>
+<input type="range" id="pattern" name="pattern" min="1" max="5" step="1" value="1">
+<div class="presets"><button class="ctrl-btn" data-set="2">Reveal FREE</button><button class="ctrl-btn" data-set="5">Fusion</button><button class="ctrl-btn" id="compare-run">Compare in 04 ↘</button><button class="ctrl-btn" data-eq aria-expanded="false">Equation</button></div>
+<figcaption class="figure-caption">Drag sideways to rotate. The moving forms illustrate reported regimes. P2 alone is FREE. P3 returns an open line despite its BOUND classification. Tap the stage for confidence, geometry and stability.</figcaption></figure><details id="published-1" class="source4"><summary>Figure 1 · The proposed propagator field</summary>
+<div class="original4"><img loading="lazy" src="../assets/figures/iv-1.png" alt="Three BOUND patterns within the proposed Lachnospiraceae field."></div>
+<a href="../assets/figures/iv-1.png" target="_blank" rel="noopener">Open the original at full resolution ↗</a></details>
+<details class="side4"><summary>How the 15 findings were encoded</summary>
+<p>The author selected directed relationships between at least two biological entities and recorded condition, outcome, direction, scale, strength, p-value and context. Where effect sizes were unavailable, significance informed strength. P1–P4 contain 4, 4, 3 and 4 findings. These are author-constructed inputs, distinct from the 13 replicated PNAS rows.</p>
+<p>ARC constructs relations, performs spectral decomposition and classifies the geometry. The paper reports reproduction in two computational environments. This edition displays those results and calculates descriptive comparisons from them.</p></details></section>
+<section class="paper-section" id="fusion" data-hud-label="Fusion cascade">
+<h2><span class="sec-num">04</span>What changes under fusion?</h2>
+<p>Across the four separate runs, the largest bridge count is three. The combined run reports <strong>35 cross-scale bridges</strong>. At the same time, the leading spectral concentration falls to 0.277, below every individual pattern. The latent dimension rises from 3–4 to 9.</p>
+<figure class="instrument-plate" id="fusion-lab">
+<div class="tools"><span class="prov-badge is-live">Figure 2 · Live ratios</span><div><button class="ctrl-btn" data-run>Play</button><button class="ctrl-btn" data-reset>Reset</button><button class="ctrl-btn" data-share>Copy link</button></div></div>
+<div class="plot-stage"><canvas class="plot-canvas" tabindex="0" aria-label="Drag sideways or use arrow keys to rotate. Reported bridge counts and dominant spectral concentrations for four groups and the combined run. Tap or focus for the ratio. " aria-describedby="fusion-result"></canvas></div>
+<div class="result" id="fusion-result" role="status"></div>
+<label for="run">ARC run<output for="run"></output></label>
+<input type="range" id="run" name="run" min="1" max="5" step="1" value="1">
+<div class="presets"><button class="ctrl-btn" data-set="3">Open line · P3</button><button class="ctrl-btn" data-set="5">All 15</button><button class="ctrl-btn" data-eq aria-expanded="false">Equation</button></div>
+<figcaption class="figure-caption">Each strand counts one reported bridge. The rotating rings leave endpoints unspecified. The individual runs span 3–4 latent dimensions, with no per-run assignment shown. The bars show structural spectral concentration E, a dimensionless quantity. Selecting a run compares published outputs. The five runs are separate analyses.</figcaption></figure>
+<p>The combined geometry is an open line with stability 0.9996. Locally, the molecular and organism scales show open lines, while tissue shows clusters. The manuscript places its single geometry transition at the <strong>organism–tissue boundary</strong>.</p><details id="published-2" class="source4"><summary>Figure 2 · Cross-scale fusion cascade</summary>
+<div class="original4"><img loading="lazy" src="../assets/figures/iv-2.png" alt="Four individual concentrations and the fused THRESHOLD result with 35 bridges."></div>
+<a href="../assets/figures/iv-2.png" target="_blank" rel="noopener">Open the original at full resolution ↗</a></details>
+<details class="side4"><summary>Table 2 · Fused structural measures</summary>
+<dl class="measures"><div><dt>Regime</dt><dd>THRESHOLD</dd></div>
+<div><dt>Confidence</dt><dd>0.630</dd></div>
+<div><dt>Geometry</dt><dd>Open line</dd></div>
+<div><dt>Stability</dt><dd>0.9996</dd></div>
+<div><dt>Spectral radius</dt><dd>4.197</dd></div>
+<div><dt>Concentration</dt><dd>0.277</dd></div>
+<div><dt>Eigengap</dt><dd>0.848</dd></div>
+<div><dt>Latent dimension</dt><dd>9</dd></div>
+<div><dt>Scale coverage</dt><dd>100%</dd></div>
+<div><dt>Bridges</dt><dd>35</dd></div>
+<div><dt>Bridges per finding</dt><dd>2.333</dd></div>
+<div><dt>Self-similarity</dt><dd>0.667</dd></div>
+<div><dt>Phase transitions</dt><dd>1</dd></div>
+<div><dt>Memory persistence</dt><dd>0.700</dd></div>
+<div><dt>Attractor drift</dt><dd>0.277</dd></div>
+<div><dt>Recovery score</dt><dd>0.723</dd></div>
+</dl><p>All four scales appear in the analysis. They are cellular, molecular, organism and tissue. The text does not give a local geometry for the cellular scale.</p></details>
+<details class="side4" id="bridges"><summary>Explore an example · Why 35 bridges cannot identify a network</summary>
+<p>This separate exercise represents each finding by a point. Rearrange the links while keeping the total fixed. The source gives aggregate counts without a list of endpoints.</p><figure class="instrument-plate" id="bridges-lab">
+<div class="tools"><span class="prov-badge is-live">Illustrative graph · Live degree counts</span><div><button class="ctrl-btn" data-run>Play</button><button class="ctrl-btn" data-reset>Reset</button><button class="ctrl-btn" data-share>Copy link</button></div></div>
+<div class="plot-stage"><canvas class="plot-canvas" tabindex="0" aria-label="Fifteen illustrative nodes in four groups joined by 35 undirected links. Tap or focus for equation." aria-describedby="bridges-result"></canvas></div>
+<div class="result" id="bridges-result" role="status"></div>
+<label for="layout">Rewiring step<output for="layout"></output></label>
+<input type="range" id="layout" name="layout" min="1" max="16" step="1" value="1">
+<div class="presets"><button class="ctrl-btn" data-set="1">Distributed</button><button class="ctrl-btn" data-set="16">Concentrated</button><button class="ctrl-btn" data-eq aria-expanded="false">Equation</button></div>
+<figcaption class="figure-caption">This example places 15 points in groups of 4, 4, 4 and 3. Only points in different groups can connect. The groups and endpoints are illustrative. Node size encodes degree and the brightest point has the most links.</figcaption></figure>
+
+</details></section>
+<section class="paper-section" id="references" data-hud-label="Interpretation"><h2>Reading the threshold</h2>
+<p>Paper IV interprets <em>Lachnospiraceae</em> as the propagating component that could maintain three localized subsystems near a critical boundary. The study did not rerun the classifier after removing that component. A shift toward BOUND remains a prediction.</p>
+<p>The water analysis in Paper I and the mitochondrial analysis in Paper III motivate a proposed link to tissue gamma-band activity. The MAV associations contain no direct frequency measurements.</p><details id="published-3" class="source4"><summary>Figure 3 · Regime comparisons across the series</summary>
+<div class="original4"><img loading="lazy" src="../assets/figures/iv-3.png" alt="Paper IV’s comparison of water, a Tripartite subdomain, mitochondrial and MAV classifications."></div>
+<a href="../assets/figures/iv-3.png" target="_blank" rel="noopener">Open the original at full resolution ↗</a></details>
+<details class="side4"><summary>Across the series · Reading Figure 3</summary>
+<p>Section 5.1 reports THRESHOLD for water (0.577) and the MAV fusion (0.630). Paper III returns FREE across three scales (≥ 0.881). Figure 3 uses the Tripartite Core result (THRESHOLD, 0.488) for Paper II. Its cross-domain consensus is FREE (0.566), with a second THRESHOLD result in Empirical 2025 (0.537).</p></details>
+<details class="side4"><summary>Five predictions · Section 8</summary>
+<p>The paper predicts a shift toward BOUND with reduced <em>Lachnospiraceae</em>, a positive association between abundance and 40–45 Hz tissue activity, and nonlinear responses near the proposed boundary. It also predicts spatial enrichment along the rs11751024 anatomical axis and different signal classifications in carriers and non-carriers. These remain open empirical questions.</p></details>
+<details class="scientific-notes" id="notes"><summary>Scientific notes · Sources and scope</summary>
+<p>The manuscript is dated April 2026 and the DOI was issued in May. The biobank instruments follow the original PNAS study [4]. The regime and fusion instruments follow Paper IV. The reported classifications describe encoded relationships and do not establish causal effects or a measured critical transition.</p>
+<p>Section 2.3 attributes one P2 contextual item to unpublished ARC work from May 2025. Page 14 instead states that all inputs were published. The item is treated here as author context pending clarification.</p>
+<p>Section 7 explores links with immune, metabolic, neural and endocrine signaling. These studies provide biological context. Reference [14] has a mismatched DOI and cannot substantiate the specific checkpoint claim as cited.</p></details>
+<details class="side4"><summary>References · Paper IV [1–14]</summary><ol class="refs"><li><a href="https://doi.org/10.5281/zenodo.19079394">Rodríguez · ARC spectral operator ↗</a></li>
+<li><a href="https://doi.org/10.5281/zenodo.19631245">Rodríguez · Tripartite constraint architecture ↗</a></li>
+<li><a href="https://doi.org/10.5281/zenodo.19663793">Rodríguez · Mitochondrial spectral encoding ↗</a></li>
+<li><a href="https://doi.org/10.1073/pnas.2200551119">Markowitz et al. · Microbiome-associated human genetic variants impact phenome-wide disease risk · PNAS 119(26) ↗</a></li>
+<li><a href="https://doi.org/10.1091/mbc.E23-08-0312">Zhang & Levin · Bioelectric signaling ↗</a></li>
+<li><a href="https://doi.org/10.1016/j.compbiomed.2024.108964">Cervera et al. · Electrophysiological networks ↗</a></li>
+<li><a href="https://doi.org/10.7554/eLife.100238">Ichim et al. · Gamma rhythm ↗</a></li>
+<li><a href="https://doi.org/10.1002/bies.202400196">Levin · Multiscale intelligence ↗</a></li>
+<li><a href="https://doi.org/10.1073/pnas.2419689122">Yoon et al. · Multiple sclerosis and gut microbiota ↗</a></li>
+<li><a href="https://doi.org/10.1002/mco2.70012">Zhang et al. · Gut microbiota in health and disease ↗</a></li>
+<li><a href="https://doi.org/10.3389/fimmu.2025.1513599">Deng et al. · Autoimmune neurological diseases ↗</a></li>
+<li><a href="https://doi.org/10.1016/j.cell.2024.09.019">Wu et al. · Core microbiome signature ↗</a></li>
+<li><a href="https://doi.org/10.1007/s12035-025-04846-0">Ramadan et al. · Gut–brain axis ↗</a></li>
+<li>The printed DOI resolves to <a href="https://doi.org/10.1111/1751-2980.12763">issue information</a>. The title matches <a href="https://doi.org/10.3390/microorganisms8040573">Vacca et al. (2020)</a>. Intended source unconfirmed.</li></ol></details></section><footer class="paper-footer"><div class="footer-nav"><a href="../mitochondrial-encoding/">← Paper III</a><a href="#top">Back to opening ↑</a></div></footer></article></div></main>
+<div id="figure-equation" role="tooltip" hidden><strong></strong><div class="stage-math"></div><span></span><div class="equation-value"></div></div>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="../assets/js/monograph-shell.js"></script>
+<script defer src="../assets/js/publication.js"></script>
+<script defer src="../assets/js/published-figures.js"></script>
+<script defer src="../assets/js/engraving.js"></script>
+<script defer src="../assets/js/mav.js"></script></body></html>

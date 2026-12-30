@@ -5,16 +5,13 @@
      - LIVE CALCULATION: 3x3 Jacobi symmetric eigensolver (disclosed illustrative
        matrix M_0 + delta*E), Dispersion Crossover Eqs. (2) & (6), Full Prop. 7
        Eqs. (8) & (9) with omega = 2*pi*f reconciliation.
-     - PUBLISHED RESULT: Digitized Paper I Fig. 2 curves (Zenodo 10.5281/zenodo.19079394,
-       +/-0.015 raster precision; J proprietary & undisclosed per Secs. 2 & 8);
+     - PUBLISHED RESULT: Original PDF raster with a frequency cursor.
        35/50 Hz animation explicitly labeled as a replay of reported Prop. 6 results.
      - CONCEPTUAL VISUALIZATION: Hero observatory graphic & 2D stop-band mode mesh.
    ========================================================================== */
 
 (function () {
   'use strict';
-
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function setupHiDPICanvas(canvas) {
     const rect = canvas.getBoundingClientRect();
@@ -26,8 +23,16 @@
       canvas.height = Math.round(h * dpr);
     }
     const ctx = canvas.getContext('2d');
+    // Start every instrument frame with the same paint state across tabs and resets.
+    if (canvas.classList.contains("plot-canvas")) {ctx.restore();ctx.save();ctx.beginPath();}
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     return { ctx, w, h };
+  }
+
+  function setTelemetry(node,markup) {
+    if(node.dataset.last===markup) return;
+    node.dataset.last=markup;
+    node.innerHTML=markup;
   }
 
   function fmtSci(val, unit) {
@@ -131,26 +136,24 @@
     return d < 0 ? [-vec[0], -vec[1], -vec[2]] : vec;
   }
 
-  /* ========================================================================
-     0. LIVING HERO OPERATOR OBSERVATORY (Near Title, Before Abstract)
-        CONCEPTUAL VISUALIZATION: R (Relations) -> S (Spectrum) -> G (Geometry)
-     ======================================================================== */
-  const heroCanvas = document.getElementById('hero-operator-canvas');
-  let heroT = 0;
-  let heroPointerX = 0.5;
+  const pipeline = document.getElementById('pipeline');
+  let pipelineTime = 0;
+  let pipelineX = 0.5;
 
-  function drawHeroObservatory() {
-    if (!heroCanvas) return;
-    const { ctx, w, h } = setupHiDPICanvas(heroCanvas);
+  function drawPipeline() {
+    if (!pipeline) return;
+    const { ctx, w, h } = setupHiDPICanvas(pipeline);
     ctx.clearRect(0, 0, w, h);
 
     const compact = w < 540;
+    const spacing = compact ? w * .35 : w * .32;
     const stages = [
-      { x: w * 0.18, y: h * 0.50, sym: 'R', sub: 'Relations' },
+      { x: w / 2 - spacing, y: h * 0.50, sym: 'R', sub: 'Relations' },
       { x: w * 0.50, y: h * 0.50, sym: 'S', sub: 'Spectrum' },
-      { x: w * 0.82, y: h * 0.50, sym: 'G', sub: 'Geometry' }
+      { x: w / 2 + spacing, y: h * 0.50, sym: 'G', sub: 'Geometry' }
     ];
-    const rad = compact ? Math.min(w * 0.145, h * 0.31) : Math.min(w * 0.115, h * 0.35);
+    // Reserve a shaft, arrowhead and breathing room for the moving rings.
+    const rad = compact ? Math.min((spacing - 26) / 2, h * .31) : Math.min(w * .115, h * .35);
 
     // Subtle precision coordinate grid
     ctx.strokeStyle = 'rgba(225, 187, 123, 0.08)';
@@ -172,41 +175,58 @@
       ctx.beginPath(); ctx.arc(st.x, st.y, rad * 1.45, 0, Math.PI * 2); ctx.fill();
     });
 
-    // Connecting luminous composition flow lines R -> S -> G
+    // Composition order only. A broad highlight moves along each fixed
+    // arrow in sequence. Both directions stay legible with motion paused.
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
     for (let i = 0; i < 2; i++) {
-      const x1 = stages[i].x + rad * 1.14;
-      const x2 = stages[i + 1].x - rad * 1.14;
-      const y = h * 0.50;
-      const grad = ctx.createLinearGradient(x1, y, x2, y);
-      grad.addColorStop(0, 'rgba(225, 187, 123, 0.24)');
-      grad.addColorStop(0.5, 'rgba(225, 187, 123, 0.68)');
-      grad.addColorStop(1, 'rgba(225, 187, 123, 0.24)');
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = 1.35;
-      ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke();
-
-      // Traveling signal pulse bead
-      const u = ((heroT * 0.32 + i * 0.5) % 1);
-      const px = x1 + (x2 - x1) * u;
-      ctx.fillStyle = '#fff0d7';
-      ctx.beginPath(); ctx.arc(px, y, 2.5, 0, Math.PI * 2); ctx.fill();
+      const center = (stages[i].x + stages[i + 1].x) / 2;
+      const half = Math.min((spacing - 2 * rad - 10) / 2, compact ? 16 : 42);
+      const start = center - half, end = center + half, y = h / 2;
+      const head = compact ? 4 : 6;
+      const phase = (pipelineTime / 4.8 - i * .5) * Math.PI * 2;
+      const gold = ctx.createLinearGradient(start, y, end, y);
+      for (const t of [0, .5, 1]) {
+        const light = Math.max(0, Math.cos(phase - t * 1.25)) ** 3;
+        gold.addColorStop(t, 'rgb(' + (194 + 58 * light) + ',' +
+          (155 + 70 * light) + ',' + (99 + 68 * light) + ')');
+      }
+      ctx.strokeStyle = gold;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(start, y); ctx.lineTo(end, y);
+      ctx.moveTo(end - head, y - head); ctx.lineTo(end, y);
+      ctx.lineTo(end - head, y + head);
+      ctx.stroke();
     }
+    ctx.restore();
 
     // Stage 1: R Relational Coupling Graph
     {
       const cx = stages[0].x, cy = stages[0].y;
       const nodes = [0, 1, 2, 3, 4].map((k) => {
-        const a = (k / 5) * Math.PI * 2 + heroT * 0.18 + (heroPointerX - 0.5) * 0.4;
-        return [cx + Math.cos(a) * rad * 0.86, cy + Math.sin(a) * rad * 0.86];
+        const a = (k / 5) * Math.PI * 2 + pipelineTime * 0.18 + (pipelineX - 0.5) * 0.4;
+        const z=.48*Math.sin(2*a+pipelineTime*.24);
+        const r=rad*(.8+.19*z);
+        return [cx+r*Math.cos(a),cy+r*Math.sin(a),z];
       });
       ctx.strokeStyle = 'rgba(225, 187, 123, 0.40)';
       ctx.lineWidth = 1.15;
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
           ctx.beginPath();
-          ctx.moveTo(nodes[i][0], nodes[i][1]);
-          ctx.lineTo(nodes[j][0], nodes[j][1]);
-          ctx.stroke();
+          const [x,y,z]=nodes[i],[u,v,d]=nodes[j];
+          const tint=ctx.createLinearGradient(x,y,u,v);
+          tint.addColorStop(0,'#efc381');tint.addColorStop(.5,'#80a6cc');tint.addColorStop(1,'#efc381');
+          // A bundle is a single edge, anchored to the same pair throughout.
+          for(let m=-2;m<=2;m++){
+            ctx.beginPath();ctx.moveTo(x,y);
+            ctx.quadraticCurveTo((x+u)/2+(v-y)*m*.055,(y+v)/2-(u-x)*m*.055,u,v);
+            ctx.globalAlpha=m?.2:.78+.2*(z+d);ctx.strokeStyle=tint;ctx.lineWidth=m?.72:1.2;ctx.stroke();
+          }
+          ctx.globalAlpha=1;
+
         }
       }
       nodes.forEach((n, idx) => {
@@ -221,12 +241,21 @@
       ctx.strokeStyle = 'rgba(225, 187, 123, 0.34)';
       ctx.lineWidth = 1.15;
       ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
-      const yawH = heroT * 0.42 + (heroPointerX - 0.5) * 0.9;
-      const axes = [
-        { v: [Math.cos(yawH), 0.22, Math.sin(yawH)], c: '#e1bb7b' },
-        { v: [-Math.sin(yawH), 0.18, Math.cos(yawH)], c: '#68b89e' },
-        { v: [0.12 * Math.sin(yawH), -0.96, 0.15], c: '#fff0d7' }
-      ];
+      const yawH = pipelineTime * 0.42 + (pipelineX - 0.5) * 0.9;
+      const tilt=.56+.17*Math.sin(.38*pipelineTime);
+      const axes=['#efc381','#71d6bf','#fff0d7'].map((c,i)=>({
+        c,v:rot3D([[1,0,0],[0,0,1],[0,-1,0]][i],yawH,tilt)
+      }));
+      axes.forEach(({v,c},i)=>{
+        const other=axes[(i+1)%3].v;
+        for(let j=1;j<=5;j++){
+          const points=Array.from({length:65},(_,k)=>{
+            const p=v.map((q,l)=>q*Math.cos(k*Math.PI/32)+other[l]*Math.sin(k*Math.PI/32));
+            return [cx+rad*j*.176*p[0],cy+rad*j*.176*p[1],p[2]];
+          });
+          spectralInk(ctx,points,c,j===5?1.2:.7,j===5?.87:.4,5);
+        }
+      });
       axes.forEach((ax) => {
         const tx = cx + ax.v[0] * rad * 0.88;
         const ty = cy + ax.v[1] * rad * 0.88;
@@ -248,11 +277,20 @@
       ];
       rings.forEach((rg, i) => {
         ctx.save();
+        const radius=rg.r;
+        for(let j=0;j<10;j++){
+          const a=j*Math.PI/10+pipelineTime*(i%2?-.23:.2);
+          const points=Array.from({length:65},(_,k)=>{
+            const t=k*Math.PI/32,x=radius*Math.cos(t),y=radius*.73*Math.sin(t);
+            return [cx+x*Math.cos(a)-y*Math.sin(a),cy+x*Math.sin(a)+y*Math.cos(a),Math.sin(t)];
+          });
+          spectralInk(ctx,points,rg.c,.85,.65,6);
+        }
         ctx.strokeStyle = rg.c;
         ctx.lineWidth = i === 1 ? 2.0 : 1.5;
         ctx.setLineDash(rg.dash);
         ctx.beginPath();
-        ctx.arc(cx, cy, rg.r + Math.sin(heroT * 1.6 + i) * 1.8, 0, Math.PI * 2);
+        ctx.arc(cx, cy, rg.r, 0, Math.PI * 2);
         ctx.stroke();
         ctx.restore();
       });
@@ -269,12 +307,206 @@
     });
   }
 
-  if (heroCanvas) {
-    heroCanvas.addEventListener('pointermove', (e) => {
-      const r = heroCanvas.getBoundingClientRect();
-      heroPointerX = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
-    });
+  function setPipelineView(value) {
+    pipelineX=Math.max(0,Math.min(1,value));
+    drawPipeline();
   }
+  pipeline.parentElement.onpointermove=e=>{
+    if(e.target.closest('#stage-equation'))return;
+    const r=pipeline.getBoundingClientRect();
+    setPipelineView((e.clientX-r.left)/r.width);
+  };
+  pipeline.onkeydown=e=>{
+    if(!['ArrowLeft','ArrowRight','Home'].includes(e.key)) return;
+    e.preventDefault();
+    setPipelineView(e.key==='Home'?.5:pipelineX+(e.key==='ArrowLeft'?-.1:.1));
+  };
+
+  // Read the same TeX used by the three operator sections.
+  const stageMap=pipeline.parentElement;
+  const stageButtons=[...stageMap.querySelectorAll('[data-stage]')];
+  const stageCard=document.getElementById('stage-equation');
+  const stagesInfo=[
+    ['1.1 · Relation construction','The state X determines a symmetric matrix of pairwise relations.'],
+    ['1.2 · Spectral decomposition','The matrix yields eigenvalues λ, eigenvectors V and spectral coordinates C.'],
+    ['1.3 · Geometric classification','The spectrum determines the regime Γ.']
+  ];
+  let selectedStage=null, pinned=false, dismissal;
+  function closeStage(){
+    clearTimeout(dismissal);
+    stageCard.hidden=true;
+    selectedStage?.setAttribute('aria-expanded','false');
+    selectedStage?.removeAttribute('aria-describedby');
+    selectedStage=null;
+    pinned=false;
+  }
+  function placeStage(){
+    if(!selectedStage)return;
+    const r=stageMap.getBoundingClientRect(), b=selectedStage.getBoundingClientRect();
+    const center=b.left+b.width/2-r.left;
+    const left=Math.max(0,Math.min(r.width-stageCard.offsetWidth,center-stageCard.offsetWidth/2));
+    stageCard.style.left=left+'px';
+    stageCard.style.setProperty('--tip',(center-left)+'px');
+    const above=r.bottom+stageCard.offsetHeight+10>innerHeight &&
+      r.top>stageCard.offsetHeight+85;
+    stageCard.classList.toggle('above',above);
+  }
+  function showStage(button,hold){
+    closeStage();
+    selectedStage=button;
+    pinned=hold;
+    const [title,description]=stagesInfo[stageButtons.indexOf(button)];
+    const source=document.querySelector('[data-equation="'+button.dataset.stage+'"] .eq-scroll');
+    const tex=source.querySelector('annotation')?.textContent || source.textContent.replaceAll('$$','');
+    const math=stageCard.querySelector('.stage-math');
+    math.replaceChildren();
+    // Split the long regime set onto a second line for small screens.
+    const lines=tex.replace(String.raw`\Gamma \in`,String.raw`\Gamma|\Gamma \in`).split('|');
+    for(const line of lines){
+      const row=document.createElement('div');
+      if(window.katex)katex.render(line,row,{throwOnError:false});
+      else row.textContent=line;
+      math.append(row);
+    }
+    stageCard.querySelector('strong').textContent=title;
+    stageCard.querySelector('.stage-description').textContent=description;
+    button.setAttribute('aria-expanded','true');
+    stageCard.hidden=false;
+    button.setAttribute('aria-describedby',stageCard.id);
+    placeStage();
+  }
+  function leaveStage(){
+    clearTimeout(dismissal);
+    if(!pinned) dismissal=setTimeout(closeStage,220);
+  }
+  function dismissStage(){
+    const origin=selectedStage;
+    if(stageCard.contains(document.activeElement))origin?.focus({preventScroll:true});
+    closeStage();
+  }
+  stageButtons.forEach(button=>{
+    button.setAttribute('aria-expanded','false');
+    button.setAttribute('aria-controls',stageCard.id);
+    button.onpointerenter=e=>{
+      if(e.pointerType==='mouse' && matchMedia('(hover:hover)').matches)showStage(button,false);
+    };
+    button.onpointerleave=leaveStage;
+    button.onfocus=()=>{if(button.matches(':focus-visible'))showStage(button,false)};
+    button.onclick=e=>pinned&&selectedStage===button?closeStage():showStage(button,e.detail===0||!matchMedia('(hover:hover)').matches);
+  });
+  stageCard.onpointerenter=()=>clearTimeout(dismissal);
+  stageCard.onpointerleave=leaveStage;
+  stageCard.querySelector('button').onclick=dismissStage;
+  stageMap.addEventListener('focusout',e=>{
+    if(e.relatedTarget&&!stageMap.contains(e.relatedTarget))closeStage();
+  });
+  document.addEventListener('pointerdown',e=>{
+    if(!stageMap.contains(e.target))closeStage();
+  },true);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')dismissStage()});
+  new ResizeObserver(placeStage).observe(stageMap);
+
+  // Conceptual surface. Camera changes never enter the scientific models.
+  const heroCanvas = document.getElementById('hero-operator-canvas');
+  let heroT = 0, elevation = .59, drag = null;
+  const tau = 2 * Math.PI;
+  const {sin, cos} = Math;
+  function drawHeroObservatory() {
+    const {ctx:c,w,h} = setupHiDPICanvas(heroCanvas);
+    c.clearRect(0,0,w,h);
+    const scale = Math.min(w/3.7,h/2.82);
+    c.save();
+    c.translate(w/2,h*.51);
+    c.scale(scale,scale);
+    const line = (a,b,color,width=1) => {
+      c.strokeStyle=color;
+      c.lineWidth=width/scale;
+      c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke();
+    };
+    function dot(x,y,r,color) {
+      c.fillStyle=color;
+      c.beginPath(); c.arc(x,y,r/scale,0,tau); c.fill();
+    }
+    function flare(x,y,n,rgb) {
+      const g=c.createRadialGradient(x,y,0,x,y,n/scale);
+      for (const [offset,alpha] of [[0,1],[.12,.55],[.38,.14],[1,0]])
+        g.addColorStop(offset,'rgba('+rgb+','+alpha+')');
+      dot(x,y,n,g);
+      dot(x,y,1.7,'#fffbe9');
+    }
+    for(let i=-6;i<=6;i++){
+      line([i*.24,-1.1],[i*.24,1.1],'#91c0f010',.65);
+      line([-1.5,i*.24],[1.5,i*.24],'#91c0f010',.65);
+    }
+    for(let i=0;i<180;i++){
+      const a=i*tau/180, r=i%15?1.265:1.31;
+      line([1.24*cos(a),1.24*sin(a)],[r*cos(a),r*sin(a)],i%15?'#9bb5d154':'#f6cb86aa',.8);
+    }
+    for (const [rx,ry,angle] of [[1.21,1.21,0],[1.64,.42,-.32],[1.48,.77,.48],[1.38,.54,-.98]]) {
+      c.beginPath(); c.ellipse(0,0,rx,ry,angle,0,tau);
+      c.strokeStyle=angle?'#d8b57c66':'#9fb9d049';c.lineWidth=.75/scale;c.stroke();
+    }
+    const blue='113,183,255', gold='255,199,115';
+    for(const [x,y,label,rgb] of [[-1.55,.51,'ℛ',gold],[.37,-1.21,'𝒮',blue],[1.36,.66,'𝒢',gold]]) {
+      c.setLineDash([4/scale,5/scale]);
+      line([-x,-y],[x,y],'rgba('+rgb+',.45)');
+      c.setLineDash([]);
+      flare(x,y,17,rgb);
+      c.fillStyle='rgb('+rgb+')';
+      c.font='italic '+ Math.max(.12,15/scale)+'px serif';
+      c.fillText(label,x+.05,y-.04);
+    }
+    c.rotate(-.32);
+    c.globalCompositeOperation='lighter';
+    // A corrugated torus with elliptical meridians, projected in three dimensions.
+    function project(u,v) {
+      const a=u+heroT, t=1.5*u+.35;
+      const r=.89+.49*cos(v)*cos(t)-.28*sin(v)*sin(t);
+      const z=.49*cos(v)*sin(t)+.28*sin(v)*cos(t)+.24*sin(2*u+.35);
+      const x=r*cos(a), y=r*sin(a);
+      return [x,y*sin(elevation)-z*cos(elevation),y*cos(elevation)+z*sin(elevation)];
+    }
+    function strand(m,idx,count,steps) {
+      const u=tau*idx/count;
+      const rgb=m ? (cos(3*u+.4)>.04?gold:blue) : (idx<count/2?gold:blue);
+      const points=[];
+      for(let j=0;j<=steps;j++){
+        const t=tau*j/steps;
+        const [x,y,d]=m?project(u,t):project(t,u);
+        const k=1/(1-.082*d);
+        points.push([x*k,y*k,d]);
+      }
+      spectralInk(c,points,'rgb('+rgb+')',(idx%9?.78:1.24)/scale,
+        idx%9?(m?.42:.29):.75,12);
+    }
+    for(let i=0;i<126;i++) strand(true,i,126,60);
+    for(let i=0;i<72;i++) strand(false,i,72,168);
+    flare(0,0,29,gold);
+    c.restore();
+  }
+  function home() {heroT=0; elevation=.59; drawHeroObservatory();}
+  document.querySelector('#home-view').onclick=home;
+  heroCanvas.onpointerdown=e=>{
+    heroCanvas.setPointerCapture(e.pointerId);
+    drag=[e.clientX,e.clientY];
+  };
+  heroCanvas.onlostpointercapture=()=>drag=null;
+  heroCanvas.onpointermove=e=>{
+    if (!drag) return;
+    heroT+=(e.clientX-drag[0])*.009;
+    elevation+=(e.clientY-drag[1])*.009;
+    drag=[e.clientX,e.clientY];
+    drawHeroObservatory();
+  };
+  heroCanvas.onkeydown=e=>{
+    if(e.key==='Home') home();
+    else if(e.key.startsWith('Arrow')){
+      heroT+=(e.key==='ArrowLeft'?-.12:e.key==='ArrowRight'?.12:0);
+      elevation+=(e.key==='ArrowUp'?-.12:e.key==='ArrowDown'?.12:0);
+      drawHeroObservatory();
+    } else return;
+    e.preventDefault();
+  };
 
   /* ========================================================================
      INSTRUMENT 1 (FIGURE 1):
@@ -284,6 +516,37 @@
          + Exact Numerical Principal Subspace Angle arccos(|v_3 . v_3'|)
        - G (CONCEPTUAL VISUALIZATION): Luminous 2D Stop-Band Mode Field (Eqs. 3-5)
      ======================================================================== */
+  // Navigation glyphs are schematics, excluded from the accessible data views.
+  const glyphs=document.querySelectorAll('.directory svg');
+  const palette=['#e3bc79','#88baff','#75cdbc','#ee9278'];
+  function stroke(index,points,opacity=1,width=1,color=palette[index]) {
+    const p=document.createElementNS('http://www.w3.org/2000/svg','polyline');
+    p.setAttribute('points',points.join(' '));
+    p.setAttribute('stroke',color);
+    p.setAttribute('stroke-width',width);
+    p.setAttribute('opacity',opacity);
+    p.setAttribute('fill','none');
+    glyphs[index].append(p);
+  }
+  const curve=fn=>Array.from({length:121},(_,i)=>fn(i/120));
+  for(let j=0;j<12;j++){
+    const a=j*tau/24;
+    stroke(0,curve(t=>[100+49*cos(t*tau)*cos(a)-19*sin(t*tau)*sin(a),
+      30+25*cos(t*tau)*sin(a)+12*sin(t*tau)*cos(a)]),.7,.85);
+    stroke(1,curve(t=>[26+148*t,54-48*t**(1+j*.21)]),j===0||j===11?1:.23,j===0||j===11?1.6:.7,palette[1]);
+    stroke(2,curve(t=>[20+160*t,54-(48-j)*Math.exp(-((t-.42-j*.015)**2)/(.016+j*.001))]),.89-j*.05,1.1);
+    stroke(3,curve(t=>[25+150*t,7+47*(1-1/(1+9*t)**(.7+j*.11))]),j===4?1:.39,j===4?2:.8);
+  }
+  stroke(0,[[27,48],[173,12]],.8);
+
+  stroke(1,[[26,39],[174,22]],1,1.3,palette[0]);
+  stroke(1,[[100,5],[100,55]],.48);
+  stroke(2,[[87,4],[87,55]],.6);
+  for(let i=0;i<6;i++){
+    const t=i*.17;
+    stroke(3,[[25+150*t,7+47*(1-1/(1+9*t)**1.14)],[25+150*t,55]],.65);
+  }
+
   // Disclosed illustrative symmetric positive-definite 3x3 example matrix M_0
   const M0 = [
     [1.45, 0.38, 0.14],
@@ -332,13 +595,15 @@
   let dragLastY = 0;
   let deltaMag = 0.25; // ||delta M||_F in [0, 0.65]
   let pulseEnergy = 0;
+  const currentDelta=()=>Math.min(0.65, deltaMag + pulseEnergy * 0.35);
   let fig1A = 0.0;
   let waveTime = 0;
   const ripples = [];
 
+  const illustrativeBand = 0.14;
   function classifySign(a) {
-    if (a < -0.14) return { name: 'BOUND', color: '#d16e5a', short: 'A(ω) < 0 · Confined evanescent core' };
-    if (a > 0.14) return { name: 'FREE', color: '#68b89e', short: 'A(ω) > 0 · Propagating wavefronts' };
+    if (a < -illustrativeBand) return { name: 'BOUND', color: '#d16e5a', short: 'A(ω) < 0 · Confined evanescent core' };
+    if (a > illustrativeBand) return { name: 'FREE', color: '#68b89e', short: 'A(ω) > 0 · Propagating wavefronts' };
     return { name: 'THRESHOLD', color: '#e1bb7b', short: 'A(ω) ≈ 0 · Transition sensitivity' };
   }
 
@@ -387,7 +652,7 @@
       ctx.fillStyle = '#0b0a08';
       ctx.fillRect(mx - 20, my - 8, 40, 15);
       ctx.fillStyle = '#fff0d7';
-      ctx.font = '10px "IBM Plex Mono", monospace';
+      ctx.font = '11px "IBM Plex Mono", monospace';
       ctx.textAlign = 'center';
       ctx.fillText(wgt.toFixed(2), mx, my + 3);
       ctx.restore();
@@ -463,10 +728,10 @@
       fig1Readout.style.borderColor = 'rgba(225, 187, 123, 0.45)';
     }
     if (fig1Telemetry) {
-      fig1Telemetry.innerHTML =
+      setTelemetry(fig1Telemetry,
         '<span>Symmetry: <strong>max|M<sub>ij</sub> &minus; M<sub>ji</sub>| = 0.000</strong></span>' +
         '<span>Trace: <strong>' + (M[0][0] + M[1][1] + M[2][2]).toFixed(3) + '</strong></span>' +
-        '<span>Perturbation: <strong>||&delta;M||<sub>F</sub> = ' + effDelta.toFixed(2) + '</strong></span>';
+        '<span>Perturbation: <strong>||&delta;M||<sub>F</sub> = ' + effDelta.toFixed(2) + '</strong></span>');
     }
   }
 
@@ -522,6 +787,16 @@
       }
     }
 
+    // Great circles in the computed basis show the three invariant eigenplanes.
+    for(let i=0;i<3;i++){
+      const u=eig.vectors[i],v=eig.vectors[(i+1)%3];
+      const plane=Array.from({length:121},(_,k)=>{
+        const a=k*Math.PI/60;
+        const q=proj(u.map((x,j)=>x*cos(a)+v[j]*sin(a)));
+        return [q.x,q.y,q.z];
+      });
+      spectralInk(ctx,plane,['#85b9ec','#72cfba','#eac384'][i],1.4,.68);
+    }
     // Align perturbed eigenvectors to base eigenvectors (remove +/- sign flip)
     const vBase = BASE_EIG.vectors; // sorted ascending: vBase[2] is dominant mode
     const vPert = [0, 1, 2].map((k) => alignVectorSign(vBase[k], eig.vectors[k]));
@@ -538,6 +813,23 @@
     const halos = ['rgba(255, 240, 215, 0.34)', 'rgba(104, 184, 158, 0.38)', 'rgba(225, 187, 123, 0.42)'];
     const labels = ['v₁', 'v₂', 'v₃'];
 
+    // Unit ball transformed by the PSD square root, normalized by spectral radius.
+    const axes=vPert.map((v,k)=>v.map(x=>x*Math.sqrt(Math.max(0,eig.values[k]/eig.values[2]))));
+    const onSurface=(u,v)=>{
+      const a=cos(u)*sin(v),b=sin(u)*sin(v),d=cos(v);
+      const q=proj(axes[0].map((x,j)=>a*x+b*axes[1][j]+d*axes[2][j]));
+      return [q.x,q.y,q.z];
+    };
+    ctx.save();
+    ctx.globalCompositeOperation='lighter';
+    for(let j=0;j<36;j++){
+      spectralInk(ctx,Array.from({length:65},(_,k)=>onSurface(j*tau/36,k*tau/128)),
+        j%6?'#77bafb':'#ffe3a0',j%6?.86:1.32,j%6?.51:.85);
+    }
+    for(let j=1;j<27;j++)
+      spectralInk(ctx,Array.from({length:81},(_,k)=>onSurface(k*tau/80,j*Math.PI/27)),
+        j%3?'#69cebb':'#f1c488',1,.58);
+    ctx.restore();
     // Draw right-angle square between vBase[2] and vBase[1]
     const sq = 0.16;
     const pA = proj([vBase[2][0] * sq, vBase[2][1] * sq, vBase[2][2] * sq]);
@@ -649,10 +941,10 @@
       fig1Readout.style.borderColor = 'rgba(225, 187, 123, 0.45)';
     }
     if (fig1Telemetry) {
-      fig1Telemetry.innerHTML =
+      setTelemetry(fig1Telemetry,
         '<span>Principal angle &theta;: <strong>' + thetaDeg.toFixed(2) + '&deg;</strong></span>' +
         '<span>Orthogonality max<sub>i&ne;j</sub>|v<sub>i</sub>&middot;v<sub>j</sub>|: <strong>' + eig.residual.toExponential(1) + '</strong></span>' +
-        '<span>Spectrum &lambda;: <strong>[' + eig.values.map((v) => v.toFixed(2)).join(', ') + ']</strong></span>';
+        '<span>Spectrum &lambda;: <strong>[' + eig.values.map((v) => v.toFixed(2)).join(', ') + ']</strong></span>');
     }
   }
 
@@ -682,10 +974,10 @@
     function fieldZ(u, v) {
       const r = Math.hypot(u, v);
       let z = 0;
-      if (fig1A < -0.14) {
+      if (reg.name === 'BOUND') {
         const kDecay = 1.8 + Math.abs(fig1A) * 3.8;
         z = Math.exp(-kDecay * r * r) * Math.cos(3.2 * r - waveTime * 0.8);
-      } else if (fig1A > 0.14) {
+      } else if (reg.name === 'FREE') {
         const kWave = 5.5 + fig1A * 6.5;
         z = 0.72 * Math.sin(kWave * r - waveTime * 3.2) / (1 + 0.35 * r);
       } else {
@@ -697,9 +989,9 @@
         const age = waveTime - rp.t0;
         if (age > 6.5) { ripples.splice(i, 1); continue; }
         const dr = Math.hypot(u - rp.u, v - rp.v);
-        if (fig1A < -0.14) {
+        if (reg.name === 'BOUND') {
           z += 0.9 * Math.exp(-age * 1.5 - dr * dr * 12) * Math.cos(8 * dr - age * 4);
-        } else if (fig1A > 0.14) {
+        } else if (reg.name === 'FREE') {
           const front = Math.abs(dr - age * 0.55);
           z += 0.85 * Math.exp(-age * 0.45 - front * front * 28) * Math.cos(14 * (dr - age * 0.55));
         } else {
@@ -749,17 +1041,24 @@
       ctx.stroke();
     }
 
+    // Preserve the conceptual field within the threshold zone and mark
+    // the exact response position, including changes within the same regime.
+    const axis=v=>24+(w-48)*(v+1)/2;
+    ctx.fillStyle='#526071';ctx.fillRect(24,h-18,w-48,2);
+    ctx.fillStyle='#e1bb7b75';ctx.fillRect(axis(-illustrativeBand),h-22,axis(illustrativeBand)-axis(-illustrativeBand),10);
+    ctx.fillStyle=reg.color;ctx.beginPath();ctx.arc(axis(fig1A),h-17,5,0,Math.PI*2);ctx.fill();
+    ctx.font='12px monospace';ctx.textAlign='center';ctx.fillText('−',12,h-13);ctx.fillText('+',w-12,h-13);
     if (aValLabel) aValLabel.textContent = 'A(ω) = ' + (fig1A >= 0 ? '+' : '') + fig1A.toFixed(2);
     if (fig1Readout) {
-      fig1Readout.textContent = reg.name + ' · ' + (fig1A < -0.14 ? 'A(ω) < 0' : fig1A > 0.14 ? 'A(ω) > 0' : 'A(ω) ≈ 0');
+      fig1Readout.textContent = reg.name + ' · ' + (reg.name === 'BOUND' ? 'A(ω) < 0' : reg.name === 'FREE' ? 'A(ω) > 0' : 'A(ω) ≈ 0');
       fig1Readout.style.color = reg.color;
       fig1Readout.style.borderColor = reg.color;
     }
     if (fig1Telemetry) {
-      fig1Telemetry.innerHTML =
+      setTelemetry(fig1Telemetry,
         '<span>Illustrative Regime: <strong style="color:' + reg.color + ';">' + reg.name + '</strong></span>' +
         '<span>Sign Condition: <strong>' + reg.short + '</strong></span>' +
-        '<span>Active Probes: <strong>' + ripples.length + '</strong></span>';
+        '<span>Active Probes: <strong>' + ripples.length + '</strong></span>');
     }
   }
 
@@ -768,7 +1067,7 @@
     const { ctx, w, h } = setupHiDPICanvas(fig1Canvas);
     ctx.clearRect(0, 0, w, h);
 
-    const effDelta = Math.min(0.65, deltaMag + pulseEnergy * 0.35);
+    const effDelta = currentDelta();
     if (perturbVal) perturbVal.textContent = '‖δM‖_F = ' + effDelta.toFixed(2);
 
     const M = buildPerturbedMatrix(effDelta);
@@ -786,28 +1085,28 @@
   const stageCopy = {
     R: {
       badgeClass: 'prov-badge is-live',
-      badgeText: 'LIVE CALCULATION · STAGE R · DISCLOSED 3x3 SYMMETRIC EXAMPLE',
+      badgeText: 'Live · R · Example matrix',
       hint: 'Adjust ‖δM‖_F below to perturb symmetric coupling weights',
-      detail: '<strong>Stage R (Relation Construction):</strong> Displays a disclosed illustrative symmetric positive-definite 3&times;3 matrix <em>M = M<sup>T</sup></em>. Adjusting the perturbation slider modifies the off-diagonal and diagonal couplings symmetrically and carries the exact same matrix into Stage S. <em>Proprietary domain construction procedures for R remain undisclosed (Secs. 1.1 &amp; 8).</em>'
+      detail: '<strong>R · Relation construction.</strong> The slider changes diagonal and pairwise couplings while preserving symmetry, <em>M = M<sup>T</sup></em>. Stage S uses this same positive-definite example.'
     },
     S: {
       badgeClass: 'prov-badge is-live',
-      badgeText: 'LIVE CALCULATION · STAGE S · LIVE 3x3 SYMMETRIC JACOBI EIGENSOLVER',
-      hint: 'Drag directly on sphere to orbit computed orthonormal eigenbasis',
+      badgeText: 'Live · S · 3×3 Jacobi solver',
+      hint: 'Drag or use arrow keys to orbit the basis',
       detail: '<strong>Stage S (Spectral Decomposition):</strong> Runs a live iterative 3&times;3 symmetric Jacobi eigensolver on <em>M<sub>0</sub></em> and <em>M<sub>0</sub> + &delta;M</em>, displaying ordered eigenvalues, off-diagonal orthogonality residual (<em>max<sub>i&ne;j</sub>|v<sub>i</sub>&middot;v<sub>j</sub>|</em>), and numerical principal subspace angle <em>&theta; = arccos(|v<sub>3</sub>&middot;v<sub>3</sub>&prime;|)</em>.'
     },
     G: {
       badgeClass: 'prov-badge is-conceptual',
-      badgeText: 'CONCEPTUAL VISUALIZATION · STAGE G · STOP-BAND EQS. (3)-(5)',
-      hint: 'Tap anywhere on the 2D wavefield to inject a probe ripple',
-      detail: '<strong>Stage G (Geometric Classification):</strong> Illustrative animation showing the qualitative physical interpretations of Eqs. (3)&ndash;(5): evanescent confinement (BOUND), critical transition sensitivity (THRESHOLD), and wavefront propagation (FREE). <em>Not an executed ARC output; proprietary classification algorithms for G remain undisclosed (Secs. 1.3 &amp; 8).</em>'
+      badgeText: 'Conceptual · G · Eqs. 3–5',
+      hint: 'Tap or press Enter to add a probe',
+      detail: '<strong>G · Geometric classification.</strong> The animation illustrates evanescent confinement (BOUND), sensitivity near the transition (THRESHOLD) and wave propagation (FREE).'
     }
   };
 
   function setFig1Tab(tab) {
     fig1Tab = tab;
     const cfg = stageCopy[tab];
-    fig1Tabs.forEach((b) => b.setAttribute('aria-selected', b.getAttribute('data-fig1-tab') === tab ? 'true' : 'false'));
+    fig1Tabs.forEach((b) => b.setAttribute('aria-pressed', b.getAttribute('data-fig1-tab') === tab ? 'true' : 'false'));
     if (fig1Badge) {
       fig1Badge.className = cfg.badgeClass;
       fig1Badge.innerHTML = '<span class="prov-glyph" aria-hidden="true"></span>' + cfg.badgeText;
@@ -827,12 +1126,17 @@
 
   if (perturbSlider) {
     perturbSlider.addEventListener('input', () => {
+      pulseEnergy=0;
       deltaMag = parseFloat(perturbSlider.value);
       renderFig1();
     });
   }
   if (pulseBtn) {
     pulseBtn.addEventListener('click', () => {
+      if(Publication.paused) {
+        setRange(perturbSlider,Math.min(.65,deltaMag+.35));
+        return;
+      }
       pulseEnergy = 1.0;
       renderFig1();
     });
@@ -860,8 +1164,12 @@
         dragLastX = e.clientX;
         dragLastY = e.clientY;
         fig1Canvas.setPointerCapture(e.pointerId);
-      } else if (fig1Tab === 'G') {
+      }
+    });
+    fig1Canvas.addEventListener('click', (e) => {
+      if (fig1Tab === 'G') {
         const r = fig1Canvas.getBoundingClientRect();
+        if(ripples.length>=6) ripples.shift();
         ripples.push({
           u: Math.max(-0.85, Math.min(0.85, ((e.clientX - r.left) / r.width) * 2 - 1)),
           v: Math.max(-0.85, Math.min(0.85, ((e.clientY - r.top) / r.height) * 2 - 1)),
@@ -900,21 +1208,26 @@
   const C_L_IAPWS = 1421.6;
   const NU_IAPWS = 1.567e-6;
 
+  // Snap the reference tick to the published input, preserving keyboard steps.
+  const referenceTick=Math.log10(NU_IAPWS).toFixed(3);
+  function selectedD(){
+    return +dSlider.value===+referenceTick ? NU_IAPWS : 10**Number(dSlider.value);
+  }
   function renderDispersionInstrument() {
     if (!dSlider) return;
-    const logD = parseFloat(dSlider.value);
-    const D = Math.pow(10, logD);
+    const D = selectedD();
     const kCross = C_L_IAPWS / D;
     const wCross = (C_L_IAPWS * C_L_IAPWS) / D;
     const fCross = wCross / (2 * Math.PI);
     const lCross = (2 * Math.PI) / kCross;
 
-    if (dReadout) dReadout.textContent = 'D = ' + fmtSci(D, 'm^2/s');
-    if (kCrossOut) kCrossOut.textContent = fmtSci(kCross, 'm^-1');
+    dReadout.textContent='D = '+D.toExponential(3)+' m²/s';
+    dSlider.setAttribute('aria-valuetext',dReadout.textContent);
+    if (kCrossOut) kCrossOut.textContent = fmtSci(kCross, 'm⁻¹');
     if (fCrossOut) fCrossOut.textContent = fmtSci(fCross, 'Hz');
     if (wCrossOut) wCrossOut.textContent = fmtSci(wCross, 'rad/s');
     if (lamCrossOut) lamCrossOut.textContent = fmtSci(lCross, 'm');
-    if (eq6HeaderReadout) eq6HeaderReadout.textContent = 'k_cross = ' + fmtSci(kCross, 'm^-1') + ' · c_L = 1421.6 m/s';
+    if (eq6HeaderReadout) eq6HeaderReadout.textContent = 'k cross = ' + fmtSci(kCross, 'm⁻¹') + ' · cₗ = 1421.6 m/s';
 
     if (dispCanvas) {
       const { ctx, w, h } = setupHiDPICanvas(dispCanvas);
@@ -948,16 +1261,16 @@
       for (let lk = 6; lk <= 12; lk += compact ? 2 : 1) {
         const x = xK(lk);
         ctx.beginPath(); ctx.moveTo(x + 0.5, padT); ctx.lineTo(x + 0.5, padT + ph); ctx.stroke();
-        ctx.fillStyle = '#887c6b';
-        ctx.font = '10px "IBM Plex Mono", monospace';
+        ctx.fillStyle = '#acbaca';
+        ctx.font = '11px "IBM Plex Mono", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText('10^' + lk, x, padT + ph + 14);
+        ctx.fillText('10^' + lk, Math.min(x,w-18), padT + ph + 14);
       }
       for (let lf = 8; lf <= 15; lf += compact ? 2 : 1) {
         const y = yF(lf);
         ctx.beginPath(); ctx.moveTo(padL, y + 0.5); ctx.lineTo(w - padR, y + 0.5); ctx.stroke();
-        ctx.fillStyle = '#887c6b';
-        ctx.font = '10px "IBM Plex Mono", monospace';
+        ctx.fillStyle = '#acbaca';
+        ctx.font = '11px "IBM Plex Mono", monospace';
         ctx.textAlign = 'right';
         ctx.fillText('10^' + lf, padL - 6, y + 3.5);
       }
@@ -965,6 +1278,26 @@
       ctx.save();
       ctx.beginPath(); ctx.rect(padL, padT, pw, ph); ctx.clip();
 
+      // The selectable D family. Equal log steps in D give parallel branches.
+      for(let j=0;j<=32;j++){
+        const ld=-8+j/8;
+        ctx.strokeStyle=Math.abs(ld-Math.log10(D))<.5?'#efc27e70':'#96beed44';
+        ctx.lineWidth=.85;ctx.beginPath();
+        for(const lk of [6,12])ctx.lineTo(xK(lk),yF(ld-Math.log10(tau)+2*lk));
+        ctx.stroke();
+
+      }
+      // The vertical span is log10(D k / c_L), with its sign encoded by color.
+      const linear=lk=>yF(Math.log10(C_L_IAPWS/tau)+lk);
+      const quadratic=lk=>yF(Math.log10(D/tau)+2*lk);
+      for(let j=0;j<64;j++){
+        const lk=6+j*6/64,x=xK(lk),a=linear(lk),b=quadratic(lk);
+        const col=lk<logKc?'#68b89e':'#efc27e';
+        ctx.fillStyle=col+'24';ctx.fillRect(x,a,pw/64,b-a);
+        ctx.strokeStyle=col+'70';ctx.lineWidth=.8;
+        ctx.beginPath();ctx.moveTo(x,a);ctx.lineTo(x,b);ctx.stroke();
+      }
+      ctx.shadowColor='#6adfc3';ctx.shadowBlur=6;
       // Linear branch f = c_L k / (2 pi)
       ctx.strokeStyle = '#68b89e';
       ctx.lineWidth = 2.0;
@@ -977,6 +1310,7 @@
       }
       ctx.stroke();
 
+      ctx.shadowColor="#dbaf77";
       // Quadratic branch f = D k^2 / (2 pi)
       ctx.strokeStyle = '#e1bb7b';
       ctx.lineWidth = 2.3;
@@ -989,6 +1323,7 @@
       }
       ctx.stroke();
 
+      ctx.shadowBlur=0;
       // Luminous halo at intersection (k_cross, f_cross)
       const ix = xK(logKc), iy = yF(logFc);
       const glow = ctx.createRadialGradient(ix, iy, 2, ix, iy, 22);
@@ -1012,13 +1347,16 @@
       ctx.strokeStyle = 'rgba(225, 187, 123, 0.34)';
       ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ph); ctx.lineTo(w - padR, padT + ph); ctx.stroke();
 
-      ctx.font = '10px "IBM Plex Mono", monospace';
+      ctx.font = '11px "IBM Plex Mono", monospace';
+      ctx.fillStyle='#090f16ea';
+      ctx.fillRect(padL+3,padT+2,114,17);
+      ctx.fillRect(w-padR-135,padT+(compact?19:2),135,17);
       ctx.fillStyle = '#68b89e';
       ctx.textAlign = 'left';
-      ctx.fillText('Linear: ω = c_L k', padL + 8, padT + 15);
+      ctx.fillText('Linear · ω = cₗ k', padL + 8, padT + 15);
       ctx.fillStyle = '#e1bb7b';
       ctx.textAlign = 'right';
-      ctx.fillText('Quadratic: ω = D k²', w - padR - 6, padT + 15);
+      ctx.fillText('Quadratic · ω = D k²', w - padR - 6, compact?padT+32:padT+15);
 
       ctx.fillStyle = '#b5a894';
       ctx.textAlign = 'center';
@@ -1032,10 +1370,13 @@
     }
 
     if (ladderCanvas) {
+      const rungs=[1,2,3,4,5].map(n=>fmtFreq(D/(tau*1e-8*n*n)));
+      ladderCanvas.dataset.firstMode=rungs[0];
+      ladderCanvas.setAttribute('aria-label','Frequency ladder at 100 micrometres, modes 1 through 5. '+rungs.join(', '));
       const { ctx, w, h } = setupHiDPICanvas(ladderCanvas);
       ctx.clearRect(0, 0, w, h);
 
-      const padL = 44, padR = 54, padT = 30, padB = 26;
+      const padL = 39, padR = 91, padT = 48, padB = 32;
       const ph = h - padT - padB;
       ctx.strokeStyle = 'rgba(225, 187, 123, 0.16)';
       ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ph); ctx.stroke();
@@ -1043,26 +1384,47 @@
       ctx.fillStyle = '#e1bb7b';
       ctx.font = '10.5px "IBM Plex Mono", monospace';
       ctx.textAlign = 'left';
-      ctx.fillText('Eq. (2) Rydberg Ladder (1/n²)', 14, 16);
+      ctx.fillText('Relative · 1/n²', 12, 16);
+      ctx.fillText('Hz · log', w-67, 16);
+      // Retain the normalized ladder and show all five absolute positions
+      // on a common log axis spanning the entire dispersion range.
+      const rail=w-48, absolute=f=>padT+ph*(3.3-Math.log10(f))/5.7;
+      for(const k of [-2,-1,0,1,2,3]){
+        const y=absolute(10**k);
+        ctx.strokeStyle='#526071';
+        ctx.beginPath();ctx.moveTo(rail-7,y);ctx.lineTo(rail+7,y);ctx.stroke();
+        ctx.fillStyle='#acbaca';
+        ctx.fillText(String(10**k),rail+10,y+3);
+      }
 
       [1, 2, 3, 4, 5].forEach((n) => {
-        const y = padT + ph * (1 - Math.pow(1 / (n * n), 0.55));
+        const y = padT + ph * (Math.log(n)/Math.log(5));
         const clr = n === 1 ? '#e1bb7b' : n === 2 ? '#fff0d7' : '#68b89e';
         ctx.strokeStyle = clr;
         ctx.lineWidth = n === 1 ? 2.5 : 1.6;
         ctx.beginPath(); ctx.moveTo(padL + 4, y); ctx.lineTo(w - padR - 4, y); ctx.stroke();
 
         ctx.fillStyle = '#b5a894';
-        ctx.font = '10px "IBM Plex Mono", monospace';
+        ctx.font = '11px "IBM Plex Mono", monospace';
         ctx.textAlign = 'right';
         ctx.fillText('n=' + n, padL - 6, y + 3.5);
 
         ctx.fillStyle = clr;
+        ctx.textAlign = 'center';
+        ctx.fillText(rungs[n-1],(padL+w-padR)/2,y-6,w-padL-padR);
+        const target=absolute(D/(tau*1e-8*n*n));
+        ctx.save();
+        ctx.strokeStyle=clr+'72';ctx.lineWidth=1.2;
+        ctx.beginPath();ctx.moveTo(w-padR-5,y);
+        ctx.bezierCurveTo(w-padR+14,y,rail-28,target,rail-10,target);ctx.stroke();
+        ctx.restore();
+        ctx.beginPath();ctx.moveTo(rail-10,target);ctx.lineTo(rail+6,target);ctx.stroke();
+        ctx.beginPath();ctx.arc(rail,target,2.5,0,2*Math.PI);ctx.fill();
         ctx.textAlign = 'left';
         ctx.fillText('1/' + (n * n), w - padR + 4, y + 3.5);
       });
 
-      ctx.fillStyle = '#887c6b';
+      ctx.fillStyle = '#acbaca';
       ctx.font = '9.5px "IBM Plex Mono", monospace';
       ctx.textAlign = 'center';
       ctx.fillText('ω_n = (D / a₀²) · (1 / n²)', w / 2, h - 8);
@@ -1070,80 +1432,33 @@
   }
 
   if (dSlider) {
-    dSlider.value = Math.log10(NU_IAPWS).toFixed(3);
+    dSlider.value = referenceTick;
     dSlider.addEventListener('input', renderDispersionInstrument);
     const resetBtn = document.getElementById('eq6-reset-nu');
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
-        dSlider.value = Math.log10(NU_IAPWS).toFixed(3);
+        dSlider.value = referenceTick;
         renderDispersionInstrument();
       });
     }
   }
   if (dispCanvas && dSlider) {
-    let draggingDisp = false;
     function scrubDisp(clientX) {
       const r = dispCanvas.getBoundingClientRect();
-      const padL = r.width < 420 ? 48 : 54;
+      const padL = r.width < 420 ? 60 : 58;
       const u = Math.max(0, Math.min(1, (clientX - r.left - padL) / Math.max(1, r.width - padL - 16)));
       const targetD = C_L_IAPWS / Math.pow(10, 6.0 + u * 6.0);
       dSlider.value = Math.max(-8, Math.min(-4, Math.log10(targetD))).toFixed(3);
       renderDispersionInstrument();
     }
-    dispCanvas.addEventListener('pointerdown', (e) => { draggingDisp = true; dispCanvas.setPointerCapture(e.pointerId); scrubDisp(e.clientX); });
-    dispCanvas.addEventListener('pointermove', (e) => { if (draggingDisp) scrubDisp(e.clientX); });
-    dispCanvas.addEventListener('pointerup', () => { draggingDisp = false; });
-    dispCanvas.addEventListener('pointercancel', () => { draggingDisp = false; });
+    Publication.scrub(dispCanvas,e=>scrubDisp(e.clientX));
   }
 
   /* ========================================================================
      INSTRUMENT 3 (FIGURE 2): PUBLISHED RESULT
-       Digitized curves from published Paper I Fig. 2 (+/-0.015 raster precision).
-       Internal scoring function J(f; D, L, T) is proprietary & undisclosed.
-       35/50 Hz animation explicitly labeled as a replay of reported Prop. 6 results.
+       Inspection only. Original page 7 JPEG, PDF image object 142.
      ======================================================================== */
-  const FIG2_PUBLISHED_POINTS = [
-    [1,   0.040, 0.015, 0.002],
-    [5,   0.078, 0.036, 0.006],
-    [10,  0.155, 0.095, 0.024],
-    [15,  0.275, 0.195, 0.072],
-    [20,  0.440, 0.355, 0.168],
-    [25,  0.640, 0.575, 0.355],
-    [30,  0.835, 0.785, 0.600],
-    [35,  0.962, 0.925, 0.815],
-    [39,  0.996, 0.958, 0.902],
-    [41,  1.000, 0.960, 0.912],
-    [43,  0.992, 0.946, 0.908],
-    [45,  0.968, 0.912, 0.888],
-    [50,  0.860, 0.772, 0.768],
-    [55,  0.725, 0.618, 0.612],
-    [60,  0.575, 0.462, 0.445],
-    [65,  0.432, 0.328, 0.305],
-    [70,  0.302, 0.212, 0.188],
-    [75,  0.198, 0.125, 0.105],
-    [80,  0.122, 0.070, 0.055],
-    [85,  0.072, 0.036, 0.024],
-    [90,  0.040, 0.018, 0.010],
-    [100, 0.012, 0.004, 0.002],
-    [115, 0.002, 0.000, 0.000],
-    [130, 0.000, 0.000, 0.000],
-    [200, 0.000, 0.000, 0.000]
-  ];
-
-  function interpPublished(f, colIdx) {
-    if (f <= 1) return FIG2_PUBLISHED_POINTS[0][colIdx];
-    if (f >= 200) return 0;
-    for (let i = 0; i < FIG2_PUBLISHED_POINTS.length - 1; i++) {
-      const p0 = FIG2_PUBLISHED_POINTS[i], p1 = FIG2_PUBLISHED_POINTS[i + 1];
-      if (f >= p0[0] && f <= p1[0]) {
-        return p0[colIdx] + ((f - p0[0]) / (p1[0] - p0[0])) * (p1[colIdx] - p0[colIdx]);
-      }
-    }
-    return 0;
-  }
-
   const fig2Canvas = document.getElementById('fig2-landscape-canvas');
-  const fig2Readout = document.getElementById('fig2-readout');
   const fig2Telemetry = document.getElementById('fig2-telemetry');
   const fig2ZoomTabs = document.querySelectorAll('[data-fig2-zoom]');
 
@@ -1157,195 +1472,47 @@
     probes: []
   };
 
-  function drawFig2() {
-    if (!fig2Canvas) return;
-    const { ctx, w, h } = setupHiDPICanvas(fig2Canvas);
-    ctx.clearRect(0, 0, w, h);
-
-    const compact = w < 460;
-    const padL = compact ? 42 : 50;
-    const padR = 16;
-    const padT = 28;
-    const padB = 46;
-    const pw = w - padL - padR;
-    const ph = h - padT - padB;
-
-    const fMin = fig2State.zoom === 'band' ? 20 : 1;
-    const fMax = fig2State.zoom === 'band' ? 65 : 200;
-    const xOf = (f) => padL + ((f - fMin) / (fMax - fMin)) * pw;
-    const yOf = (v) => padT + ph * (1 - v);
-
-    // Subtle grid
-    ctx.strokeStyle = 'rgba(225, 187, 123, 0.09)';
-    ctx.lineWidth = 1;
-    [0, 0.2, 0.4, 0.6, 0.8, 1.0].forEach((v) => {
-      const y = yOf(v);
-      ctx.beginPath(); ctx.moveTo(padL, y + 0.5); ctx.lineTo(w - padR, y + 0.5); ctx.stroke();
-      ctx.fillStyle = '#887c6b';
-      ctx.font = '10px "IBM Plex Mono", monospace';
-      ctx.textAlign = 'right';
-      ctx.fillText(v.toFixed(1), padL - 7, y + 3.5);
-    });
-
-    const xTicks = fig2State.zoom === 'band'
-      ? [20, 25, 30, 35, 40, 45, 50, 55, 60, 65]
-      : (compact ? [25, 50, 100, 150, 200] : [25, 50, 75, 100, 125, 150, 175, 200]);
-
-    xTicks.forEach((f) => {
-      const x = xOf(f);
-      ctx.beginPath(); ctx.moveTo(x + 0.5, padT); ctx.lineTo(x + 0.5, padT + ph); ctx.stroke();
-      ctx.fillStyle = '#887c6b';
-      ctx.font = '10px "IBM Plex Mono", monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText(String(f), x, padT + ph + 15);
-    });
-
-    if (fig2State.zoom === 'band') {
-      const x25 = xOf(25), x50 = xOf(50);
-      ctx.save();
-      ctx.strokeStyle = 'rgba(104, 184, 158, 0.50)';
-      ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.moveTo(x25, padT + 8); ctx.lineTo(x25, padT + 3); ctx.lineTo(x50, padT + 3); ctx.lineTo(x50, padT + 8); ctx.stroke();
-      ctx.fillStyle = 'rgba(104, 184, 158, 0.88)';
-      ctx.font = '9.5px "IBM Plex Mono", monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText('Prop. 5: 25-50 Hz', (x25 + x50) / 2, padT - 6);
-      ctx.restore();
-    }
-
-    if (fig2State.band) {
-      const x40 = xOf(40), x50 = xOf(50);
-      ctx.fillStyle = 'rgba(225, 187, 123, 0.14)';
-      ctx.fillRect(x40, padT, x50 - x40, ph);
-      ctx.fillStyle = 'rgba(225, 187, 123, 0.85)';
-      ctx.font = '9.5px "IBM Plex Mono", monospace';
-      ctx.textAlign = fig2State.zoom === 'band' ? 'center' : 'left';
-      ctx.fillText('40-50 Hz', fig2State.zoom === 'band' ? (x40 + x50) / 2 : x50 + 5, padT + ph - 8);
-    }
-
-    // Luminous ~41 Hz attractor column
-    const xAttr = xOf(41);
-    ctx.save();
-    ctx.strokeStyle = 'rgba(255, 240, 215, 0.55)';
-    ctx.setLineDash([4, 4]);
-    ctx.lineWidth = 1.2;
-    ctx.beginPath(); ctx.moveTo(xAttr + 0.5, padT); ctx.lineTo(xAttr + 0.5, padT + ph); ctx.stroke();
-    ctx.restore();
-    ctx.fillStyle = '#fff0d7';
-    ctx.font = '10px "IBM Plex Mono", monospace';
-    ctx.textAlign = 'left';
-    ctx.fillText('~41 Hz attractor', xAttr + 7, padT + 15);
-
-    function plotCurve(colIdx, color, dash, width, fillGrad) {
-      ctx.save();
-      ctx.beginPath();
-      const step = fig2State.zoom === 'band' ? 0.5 : 1;
-      for (let f = fMin; f <= fMax + 0.001; f += step) {
-        const fc = Math.min(fMax, f);
-        const x = xOf(fc), y = yOf(interpPublished(fc, colIdx));
-        if (f === fMin) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      if (fillGrad) {
-        ctx.save();
-        ctx.lineTo(xOf(fMax), padT + ph);
-        ctx.lineTo(xOf(fMin), padT + ph);
-        ctx.closePath();
-        const g = ctx.createLinearGradient(0, padT, 0, padT + ph);
-        g.addColorStop(0, 'rgba(225, 187, 123, 0.18)');
-        g.addColorStop(1, 'rgba(225, 187, 123, 0.00)');
-        ctx.fillStyle = g;
-        ctx.fill();
-        ctx.restore();
-      }
-      ctx.strokeStyle = color;
-      ctx.lineWidth = width;
-      ctx.setLineDash(dash);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    if (fig2State.kinematic) plotCurve(1, '#e1bb7b', [], 2.4, true);
-    if (fig2State.cluster) plotCurve(2, '#fff0d7', [2, 3.5], 1.75, false);
-    if (fig2State.single) plotCurve(3, '#68b89e', [6, 4], 1.9, false);
-
-    // 1D Reported Attractor Direction Rail
-    const railY = padT + ph + 26;
-    ctx.strokeStyle = 'rgba(225, 187, 123, 0.28)';
-    ctx.beginPath(); ctx.moveTo(padL, railY); ctx.lineTo(w - padR, railY); ctx.stroke();
-    (fig2State.zoom === 'band' ? [26, 33, 49, 57] : [22, 33, 55, 72]).forEach((af) => {
-      if (af < fMin + 2 || af > fMax - 2) return;
-      const ax = xOf(af), dir = af < 41 ? 1 : -1;
-      ctx.strokeStyle = 'rgba(225, 187, 123, 0.72)';
-      ctx.lineWidth = 1.3;
-      ctx.beginPath(); ctx.moveTo(ax - 4 * dir, railY - 3); ctx.lineTo(ax, railY); ctx.lineTo(ax - 4 * dir, railY + 3); ctx.stroke();
-    });
-    ctx.fillStyle = '#e1bb7b';
-    ctx.beginPath(); ctx.arc(xAttr, railY, 3, 0, Math.PI * 2); ctx.fill();
-
-    // Replay of reported Prop. 6 control convergence
-    fig2State.probes.forEach((pr) => {
-      const curF = pr.startFreq + (41 - pr.startFreq) * pr.progress;
-      if (curF < fMin || curF > fMax) return;
-      const sx = xOf(Math.max(fMin, Math.min(fMax, pr.startFreq)));
-      const cx = xOf(curF);
-      const cy = yOf(interpPublished(curF, 1));
-      const trailY = pr.startFreq < 41 ? padT + 30 : padT + 44;
-
-      ctx.save();
-      ctx.strokeStyle = '#d16e5a';
-      ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(sx, trailY); ctx.lineTo(cx, trailY); ctx.stroke();
-      ctx.fillStyle = '#d16e5a';
-      ctx.beginPath(); ctx.arc(sx, trailY, 3.5, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#fff0d7';
-      ctx.strokeStyle = '#d16e5a';
-      ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(cx, cy, 5.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.restore();
-    });
-
-    // Vernier Crosshair
-    const vf = Math.max(fMin, Math.min(fMax, fig2State.vernierFreq));
-    const vx = xOf(vf);
-    ctx.save();
-    ctx.strokeStyle = 'rgba(225, 187, 123, 0.55)';
-    ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(vx + 0.5, padT); ctx.lineTo(vx + 0.5, padT + ph); ctx.stroke();
-    [[fig2State.kinematic, 1, '#e1bb7b'], [fig2State.cluster, 2, '#fff0d7'], [fig2State.single, 3, '#68b89e']].forEach(([on, col, clr]) => {
-      if (!on) return;
-      ctx.fillStyle = clr;
-      ctx.beginPath(); ctx.arc(vx, yOf(interpPublished(vf, col)), 4.2, 0, Math.PI * 2); ctx.fill();
-    });
-    ctx.restore();
-
-    if (fig2Readout) fig2Readout.textContent = 'Vernier: ' + vf.toFixed(1) + ' Hz (±0.015 digitized)';
-    if (fig2Telemetry) {
-      fig2Telemetry.innerHTML =
-        '<span>f = <strong>' + vf.toFixed(1) + ' Hz</strong></span>' +
-        '<span>Kin: <strong style="color:#e1bb7b;">' + interpPublished(vf, 1).toFixed(2) + '</strong></span>' +
-        '<span>Clus: <strong>' + interpPublished(vf, 2).toFixed(2) + '</strong></span>' +
-        '<span>S-Mol: <strong style="color:#68b89e;">' + interpPublished(vf, 3).toFixed(2) + '</strong></span>';
-    }
-
-    ctx.strokeStyle = 'rgba(225, 187, 123, 0.34)';
-    ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ph); ctx.lineTo(w - padR, padT + ph); ctx.stroke();
-
-    ctx.fillStyle = '#b5a894';
-    ctx.font = '10px "IBM Plex Mono", monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText('Frequency f (Hz) · Reported convergence toward ~41 Hz', padL + pw / 2, h - 4);
-
-    ctx.save();
-    ctx.translate(12, padT + ph / 2);
-    ctx.rotate(-Math.PI / 2);
-    ctx.fillText('Normalized Support', 0, 0);
-    ctx.restore();
+  const scanButton=document.getElementById('scan-frequency');
+  let scanning=false,scanPosition=0;
+  function updateScanLabel(){
+    if(Publication.paused)scanning=false;
+    fig2Canvas.dataset.scanning=String(scanning);
+    scanButton.textContent=Publication.paused?'Step +1 Hz':scanning?'Stop scan':'Scan range';
   }
+  function stopScan(){scanning=false;updateScanLabel()}
+  const sourceFigure = FigureInspector({
+    canvas: fig2Canvas, source: document.getElementById('figure-source').href,
+    frame: [177,17,438,260],
+    plot: {top:39,bottom:250,ticks:[249,211,172,133,94,55]},
+    pixelX: f => 205.5 + 2*f,
+    setup: setupHiDPICanvas
+  });
+
+  function drawFig2() {
+    sourceFigure.draw(fig2State);
+    for (const label of document.querySelectorAll('[data-profile-key]'))
+      label.hidden = !fig2State[label.dataset.profileKey];
+  }
+  sourceFigure.load(drawFig2);
+  const paperFigure = document.getElementById('fig-2');
+  const nativePlate = new Image();
+  nativePlate.className='native-plate';
+  nativePlate.src=document.getElementById('figure-source').href;
+  nativePlate.alt='Published Figure 2 with its original caption. All three water spectra peak around 40–50 Hz.';
+  paperFigure.querySelector('.plot-stage').before(nativePlate);
+  const figureMode = PublishedFigures.switcher(paperFigure,nativePlate,original=>{
+    stopScan();
+    if(!original) drawFig2();
+  });
+  paperFigure.querySelector("[data-reset]").addEventListener("click",()=>{
+    if(paperFigure.classList.contains("original-plate")) figureMode.querySelector("button").click();
+  });
 
   fig2ZoomTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
+      stopScan();
       fig2State.zoom = tab.getAttribute('data-fig2-zoom');
-      fig2ZoomTabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+      fig2ZoomTabs.forEach((t) => t.setAttribute('aria-pressed', t === tab ? 'true' : 'false'));
       drawFig2();
     });
   });
@@ -1361,42 +1528,14 @@
 
   document.querySelectorAll('[data-fig2-control]').forEach((btn) => {
     btn.addEventListener('click', () => {
+      stopScan();
       const spec = btn.getAttribute('data-fig2-control');
       const freqs = spec === 'both' ? [35, 50] : [parseFloat(spec)];
       fig2State.probes = freqs.map((sf) => ({ startFreq: sf, progress: 0 }));
-      if (reducedMotion) {
-        fig2State.probes.forEach((p) => { p.progress = 1; });
-        drawFig2();
-        return;
-      }
-      const t0 = performance.now();
-      function step(now) {
-        const p = Math.min(1, (now - t0) / 1050);
-        const eased = 1 - Math.pow(1 - p, 3);
-        fig2State.probes.forEach((pr) => { pr.progress = eased; });
-        drawFig2();
-        if (p < 1) window.requestAnimationFrame(step);
-      }
-      window.requestAnimationFrame(step);
+      if (Publication.paused) fig2State.probes.forEach(p=>p.progress=1);
+      drawFig2();
     });
   });
-
-  if (fig2Canvas) {
-    let scrubbing2 = false;
-    function mv2(clientX) {
-      const r = fig2Canvas.getBoundingClientRect();
-      const padL = r.width < 460 ? 42 : 50;
-      const u = Math.max(0, Math.min(1, (clientX - r.left - padL) / Math.max(1, r.width - padL - 16)));
-      const fMin = fig2State.zoom === 'band' ? 20 : 1;
-      const fMax = fig2State.zoom === 'band' ? 65 : 200;
-      fig2State.vernierFreq = fMin + u * (fMax - fMin);
-      drawFig2();
-    }
-    fig2Canvas.addEventListener('pointerdown', (e) => { scrubbing2 = true; fig2Canvas.setPointerCapture(e.pointerId); mv2(e.clientX); });
-    fig2Canvas.addEventListener('pointermove', (e) => { if (scrubbing2 || e.pointerType === 'mouse') mv2(e.clientX); });
-    fig2Canvas.addEventListener('pointerup', () => { scrubbing2 = false; });
-    fig2Canvas.addEventListener('pointercancel', () => { scrubbing2 = false; });
-  }
 
   /* ========================================================================
      INSTRUMENT 4 (FIGURE 3): LIVE CALCULATION
@@ -1430,7 +1569,7 @@
   const fig3NoteOut = document.getElementById('fig3-band-val');
 
   const F1_REF_HZ = 42.0; // Paper I Fig. 3 aqueous coherence reference (~42 Hz)
-  const A0_REF_M = 1e-4;  // Upper Del Giudice boundary (11 decades above 10^-15 m)
+  const A0_REF_M = 1e-4;  // Illustrative upper anchor (11 decades above 10^-15 m)
 
   let fig3Mode = 'relative'; // 'relative' (Eq. 8 & 9 explorer) | 'decades' (12-decade log-log)
   let relLenRatio = 1.0;     // a_{0,2} / a_{0,1}
@@ -1439,24 +1578,23 @@
   let currentLogA0 = -4.0;
 
   function classifyScale(logA) {
-    if (logA <= -13.5) return { label: 'Nuclear Scale (ALICE 2025)', color: '#fff0d7' };
+    if (logA <= -13.5) return { label: 'Nuclear length · extrapolated', color: '#fff0d7' };
     if (logA <= -9.5) return { label: 'Atomic / Sub-Nanometer', color: '#e1bb7b' };
-    if (logA <= -7.0) return { label: 'Molecular / Nanoscale', color: '#e1bb7b' };
-    if (logA <= -4.0) return { label: 'Del Giudice Interval (10^-7..10^-4 m)', color: '#68b89e' };
+    if (logA < -7.0) return { label: 'Molecular / Nanoscale', color: '#e1bb7b' };
+    if (logA <= -4.0) return { label: 'Paper I comparison (10^-7..10^-4 m)', color: '#68b89e' };
     return { label: 'Macroscopic Mesoscale', color: '#b5a894' };
   }
 
-  function drawFig3() {
+  function drawFig3(animateOnly=false,dt=0) {
     // Active ratio & frequencies from Eq. (8):
     // f_2 / f_1 = omega_2 / omega_1 = (D_2 / D_1) * (a_{0,1} / a_{0,2})^2
     const activeD = dispLocked ? 1.0 : relDispRatio;
-    let ratio, f2Hz, w2Rad, activeLogA, scaleInfo;
+    let ratio, f2Hz, w2Rad, scaleInfo;
 
     if (fig3Mode === 'relative') {
       ratio = activeD * Math.pow(1 / relLenRatio, 2);
       f2Hz = F1_REF_HZ * ratio;
       w2Rad = 2 * Math.PI * f2Hz;
-      activeLogA = Math.log10(A0_REF_M * relLenRatio);
       scaleInfo = {
         label: dispLocked ? 'Eq. (9) Constant Dispersion (D2 = D1)' : 'Eq. (8) Full Scaling (D2/D1 = ' + activeD.toFixed(2) + 'x)',
         color: Math.abs(relLenRatio - 1) < 0.02 && Math.abs(activeD - 1) < 0.02 ? '#68b89e' : '#e1bb7b'
@@ -1466,16 +1604,15 @@
       ratio = activeD * Math.pow(A0_REF_M / a0, 2);
       f2Hz = F1_REF_HZ * ratio;
       w2Rad = 2 * Math.PI * f2Hz;
-      activeLogA = currentLogA0;
       scaleInfo = classifyScale(currentLogA0);
     }
 
     // Left Pane: either Relative Inverse-Square Curve OR 12-Decade Log-Log Curve
-    if (fig3Canvas) {
+    if (!animateOnly && fig3Canvas) {
       const { ctx, w, h } = setupHiDPICanvas(fig3Canvas);
       ctx.clearRect(0, 0, w, h);
       const compact = w < 440;
-      const padL = compact ? 50 : 56;
+      const padL = compact ? 60 : 62;
       const padR = 16;
       const padT = 26;
       const padB = 36;
@@ -1485,7 +1622,7 @@
       if (fig3Mode === 'relative') {
         // Plot f_2 / f_1 vs relative length a_{0,2}/a_{0,1} in [0.4, 3.0] (linear x, log y for clean 4x..0.1x visibility)
         const minX = 0.4, maxX = 3.0;
-        const minLY = -1.2, maxLY = 1.2; // 0.06x to 16x
+        const minLY = -1.7, maxLY = 1.6; // 0.02x to 40x
         const xOf = (r) => padL + ((r - minX) / (maxX - minX)) * pw;
         const yOf = (val) => padT + ph * (1 - (Math.log10(Math.max(1e-3, val)) - minLY) / (maxLY - minLY));
 
@@ -1494,16 +1631,16 @@
         [0.5, 1.0, 1.5, 2.0, 2.5, 3.0].forEach((rx) => {
           const x = xOf(rx);
           ctx.beginPath(); ctx.moveTo(x + 0.5, padT); ctx.lineTo(x + 0.5, padT + ph); ctx.stroke();
-          ctx.fillStyle = '#887c6b';
-          ctx.font = '10px "IBM Plex Mono", monospace';
+          ctx.fillStyle = '#acbaca';
+          ctx.font = '11px "IBM Plex Mono", monospace';
           ctx.textAlign = 'center';
           ctx.fillText(rx.toFixed(1) + 'x', x, padT + ph + 14);
         });
         [0.1, 0.25, 1, 4, 10].forEach((ry) => {
           const y = yOf(ry);
           ctx.beginPath(); ctx.moveTo(padL, y + 0.5); ctx.lineTo(w - padR, y + 0.5); ctx.stroke();
-          ctx.fillStyle = '#887c6b';
-          ctx.font = '10px "IBM Plex Mono", monospace';
+          ctx.fillStyle = '#acbaca';
+          ctx.font = '11px "IBM Plex Mono", monospace';
           ctx.textAlign = 'right';
           ctx.fillText(ry + 'x', padL - 6, y + 3.5);
         });
@@ -1511,6 +1648,30 @@
         ctx.save();
         ctx.beginPath(); ctx.rect(padL, padT, pw, ph); ctx.clip();
 
+        // Inverse-square foliation across the entire relative D control.
+        for(let j=0;j<=28;j++){
+          const d=2**(j/7-2);
+          ctx.beginPath();
+          for(let k=0;k<=95;k++){
+            const r=minX+(maxX-minX)*k/95;
+            ctx.lineTo(xOf(r),yOf(d/(r*r)));
+          }
+          ctx.strokeStyle=Math.abs(Math.log2(activeD/d))<.45?'#74cfb993':'#87bdf446';
+          ctx.lineWidth=.86;ctx.stroke();
+        }
+        ctx.beginPath();ctx.moveTo(xOf(relLenRatio),yOf(.25/relLenRatio**2));
+        ctx.lineTo(xOf(relLenRatio),yOf(4/relLenRatio**2));
+        ctx.strokeStyle='#efc27e';ctx.lineWidth=2;ctx.stroke();
+        // The shaded interval follows the selected length relative to unity.
+        const extent=xOf(relLenRatio)-xOf(1);
+        const wash=ctx.createLinearGradient(xOf(1),0,xOf(relLenRatio),0);
+        wash.addColorStop(0,'#69d3ba08');wash.addColorStop(1,'#edbd7448');
+        ctx.fillStyle=wash;ctx.fillRect(xOf(1),padT,extent,ph);
+        for(let j=0;j<=40;j++){
+          const r=minX+(maxX-minX)*j/40;
+          ctx.strokeStyle='#83baf665';ctx.lineWidth=1;
+          ctx.beginPath();ctx.moveTo(xOf(r),yOf(1/(r*r)));ctx.lineTo(xOf(r),yOf(activeD/(r*r)));ctx.stroke();
+        }
         // Constant-dispersion reference curve D2 = D1 (dashed)
         ctx.strokeStyle = 'rgba(104, 184, 158, 0.48)';
         ctx.setLineDash([4, 4]);
@@ -1562,16 +1723,16 @@
         ctx.strokeStyle = 'rgba(225, 187, 123, 0.34)';
         ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ph); ctx.lineTo(w - padR, padT + ph); ctx.stroke();
 
-        ctx.font = '10px "IBM Plex Mono", monospace';
+        ctx.font = '11px "IBM Plex Mono", monospace';
         ctx.fillStyle = '#68b89e';
         ctx.textAlign = 'right';
-        ctx.fillText('Dashed: Eq. (9) D₂ = D₁', w - padR - 6, padT + 14);
+        ctx.fillText('D₂/D₁ ¼–4 · dashed = 1', w - padR - 6, padT - 8);
         ctx.fillStyle = '#b5a894';
         ctx.textAlign = 'center';
         ctx.fillText('Relative length a₀,₂ / a₀,₁', padL + pw / 2, h - 6);
 
         ctx.save();
-        ctx.translate(12, padT + ph / 2);
+        ctx.translate(9, padT + ph / 2);
         ctx.rotate(-Math.PI / 2);
         ctx.fillText('Ratio f₂/f₁ = ω₂/ω₁', 0, 0);
         ctx.restore();
@@ -1588,16 +1749,16 @@
         (compact ? [-15, -11, -7, -3] : [-15, -13, -11, -9, -7, -5, -3]).forEach((d) => {
           const x = xL(d);
           ctx.beginPath(); ctx.moveTo(x + 0.5, padT); ctx.lineTo(x + 0.5, padT + ph); ctx.stroke();
-          ctx.fillStyle = '#887c6b';
-          ctx.font = '10px "IBM Plex Mono", monospace';
+          ctx.fillStyle = '#acbaca';
+          ctx.font = '11px "IBM Plex Mono", monospace';
           ctx.textAlign = 'center';
           ctx.fillText('10^' + d, x, padT + ph + 14);
         });
         [0, 6, 12, 18, 24].forEach((d) => {
           const y = yL(d);
           ctx.beginPath(); ctx.moveTo(padL, y + 0.5); ctx.lineTo(w - padR, y + 0.5); ctx.stroke();
-          ctx.fillStyle = '#887c6b';
-          ctx.font = '10px "IBM Plex Mono", monospace';
+          ctx.fillStyle = '#acbaca';
+          ctx.font = '11px "IBM Plex Mono", monospace';
           ctx.textAlign = 'right';
           ctx.fillText('10^' + d, padL - 6, y + 3.5);
         });
@@ -1608,7 +1769,7 @@
         ctx.fillStyle = 'rgba(104, 184, 158, 0.88)';
         ctx.font = '9px "IBM Plex Mono", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText('Del Giudice', (dg1 + dg2) / 2, padT + 13);
+        ctx.fillText('Comparison', (dg1 + dg2) / 2, padT + 13);
         ctx.fillText('10^-7..10^-4 m', (dg1 + dg2) / 2, padT + 24);
 
         const logYOf = (logA) => logFRef + 2 * (-4 - logA);
@@ -1621,7 +1782,7 @@
         ctx.fillStyle = '#e8dfd0';
         ctx.font = '9.5px "IBM Plex Mono", monospace';
         ctx.textAlign = 'left';
-        ctx.fillText('Nuclear (ALICE)', xL(-15) + 8, yL(logYOf(-15)) + 12);
+        ctx.fillText('Extrapolation', xL(-15) + 8, yL(logYOf(-15)) + 12);
 
         ctx.fillStyle = '#68b89e';
         ctx.beginPath(); ctx.arc(xL(-4), yL(logYOf(-4)), 4.5, 0, Math.PI * 2); ctx.fill();
@@ -1643,12 +1804,12 @@
         ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ph); ctx.lineTo(w - padR, padT + ph); ctx.stroke();
 
         ctx.fillStyle = '#b5a894';
-        ctx.font = '10px "IBM Plex Mono", monospace';
+        ctx.font = '11px "IBM Plex Mono", monospace';
         ctx.textAlign = 'center';
         ctx.fillText('Characteristic length a_0 (m)', padL + pw / 2, h - 6);
 
         ctx.save();
-        ctx.translate(12, padT + ph / 2);
+        ctx.translate(9, padT + ph / 2);
         ctx.rotate(-Math.PI / 2);
         ctx.fillText('Scaled f* (Hz)', 0, 0);
         ctx.restore();
@@ -1669,9 +1830,8 @@
       ctx.fillStyle = glow;
       ctx.beginPath(); ctx.arc(cx, cy, maxR * 1.15, 0, Math.PI * 2); ctx.fill();
 
-      const frac = ((activeLogA % 1) + 1) % 1;
-      for (let i = 0; i < 4; i++) {
-        const t = (i + frac) / 4;
+      for (let i = 1; i <= 4; i++) {
+        const t = i / 4;
         const r = Math.max(6, t * maxR);
         ctx.strokeStyle = `rgba(225, 187, 123, ${(0.36 * (1 - t) + 0.08).toFixed(2)})`;
         ctx.lineWidth = 1;
@@ -1684,41 +1844,91 @@
       ctx.moveTo(cx, cy - maxR - 10); ctx.lineTo(cx, cy + maxR + 10);
       ctx.stroke();
 
-      // Standing-wave ring whose radial scale visibly expands/contracts with relative length
-      const visualScale = fig3Mode === 'relative'
-        ? Math.max(0.28, Math.min(0.92, 0.52 * Math.sqrt(relLenRatio)))
-        : 0.58;
-      const lobes = fig3Mode === 'relative' ? Math.max(3, Math.min(10, Math.round(4 * Math.sqrt(Math.max(0.25, ratio))))) : (currentLogA0 < -11 ? 8 : currentLogA0 < -7 ? 6 : 4);
-      const ringR = maxR * visualScale;
-
-      ctx.beginPath();
-      ctx.strokeStyle = scaleInfo.color;
-      ctx.lineWidth = 2.0;
-      for (let i = 0; i <= 96; i++) {
-        const a = (i / 96) * Math.PI * 2;
-        const r = ringR + 5.5 * Math.sin(lobes * a + waveTime * 1.8);
-        const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      // Length controls only the aperture. The outer arc is a logarithmic
+      // frequency scale, independent of elapsed phase even with motion paused.
+      const tau=2*Math.PI;
+      const relative=fig3Mode==='relative';
+      const ringR=maxR*(relative ? .30*relLenRatio : .18+.72*(currentLogA0+15)/12);
+      const gold='#efc37e', blue='#8ebfff', teal='#6dd7bf';
+      const arc=(r,a,b,color,width)=>{
+        ctx.strokeStyle=color;ctx.lineWidth=width;
+        ctx.beginPath();ctx.arc(cx,cy,r,a,b);ctx.stroke();
+      };
+      const point=(r,a,color,size)=>{
+        const x=cx+r*Math.cos(a), y=cy+r*Math.sin(a);
+        ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,size,0,tau);ctx.fill();
+      };
+      const glowRing=ctx.createRadialGradient(cx,cy,0,cx,cy,ringR);
+      glowRing.addColorStop(0,'#6dd7bf03');
+      glowRing.addColorStop(1,'#6dd7bf35');
+      ctx.fillStyle=glowRing;ctx.beginPath();ctx.arc(cx,cy,ringR,0,tau);ctx.fill();
+      ctx.save();
+      ctx.shadowBlur=9;ctx.shadowColor=teal;
+      arc(ringR,0,tau,teal,2);
+      ctx.restore();
+      // Common playback time for both phases. Cap only the shared clock,
+      // so the phase velocity ratio is exactly f2/f1 at every setting.
+      const rate=.32/Math.max(1,ratio/3);
+      if(dt){
+        referencePhase=(referencePhase+tau*rate*dt)%tau;
+        samplePhase=(samplePhase+tau*rate*ratio*dt)%tau;
       }
-      ctx.closePath();
-      ctx.stroke();
-
-      ctx.fillStyle = scaleInfo.color;
-      ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2); ctx.fill();
-
-      ctx.fillStyle = '#e1bb7b';
-      ctx.font = '10px "IBM Plex Mono", monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText(fig3Mode === 'relative'
-        ? 'LENGTH ' + relLenRatio.toFixed(2) + 'x · FREQ ' + ratio.toFixed(2) + 'x'
-        : 'APERTURE · 10^' + currentLogA0.toFixed(1) + ' m', cx, 16);
-
-      ctx.fillStyle = scaleInfo.color;
-      ctx.fillText(scaleInfo.label, cx, h - 10);
+      // Project a rotating wire sphere into the length aperture. Its longitude
+      // follows the selected phase, while the silhouette depends only on length.
+      ctx.save();ctx.globalCompositeOperation='lighter';
+      for(let j=0;j<18;j++){
+        const angle=samplePhase+j*tau/18;
+        const meridian=Array.from({length:49},(_,k)=>{
+          const t=k*Math.PI/48;
+          return [cx+ringR*sin(t)*cos(angle),cy+ringR*cos(t),sin(t)*sin(angle)];
+        });
+        spectralInk(ctx,meridian,j===0?gold:teal,j===0?2:1,j===0?.98:.61);
+      }
+      for(let j=1;j<12;j++){
+        const v=j*Math.PI/12;
+        ctx.strokeStyle='#75dad04f';ctx.lineWidth=.8;
+        ctx.beginPath();ctx.moveTo(cx-ringR*sin(v),cy+ringR*cos(v));
+        ctx.lineTo(cx+ringR*sin(v),cy+ringR*cos(v));ctx.stroke();
+      }
+      ctx.restore();
+      function phasor(r,phase,color){
+        const angle=phase-Math.PI/2;
+        for(let j=0;j<22;j++){
+          ctx.save();ctx.globalAlpha=.68*(1-j/22);
+          arc(r,angle-(j+1)*.064,angle-j*.064,color,4-j*.14);ctx.restore();
+        }
+        ctx.save();ctx.strokeStyle=color;ctx.lineWidth=1.5;
+        ctx.beginPath();ctx.moveTo(cx,cy);
+        ctx.lineTo(cx+r*Math.cos(angle),cy+r*Math.sin(angle));ctx.stroke();
+        ctx.shadowColor=color;ctx.shadowBlur=10;
+        point(r,angle,color,4.5);point(r,angle,'#fffbe9',1.8);
+        ctx.restore();
+      }
+      phasor(maxR*.94,samplePhase,gold);
+      phasor(maxR*.63,referencePhase,blue);
+      point(0,0,'#fff3d7',2.8);
+      const angleFor=log=>relative ? -tau/4+log*tau*.25 : -tau*.62+(log+3)*tau*.74/26;
+      const r=maxR*1.055;
+      const min=relative?-1.6:-3,max=relative?1.6:23;
+      arc(r,angleFor(min),angleFor(max),'#65717f88',2);
+      for(const k of relative?[-1.5,-1,-.5,0,.5,1,1.5]:[-3,0,3,6,9,12,15,18,21]){
+        point(r,angleFor(k),'#9db2c5',k===0?3:1.6);
+      }
+      const end=angleFor(Math.log10(ratio)),unity=angleFor(0);
+      arc(r,Math.min(end,unity),Math.max(end,unity),gold,3);
+      ctx.save();ctx.shadowBlur=10;ctx.shadowColor=gold;
+      point(r,end,gold,4.5);ctx.restore();
+      ctx.font='11px "IBM Plex Mono", monospace';ctx.textAlign='center';
+      ctx.fillStyle=teal;
+      ctx.fillText(relative ? 'LENGTH  '+relLenRatio.toFixed(2)+'×' : 'LENGTH  10^'+currentLogA0.toFixed(1)+' m',cx,15);
+      const label=ratio<.01||ratio>=1000?ratio.toExponential(2):ratio.toFixed(2);
+      ctx.fillStyle=blue;ctx.fillText('f₁  1×',cx-w*.23,h-10);
+      ctx.fillStyle=gold;ctx.fillText('f₂  '+label+'×',cx+w*.19,h-10,w*.57);
     }
 
+    if (animateOnly) return;
     if (relLenVal) relLenVal.textContent = relLenRatio.toFixed(2) + 'x';
-    if (relDispVal) relDispVal.textContent = activeD.toFixed(2) + 'x';
+    if (relDispVal) relDispVal.textContent = dispLocked ? '1.00× · Locked · Tap Lock D₂ = D₁ to release' : activeD.toFixed(2) + 'x';
     if (fig3A0Out) fig3A0Out.textContent = fmtSci(Math.pow(10, currentLogA0), 'm');
     if (fig3FOut) fig3FOut.textContent = fmtFreq(f2Hz);
     if (fig3WOut) fig3WOut.textContent = w2Rad >= 0.1 && w2Rad < 1e4 ? w2Rad.toFixed(1) + ' rad/s' : fmtSci(w2Rad, 'rad/s');
@@ -1726,16 +1936,16 @@
     if (fig3NoteOut) {
       fig3NoteOut.textContent = fig3Mode === 'relative'
         ? '2π cancels in Eq. (8)–(9) ratio'
-        : (currentLogA0 + 15).toFixed(1) + ' decades above nuclear';
+        : scaleInfo.label+' · '+(currentLogA0 + 15).toFixed(1) + ' decades above nuclear';
     }
     if (fig3Readout) {
-      fig3Readout.textContent = 'f₂/f₁ = ω₂/ω₁ = ' + (ratio >= 0.01 && ratio < 1e4 ? ratio.toFixed(2) + 'x' : fmtSci(ratio, 'x')) + ' → ' + fmtFreq(f2Hz);
+      fig3Readout.textContent = 'D₂/D₁ = '+activeD.toFixed(2)+' · f₂/f₁ = ω₂/ω₁ = ' + (ratio >= 0.01 && ratio < 1e4 ? ratio.toFixed(2) + 'x' : fmtSci(ratio, 'x')) + ' → ' + fmtFreq(f2Hz);
     }
   }
 
   function setFig3Mode(mode) {
     fig3Mode = mode;
-    fig3ModeTabs.forEach((t) => t.setAttribute('aria-selected', t.getAttribute('data-fig3-mode') === mode ? 'true' : 'false'));
+    fig3ModeTabs.forEach((t) => t.setAttribute('aria-pressed', t.getAttribute('data-fig3-mode') === mode ? 'true' : 'false'));
     if (fig3RelControls) fig3RelControls.style.display = mode === 'relative' ? '' : 'none';
     if (fig3DecadeControls) fig3DecadeControls.style.display = mode === 'decades' ? '' : 'none';
     drawFig3();
@@ -1807,64 +2017,170 @@
   });
 
   if (fig3Canvas) {
-    let dragging3 = false;
     function scrubFig3(clientX) {
       const r = fig3Canvas.getBoundingClientRect();
-      const padL = r.width < 440 ? 50 : 56;
+      const padL = r.width < 440 ? 60 : 62;
       const u = Math.max(0, Math.min(1, (clientX - r.left - padL) / Math.max(1, r.width - padL - 16)));
       if (fig3Mode === 'relative') {
         relLenRatio = Math.max(0.4, Math.min(3.0, 0.4 + u * 2.6));
-        if (relLenSlider) relLenSlider.value = relLenRatio.toFixed(2);
+        relLenSlider.value = relLenRatio.toFixed(2); relLenRatio=+relLenSlider.value;
       } else {
         currentLogA0 = Math.max(-15, Math.min(-3, -15.5 + u * 13.0));
-        if (a0Slider) a0Slider.value = currentLogA0.toFixed(1);
+        a0Slider.value = currentLogA0.toFixed(1); currentLogA0=+a0Slider.value;
         fig3PresetBtns.forEach((b) => b.setAttribute('aria-pressed', 'false'));
       }
       drawFig3();
     }
-    fig3Canvas.addEventListener('pointerdown', (e) => { dragging3 = true; fig3Canvas.setPointerCapture(e.pointerId); scrubFig3(e.clientX); });
-    fig3Canvas.addEventListener('pointermove', (e) => { if (dragging3) scrubFig3(e.clientX); });
-    fig3Canvas.addEventListener('pointerup', () => { dragging3 = false; });
-    fig3Canvas.addEventListener('pointercancel', () => { dragging3 = false; });
+    Publication.scrub(fig3Canvas,e=>scrubFig3(e.clientX));
   }
 
-  // Unified gentle observatory animation loop
-  function renderAll() {
+  // Keep transient animation phases out of reproducible parameter links.
+  function setRange(input,value) {
+    input.value=value;
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+
+  function init() {
+    setFig1Tab('S');
+    setFig3Mode('relative');
+    const vernier=document.getElementById('frequency');
+    updateScanLabel();
+    document.querySelectorAll('[data-motion]').forEach(btn=>btn.addEventListener('click',updateScanLabel));
+    matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>setTimeout(updateScanLabel,0));
+    scanButton.onclick=()=>{
+      if(scanning)return stopScan();
+      fig2State.probes=[];
+      const lo=+vernier.min,hi=+vernier.max;
+      scanning=!Publication.paused;
+      scanPosition=scanning?lo:(+vernier.value>=hi?lo:Math.min(hi,+vernier.value+1));
+      fig2State.vernierFreq=scanPosition;
+      updateScanLabel();
+      drawFig2();
+    };
+    vernier.oninput=()=>{
+      stopScan();
+      fig2State.probes=[];
+      fig2State.vernierFreq=+vernier.value;
+      drawFig2();
+    };
+    fig1Canvas.onkeydown=e=>{
+      if(fig1Tab==='S' && e.key.startsWith('Arrow')){
+        yaw+=e.key==='ArrowLeft'?-.1:e.key==='ArrowRight'?.1:0;
+        pitch+=e.key==='ArrowUp'?-.1:e.key==='ArrowDown'?.1:0;
+      } else if(fig1Tab==='G' && ['Enter',' '].includes(e.key)){
+        if(ripples.length>=6) ripples.shift();
+        ripples.push({u:0,v:0,t0:waveTime});
+      } else return;
+      e.preventDefault();
+      renderFig1();
+    };
+
+    Publication.instrument('fig-1',()=>({
+      stage:'SRG'.indexOf(fig1Tab),delta:deltaMag,response:fig1A
+    }),s=>{
+      pulseEnergy=0;
+      waveTime=0;
+      ripples.length=0;
+      yaw=.64; pitch=.34;
+      setRange(perturbSlider,s.delta);
+      setRange(aSlider,s.response);
+      regimePresetBtns.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.regimePreset===fig1A));
+      setFig1Tab('SRG'[s.stage]||'S');
+    });
+    Publication.instrument('calc-eq2-eq6',()=>({logD:+dSlider.value}),s=>setRange(dSlider,s.logD));
+    const toggles=[...document.querySelectorAll('[data-fig2-toggle]')];
+    Publication.instrument('fig-2',()=>({
+      zoom:+(fig2State.zoom==='band'),hz:fig2State.vernierFreq,
+      ...Object.fromEntries(toggles.map(b=>[b.dataset.fig2Toggle,+fig2State[b.dataset.fig2Toggle]]))
+    }),s=>{
+      fig2State.probes=[];
+      toggles.forEach(b=>{
+        const key=b.dataset.fig2Toggle;
+        fig2State[key]=!!s[key];
+        b.setAttribute('aria-pressed',!!s[key]);
+      });
+      fig2State.vernierFreq=s.hz;
+      fig2ZoomTabs[s.zoom===1?1:0].click();
+    });
+    Publication.instrument('fig-3',()=>({
+      map:+(fig3Mode==='decades'),length:relLenRatio,dispersion:relDispRatio,
+      lock:+dispLocked,logA:currentLogA0
+    }),s=>{
+      referencePhase=samplePhase=0;
+      relDispSlider.disabled=false;
+      setRange(relLenSlider,s.length);
+      setRange(relDispSlider,s.dispersion);
+      if(s.lock) lockDispBtn.click();
+      setRange(a0Slider,s.logA);
+      fig3PresetBtns.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a0Preset===currentLogA0));
+      setFig3Mode(s.map?'decades':'relative');
+    });
+
+    const matrix=()=>jacobiEigen3x3(buildPerturbedMatrix(currentDelta()));
+    const spectrum=()=> 'δ = '+currentDelta().toFixed(2)+' · λ = ['+matrix().values.map(x=>x.toFixed(5)).join(', ')+']';
+    const field=()=> 'Illustration · normalized response '+fig1A+' · '+classifySign(fig1A).name;
+    const scale=()=>fig3Readout.textContent;
+    const dispersion=selectedD;
+    Publication.inspectors({
+      arc:['Read from right to left. ℛ constructs relations, 𝒮 decomposes them and 𝒢 assigns a regime.','fig-1'],
+      flow:['X is the input state. M holds relations. λ, V and C describe its spectrum. Γ is a category.','fig-1'],
+      relations:['The example has n = 3. δ is the Frobenius norm of a symmetric, dimensionless perturbation.','fig-1',()=>buildPerturbedMatrix(currentDelta()).map(row=>row.map(x=>x.toFixed(3)).join('  ')).join(' / ')],
+      spectrum:['λ lists eigenvalues in ascending order. Columns of V are unit eigenvectors. C denotes spectral coordinates.','fig-1',spectrum],
+      basis:['Λ places eigenvalues on the diagonal. The dot product tests pairwise orthogonality.','fig-1',()=> 'Maximum absolute off-diagonal dot product = '+matrix().residual.toExponential(3)],
+      geometry:['Γ labels a regime. The field uses an independent illustrative input. No mapping from the example spectrum to Γ is inferred.','fig-1',field],
+      stability:['K bounds sensitivity in the stated norms. The example measures one dominant direction and cannot establish a global bound.','fig-1',spectrum],
+      ladder:['D in m²/s divided by a₀² in m² gives rad/s. At 100 µm, doubling the mode index quarters the frequency.','calc-eq2-eq6',()=> 'n = 1 · '+fmtFreq(dispersion()/(tau*1e-8))],
+      bound:['Negative A corresponds to confinement. The slider varies a normalized illustration.','fig-1',field],
+      free:['Positive A corresponds to propagation. The mesh shows qualitative behavior.','fig-1',field],
+      threshold:['Near zero the response is sensitive to perturbations. This schematic visualizes near zero as |A| ≤ 0.14 on a normalized scale.','fig-1',field],
+      crossover:['Equate cₗk and Dk² for k > 0. Dividing angular frequency by 2π gives ordinary frequency.','calc-eq2-eq6',()=>dReadout.textContent+' · '+kCrossOut.textContent+' · '+fCrossOut.textContent],
+      objective:['D selects dispersion, L is length, T is temperature and f is frequency. The published scores are normalized.','fig-2'],
+      maximum:['f* maximizes support J. The cursor locates a frequency on the original image. No numerical scores are available.','fig-2',()=>document.getElementById("fig2-readout").textContent+" · "+fig2Telemetry.innerText],
+      constants:['ρ is mass density, c is sound speed and ν is kinematic viscosity. The crossover uses c and takes ν as the default D.','calc-eq2-eq6',()=>dReadout.textContent],
+      ratio:['Both ratios are dimensionless. At equal mode index the factors 2π and n² cancel.','fig-3',scale],
+      fixed:['Set D₂/D₁ to unity for Eq. (9). Its inverse-square factor is exact under that assumption.','fig-3',()=>relDispRatio===1?scale():'Unequal dispersion · use Eq. (8)'],
+      profile:['For r in metres and c in m/s, A has units s²/m² and C has units s²/m. This C differs from the spectral coordinates in Section 1.']
+    });
+
+    renderAll();
+    Publication.animate(pipeline,dt=>{pipelineTime+=dt*.78;drawPipeline();});
+    Publication.animate(heroCanvas,dt=>{
+      if(!drag){heroT+=dt*.095;drawHeroObservatory();}
+    });
+    Publication.animate(fig1Canvas,dt=>{
+      if(fig1Tab==='R' && !pulseEnergy) return;
+      waveTime+=dt;
+      if(!dragging3D && fig1Tab==='S') yaw+=dt*.13;
+      const pulseActive=pulseEnergy>0;
+      pulseEnergy=pulseEnergy>.002?pulseEnergy*Math.exp(-dt*2.25):0;
+      if(pulseActive) fig1Canvas.dispatchEvent(new Event('pulse',{bubbles:true}));
+      renderFig1();
+    });
+    Publication.animate(fig2Canvas,dt=>{
+      if(scanning){
+        const hi=+vernier.max;
+        scanPosition=Math.min(hi,scanPosition+dt*(hi-(+vernier.min))/12);
+        fig2State.vernierFreq=scanPosition;
+        if(scanPosition===hi)stopScan();
+        drawFig2();
+        return;
+      }
+      if(!fig2State.probes.some(p=>p.progress<1)) return;
+      fig2State.probes.forEach(p=>p.progress=Math.min(1,p.progress+dt/1.05));
+      drawFig2();
+    });
+    Publication.animate(reticleCanvas,dt=>{drawFig3(true,dt);});
+    window.addEventListener('resize',renderAll);
+  }
+  let referencePhase=0, samplePhase=0;
+  function renderAll(){
+    drawPipeline();
     drawHeroObservatory();
     renderFig1();
     renderDispersionInstrument();
     drawFig2();
     drawFig3();
   }
-
-  let lastFrame = 0;
-  function tick(ts) {
-    if (ts - lastFrame > 32) {
-      waveTime += 0.032;
-      heroT += 0.025;
-      if (!dragging3D && fig1Tab === 'S') {
-        yaw += 0.0042;
-      }
-      if (pulseEnergy > 0.002) {
-        pulseEnergy *= 0.93;
-      } else {
-        pulseEnergy = 0;
-      }
-      drawHeroObservatory();
-      renderFig1();
-      if (reticleCanvas) drawFig3();
-      lastFrame = ts;
-    }
-    window.requestAnimationFrame(tick);
-  }
-
-  window.addEventListener('resize', renderAll, { passive: true });
-  function init() {
-    setFig1Tab('S');
-    setFig3Mode('relative');
-    renderAll();
-    if (!reducedMotion) window.requestAnimationFrame(tick);
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
   else init();
 })();

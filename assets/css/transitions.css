@@ -1,0 +1,25 @@
+#architecture{touch-action:pan-y pinch-zoom}
+.model-bar{bottom:1%}
+.refs{overflow-wrap:anywhere}
+.refs li{margin-bottom:16px;scroll-margin-top:90px}
+.paper-section h3{font:normal clamp(24px,3vw,31px) var(--font-serif);color:var(--champagne);margin-top:40px}
+.instrument-plate{margin-bottom:22px}
+.plot-stage canvas{cursor:ew-resize}
+#guide,.presets [aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+#guide{margin-left:auto}
+#test summary{cursor:pointer;color:var(--champagne)}
+#test details{margin-block:6px}
+#test summary:focus-visible{outline:2px solid var(--gold)}
+#validation{scroll-margin-top:84px}
+#figure-equation .stage-math{overflow-x:auto}
+.eq-scroll{overflow-x:auto}
+@media(max-width:600px){
+ .tools{flex-wrap:wrap}
+ .tools>div{width:100%}
+ .tools button{flex:1}
+ #guide{margin:4px 0;width:100%}
+ .directory a{font-size:clamp(16px,4.9vw,21px)}
+ .instrument-plate label{font-size:14px}
+ .instrument-plate output{font-size:13px}
+}
+.instrument-plate,#instruments,#references{scroll-margin-top:86px}

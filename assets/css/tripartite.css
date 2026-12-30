@@ -1,0 +1,75 @@
+/* Scope publication-specific layout without changing the master. */
+#top .subtitle-ii {font:clamp(16px,1.46vw,22px)/1.4 var(--font-serif);max-width:34ch;margin:17px 0 0;color:var(--champagne)}
+#top .byline {margin-top:18px}
+#top .model canvas {width:110%;left:-5%;height:90%}
+#top .model-bar {bottom:3%}
+#top .model {isolation:isolate}
+#top .model canvas:focus-visible {outline-offset:-10px}
+#top :is(a,button) {pointer-events:auto}
+#top .actions {flex-wrap:wrap}
+#instruments path {stroke-linejoin:round}
+.paper-section .ii-caption {max-width:760px;margin:20px auto;color:var(--champagne);font:16px/1.6 var(--font-sans)}
+.ii-status {font:13px/1.55 var(--font-mono);color:var(--ivory);margin:12px 0}
+.ii-inputs {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:18px 24px;margin:20px 0 10px}
+.ii-inputs label {font:14px/1.5 var(--font-sans);color:var(--ink);display:flex;justify-content:space-between;gap:8px}
+.ii-inputs output {color:var(--gold);font:14px var(--font-mono)}
+.ii-inputs input {width:100%;height:35px;margin:4px 0;accent-color:var(--gold);cursor:pointer}
+.ii-view .metric-v {font-size:clamp(15px,1.5vw,21px);overflow-wrap:anywhere}
+.ii-view .metrics-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+.ii-view .metric-cell {min-width:0}
+.ii-view .ctrl-btn {white-space:normal}
+.ii-view canvas {touch-action:pan-y}
+.ii-view .figure-caption {font:15px/1.6 var(--font-sans);color:var(--champagne)}
+.ii-view .figure-caption strong {color:var(--ivory)}
+.ii-view .plot-legend {line-height:1.5}
+.ii-view .figure-header {flex-wrap:wrap}
+.ii-view .prov-badge {white-space:normal;line-height:1.5}
+.ii-view [data-actions] {display:flex;flex-wrap:wrap;gap:8px}
+.ii-view .plot-canvas {height:clamp(315px,31vw,410px)}
+.ii-view .metric-k {text-transform:none;letter-spacing:.02em}
+.ii-view .ctrl-btn[aria-pressed=true]{color:var(--ivory);border-color:var(--gold)}
+.audit p {margin:.75em 0}
+.ii-results {margin:16px 0}
+.ii-results strong {color:#a2c8f4}
+@media(max-width:780px){
+ #top .title-block {padding-bottom:10px}
+ #top .model canvas {height:86%}
+ #top h1 {font-size:min(11vw,60px)}
+ #top .byline {margin-top:10px}
+ .ii-view .tools h3 {font-size:25px}
+ .ii-view .metric-cell {padding:8px 3px}
+ .ii-view .metric-v {font-size:14px}
+ .ii-view .metric-k {font-size:11px}
+ .ii-view .metrics-grid {gap:8px}
+ .ii-view .plot-legend {padding:10px;font-size:11px}
+ .ii-view .tools>div {gap:6px}
+ .ii-inputs {gap:4px 16px}
+}
+
+.ii-source {border-block:1px solid #d9ba7545;margin:1.8rem 0;min-width:0}
+.ii-source summary {color:var(--gold);cursor:pointer;padding:16px 0}
+.ii-source small {display:inline-block;color:var(--champagne);margin-left:1em}
+.ii-source figure {margin:0 0 1em}
+.ii-source label {display:flex;gap:12px;align-items:center;font:13px var(--font-mono,monospace);padding-block:12px}
+.ii-source input {min-width:0;flex:1;height:32px;accent-color:var(--gold)}
+.ii-source output {min-width:5ch;text-align:right}
+.ii-pan {position:relative;overflow:auto;max-height:65vh;background:#0a0f16}
+.ii-pan canvas {position:absolute;top:0;left:0;width:100%;height:auto;max-width:none;pointer-events:none}
+.original-plate .ii-pan canvas {display:none}
+.ii-pan img {display:block;width:100%;max-width:none;height:auto}
+.ii-view .reading-box {margin-top:10px}
+.ii-view .reading-box+.ii-inputs {margin-top:10px}
+.gap-strip {margin:12px auto 0;max-width:560px;font:12px var(--font-mono);color:var(--champagne)}
+#gap-now {float:right;color:var(--gold)}
+#gap-history {width:100%;display:block;margin-top:4px}
+#bandwidth .plot-canvas {height:clamp(335px,37vw,455px)}
+.sweep-row {display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--champagne);font:12px var(--font-mono);margin-top:10px}
+#descent .plot-canvas {height:clamp(265px,31vw,395px)}
+#descent .plot-stage,#bandwidth .plot-stage {margin-bottom:8px}
+#descent .ii-inputs,#bandwidth .ii-inputs {margin:8px 0}
+#descent .gap-strip {margin-top:6px}
+#descent [data-actions] {margin-block:10px}
+
+#intersection .plot-canvas,#rank .plot-canvas{height:clamp(407px,calc(31vw + 92px),502px)}
+#descent .plot-canvas{height:clamp(326px,35vw,435px)}
+#bandwidth .plot-canvas{height:clamp(390px,39vw,480px)}
