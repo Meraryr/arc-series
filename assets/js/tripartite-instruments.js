@@ -172,7 +172,7 @@
       root.querySelectorAll('.metric-v').forEach((el,i)=>el.textContent=values[i]);
       const status=root.querySelector('[role=status]');
       if(status.textContent!==summary)status.textContent=summary;
-      summaries[id]=values.join(' · ')+' — '+summary;
+      summaries[id]=values.join(' · ')+' · '+summary;
     }
     function set(s){
       for(const a of fields)if(Number.isFinite(s[a.name]))a.value=s[a.name];
@@ -270,7 +270,7 @@
     const valid=f>=30&&f<=70&&high>=low;
     if(valid)path([[low,f],[high,f]],gold,3);
     rail(c,X,low,valid?high:-1,u,.1,1,'u at '+fmt(f)+' Hz',valid?low.toFixed(3)+' – '+high.toFixed(3):'No solution',gold);
-    return [a.empty?['—','—','Empty']:[a.lo,70,a.width].map(v=>fmt(v)+' Hz'),
+    return [a.empty?['N/A','N/A','Empty']:[a.lo,70,a.width].map(v=>fmt(v)+' Hz'),
       'Probe · '+(fails.length?'Outside · fails '+fails.join(' + '):'Admissible · all three constraints hold')];
   },[{K:.62,e:.15,u:.45,f:45},{K:.15,e:.15},{e:0,K:.6,u:.5,f:40}],(u,f)=>({u,f}));
 
@@ -292,7 +292,7 @@
     if(a.ok&&!beta)path([[-1,1],[1,1]],gold,4);
     rail(c,X,a.ok?(beta?a.w:-1):1,a.ok?(beta?a.w:1):-1,null,-1,1,
       'At v = 1',!a.ok?'Empty':beta?'Point  w = '+fmt(a.w):'Segment  [−1, 1]',gold);
-    return [[a.k,!a.ok?'Empty':beta?'Point':'Segment',a.dim??'—'],
+    return [[a.k,!a.ok?'Empty':beta?'Point':'Segment',a.dim??'N/A'],
       !a.ok?'No joint state · |b| exceeds β.':beta?'Unique intersection · w = '+fmt(a.w):'Every w from −1 to 1 survives.'];
   },[{beta:0,b:0},{beta:.65,b:.24},{beta:0,b:.32}],(_,v)=>({b:v-1}));
 
