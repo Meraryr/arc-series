@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Paper II · Tripartite Constraint Architecture | Merary Rodríguez</title>
+  <meta name="author" content="Merary Rodríguez">
+  <title>Paper II · Tripartite Constraint Architecture: Emergent Regime Formation in Cross-Scale Bioelectric Systems | Merary Rodríguez</title>
   <meta name="description" content="Explore admissible bioelectric states, spectral migration and projected dynamics.">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon-hub.svg">
   <!-- Self-hosted KaTeX (zero CDN failure risk) -->
@@ -14,7 +15,7 @@
   <link rel="stylesheet" href="../assets/css/finding.css">
   <script defer src="../assets/js/spectral-ink.js"></script>
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Paper II · Tripartite Constraint Architecture">
+  <meta property="og:title" content="Paper II · Tripartite Constraint Architecture: Emergent Regime Formation in Cross-Scale Bioelectric Systems">
   <meta property="og:url" content="https://meraryr.github.io/arc-series/tripartite-constraint/">
   <meta property="og:description" content="How structural, spectral and scaling constraints restrict the states available to a bioelectric system.">
   <meta property="og:image" content="https://meraryr.github.io/arc-series/assets/og/og-paper-ii.jpg">
@@ -23,7 +24,7 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:alt" content="Three intersecting constraint surfaces enclose a common region.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Paper II · Tripartite Constraint Architecture">
+  <meta name="twitter:title" content="Paper II · Tripartite Constraint Architecture: Emergent Regime Formation in Cross-Scale Bioelectric Systems">
   <meta name="twitter:description" content="How structural, spectral and scaling constraints restrict the states available to a bioelectric system.">
   <meta name="twitter:image" content="https://meraryr.github.io/arc-series/assets/og/og-paper-ii.jpg">
   <meta name="twitter:image:alt" content="Three intersecting constraint surfaces enclose a common region.">
@@ -63,14 +64,14 @@
     <div class="drawer-label">Series I · Cross-Scale Regime Architecture</div>
     <a class="drawer-link" href="../">
       <span class="drawer-num">HUB</span>
-      <span class="drawer-title">Series Overview &amp; Citations</span>
+      <span class="drawer-title">Series Overview</span>
       <span class="drawer-status">Live</span>
     </a>
-    <a class="drawer-link" href="../arc-operator/">I　 ARC Spectral Operator</a>
+    <a class="drawer-link" href="../arc-operator/">I　 The ARC Operator</a>
     <a class="drawer-link is-active" href="#top">II　 Tripartite Constraint Architecture</a>
-      <a class="drawer-link" href="../mitochondrial-encoding/">III　 Mitochondrial spectral encoding</a>
-    <a class="drawer-link" href="../mav-architecture/">IV　 Cross-scale regime architecture</a>
-    <a class="drawer-link" href="../transition-dynamics/">IV-B　 Transition dynamics</a>
+      <a class="drawer-link" href="../mitochondrial-encoding/">III　 Mitochondrial Spectral Encoding</a>
+    <a class="drawer-link" href="../mav-architecture/">IV　 Cross-Scale Regime Architecture</a>
+    <a class="drawer-link" href="../transition-dynamics/">IV-B　 Cross-Scale Transition Dynamics</a>
   </aside>
   <header class="cover" id="top" data-hud-label="Paper II">
     <div class="spread">
@@ -107,12 +108,12 @@
  <p>Three constraints jointly determine which bioelectric states a system can occupy. Network structure limits coupling, the spectrum selects a dominant mode, and diffusion links its frequency to physical scale. Their intersection \(\Gamma\) defines the admissible regime.</p>
  <p>In Paper II’s 5,000-state computation, 1,341 states satisfied all three constraints. Effective dimension fell from 18 to 16. As the structural constraint tightened, the frequency band narrowed from 42.1 to 5.2 Hz. All 50 projected trajectories converged to a common attractor.</p></div>
  <pre id="bib-ii" hidden>@misc{rodriguez2026arc2,
- author = {Rodríguez, Merary},
- title = {Tripartite Constraint Architecture: Emergent Regime Formation in Cross-Scale Bioelectric Systems},
- year = {2026},
- version = {2.3},
- publisher = {Zenodo},
- doi = {10.5281/zenodo.19631245}
+  author     = {Rodriguez, Merary},
+  title      = {Tripartite Constraint Architecture: Emergent Regime Formation in Cross-Scale Bioelectric Systems},
+  year       = {2026},
+  publisher  = {Zenodo},
+  doi        = {10.5281/zenodo.19631245},
+  url        = {https://zenodo.org/doi/10.5281/zenodo.19631245}
 }</pre></section>
 <div class="monograph-layout"><aside class="toc-rail" aria-label="Section index"><div class="toc-heading">Paper II Sections</div><ul class="toc-list">
 <li><a href="#constraints">1. Three constraints</a></li>
@@ -125,7 +126,7 @@
 <li><a href="#notes">Scientific notes</a></li>
 <li><a href="#references">8. References</a></li>
 </ul></aside><article class="paper-body">
-<section class="paper-section" id="constraints" data-hud-label="1. Three constraints"><h2><span class="sec-num">01</span>Three constraints</h2>
+<section class="paper-section" id="constraints" data-hud-label="1. Three constraints"><h2><span class="sec-num">01 </span>Three constraints</h2>
 <p class="">Let \(x\in X\subseteq\mathbb R^n\) describe a state through membrane potentials, ion concentrations and gap junction conductances. The note takes \(X\) to be complete. A <button class="sym-def" type="button" data-sym-title="structural map" data-sym-desc="R maps a state to a network representation such as a weighted adjacency matrix." data-sym-sec="Paper II · Constraint architecture">structural map</button> connects these quantities to a network <button type="button" class="cite-ref" data-ref="14">[14]</button> <button type="button" class="cite-ref" data-ref="8">[8]</button>. The first constraint limits its gain.</p>
 <div class="eq-plate" data-equation="structure"><div class="eq-scroll">$$C_s=\{x\in X:\|\mathcal R(x)\|\le K\|x\|\}$$</div></div>
 <p class="">For nonzero states, divide by the input norm to recover the gain ratio. If the bound already holds everywhere in X, this test excludes no further states. An adjustable cutoff can select a smaller set.</p>
@@ -136,7 +137,7 @@
 <div class="eq-plate" data-equation="scaling"><div class="eq-scroll">$$\partial_t u=D\nabla^2u,\qquad C_a=\left\{x:\left|\frac{f^*(x)a_0(x)^2}{D(x)}-c_0\right|\le\varepsilon\right\}$$</div></div>
 <p class="ii-caption">A diffusion rate supplies a scale. A measured oscillation requires separate evidence.</p>
 </section>
-<section class="paper-section" id="geometry" data-hud-label="2. Intersection and rank"><h2><span class="sec-num">02</span>Intersection and rank</h2>
+<section class="paper-section" id="geometry" data-hud-label="2. Intersection and rank"><h2><span class="sec-num">02 </span>Intersection and rank</h2>
 <p class="">One state must pass all three tests. On the cover, each colored disc represents a constraint with finite thickness. The illuminated cube survives all three. Turning the view preserves that intersection.</p>
 <div class="eq-plate" data-equation="joint"><div class="eq-scroll">$$\Gamma=C_s\cap C_f\cap C_a$$</div></div>
 <details class="ii-source" id="source-1"><summary>Figure 1 · Constraint architecture <small>Manuscript · p. 4</small></summary>
@@ -147,7 +148,7 @@
 <p class="">Explore a reduced state \((u,f)\) with \(0.1\le u\le1\) and \(20\le f\le80\) Hz. Use \(u\) as a normalized gain, \(a_0^2/D=u/20\) seconds and \(c_0=1\). Keep states with \(u\le K\), \(30\le f\le70\) Hz and \(|fu/20-1|\le\varepsilon\).</p>
 <div class="plain-lang reading-box"><strong>In plain language</strong>A point belongs to the shared region only if it passes all three tests. Move the probe to see which constraint it crosses first.</div>
 <figure id="intersection" class="instrument-plate ii-view">
- <div class="tools"><h3><span class="sec-num">01</span>Admissible states</h3>
+ <div class="tools"><h3><span class="sec-num">01 </span>Admissible states</h3>
  <div><button class="ctrl-btn" data-motion></button><button class="ctrl-btn" data-reset>Reset</button><button class="ctrl-btn" data-share>Copy link</button></div></div>
  <div class="figure-header"><span class="prov-badge is-live"><span class="prov-glyph"></span>Live · Illustrative model</span></div>
  <div class="plot-stage"><div class="plot-legend">Gold boundary · Gain　/　Blue strip · Spectral band　/　Teal curves · Scaling<br>Gold · Allowed gain at the probe frequency</div><canvas class="plot-canvas" aria-label="The illuminated overlap shows the admissible gain and frequency region." role="img" aria-describedby="intersection-status"></canvas></div>
@@ -164,7 +165,7 @@
 <p>For \(\beta&gt;0\), moving the offset by \(\Delta b\) shifts the solution by \(\Delta b/\beta\). Try a small positive β and watch the solution leave the allowed interval when \(|b|&gt;\beta\).</p>
 <div class="plain-lang reading-box"><strong>In plain language</strong>When two rules impose the same condition, one direction stays free. Try <em>Shared direction</em>, then change the offset to see how two rules can conflict.</div>
 <figure id="rank" class="instrument-plate ii-view">
- <div class="tools"><h3><span class="sec-num">02</span>Constraint rank</h3>
+ <div class="tools"><h3><span class="sec-num">02 </span>Constraint rank</h3>
  <div><button class="ctrl-btn" data-motion></button><button class="ctrl-btn" data-reset>Reset</button><button class="ctrl-btn" data-share>Copy link</button></div></div>
  <div class="figure-header"><span class="prov-badge is-live"><span class="prov-glyph"></span>Live · Illustrative model</span></div>
  <div class="plot-stage"><div class="plot-legend">Blue · Spectral equality　/　Teal · Scaling equality　/　Gold · Common states<br>Vertical spans · Difference between constraints</div><canvas class="plot-canvas" aria-label="Section at u equals one. Two curves can coincide, cross or be incompatible in the allowed window." role="img" aria-describedby="rank-status"></canvas></div>
@@ -172,7 +173,7 @@
 <div><label for="rank-b">Offset b<output for="rank-b"></output></label><input type="range" id="rank-b" name="b" min="-0.6" max="0.6" step="0.01" value="0.16"></div>
 </div><div data-actions><button type="button" class="ctrl-btn" data-action="0">Shared direction</button><button type="button" class="ctrl-btn" data-action="1">Independent</button><button type="button" class="ctrl-btn" data-action="2">Incompatible</button></div><div class="metrics-grid"><div class="metric-cell"><div class="metric-k">Gradient rank</div><div class="metric-v"></div></div><div class="metric-cell"><div class="metric-k">Solution set</div><div class="metric-v"></div></div><div class="metric-cell"><div class="metric-k">Free dimensions</div><div class="metric-v"></div></div></div><div class="ii-status" role="status" id="rank-status"></div><figcaption class="figure-caption">The section fixes \(u=1\). The spectral line is \(v=1\). The scaling curve is \(v=(1+b)/(1+\beta w)\) wherever defined. Rank is evaluated at the reference point. Incompatible offsets leave no solution even when the normals are independent.</figcaption></figure>
 </section>
-<section class="paper-section" id="migration" data-hud-label="3. Spectral migration"><h2><span class="sec-num">03</span>Spectral migration</h2>
+<section class="paper-section" id="migration" data-hud-label="3. Spectral migration"><h2><span class="sec-num">03 </span>Spectral migration</h2>
 <p class=""><strong>Theorem 2 · What moves as the bound tightens?</strong> Paper II interpolates between network operators using \(\alpha\) and invokes perturbation theory <button type="button" class="cite-ref" data-ref="7">[7]</button>. If the admissible frequency sets are nested, their widths cannot increase. An operator norm bound alone does not establish that nesting. The selected peak can also switch between two branches. Continuity of the maximizer needs additional conditions such as continuity of the score on a fixed compact domain and a unique maximum. Even nested compact bands can retain several frequencies. A single limiting frequency follows if their widths tend to zero.</p>
 <div class="eq-plate" data-equation="band"><div class="eq-scroll">$$\Sigma_2\subseteq\Sigma_1\ \Longrightarrow\ \operatorname{diam}\Sigma_2\le\operatorname{diam}\Sigma_1$$</div></div>
 
@@ -180,7 +181,7 @@
 <div class="eq-plate" data-equation="cost"><div class="eq-scroll">$$q=\min\left\{\left(\frac{f-38}{12}\right)^2+\alpha,\left(\frac{f-62}{12}\right)^2+1-\alpha\right\}$$</div></div>
 <div class="eq-plate" data-equation="score"><div class="eq-scroll">$$\lambda_1=1,\quad\lambda_2=0.15+0.70\frac{q}{1+q},\qquad J=\frac{1}{1+\lambda_2^2}$$</div></div>
 <figure id="bandwidth" class="instrument-plate ii-view">
- <div class="tools"><h3><span class="sec-num">03</span>Spectral migration</h3>
+ <div class="tools"><h3><span class="sec-num">03 </span>Spectral migration</h3>
  <div><button class="ctrl-btn" data-motion></button><button class="ctrl-btn" data-reset>Reset</button><button class="ctrl-btn" data-share>Copy link</button></div></div>
  <div class="figure-header"><span class="prov-badge is-live"><span class="prov-glyph"></span>Live · Illustrative model</span></div>
  <div class="plot-stage"><div class="plot-legend">Gold · J　/　Ivory · Maxima<br>Blue · Allowed band　/　Teal · Cutoff<br>Gold below · Maximizing frequencies</div><canvas class="plot-canvas" aria-label="Spectral concentration profile over a nested interval with two competing peaks." role="img" aria-describedby="bandwidth-status"></canvas></div>
@@ -193,14 +194,14 @@
 <label>Magnification <input type="range" min="1" max="4" step="0.25" value="1" aria-label="Figure 2 magnification"><output>1×</output></label>
 <figcaption id="source-caption-2" class="figure-caption">The shaded band spans the admissible frequencies. The solid curve traces its width, falling from 42.1 to 5.2 Hz over the reported 20 steps. Instrument 03 uses an independent two-mode example.</figcaption></figure></details>
 </section>
-<section class="paper-section" id="flow" data-hud-label="4. Convergence"><h2><span class="sec-num">04</span>Convergence</h2>
+<section class="paper-section" id="flow" data-hud-label="4. Convergence"><h2><span class="sec-num">04 </span>Convergence</h2>
 <p class=""><strong>Theorem 3 · Dynamics within the regime.</strong> A continuously differentiable, coercive potential decreases along its negative gradient until the flow reaches a critical point or approaches a limiting value. Forward invariance keeps trajectories in Γ. Strict convexity on a convex set gives at most one minimizer. Convergence to that minimum requires excluding other stationary outcomes <button type="button" class="cite-ref" data-ref="1">[1]</button> <button type="button" class="cite-ref" data-ref="13">[13]</button>.</p>
 <div class="eq-plate" data-equation="flow"><div class="eq-scroll">$$\dot x=-\nabla\Phi(x),\qquad\frac{d\Phi}{dt}=-\|\nabla\Phi\|^2$$</div></div>
 
 <p class="">Try a discrete analogue. Six initial states enter the box \([-1,1]\times[-0.75,0.75]\) by nearest-point projection. Each step follows a quadratic gradient, then clips back to the box. Move the unconstrained target beyond the wall to make the constrained minimum land on the boundary.</p>
 <div class="eq-plate" data-equation="step"><div class="eq-scroll">$$\Phi(x,y)=\tfrac12(x-g)^2+(y-0.25)^2,\quad z_{j+1}=P_\Gamma(z_j-\eta\nabla\Phi(z_j))$$</div></div>
 <figure id="descent" class="instrument-plate ii-view">
- <div class="tools"><h3><span class="sec-num">04</span>Projected descent</h3>
+ <div class="tools"><h3><span class="sec-num">04 </span>Projected descent</h3>
  <div><button class="ctrl-btn" data-motion></button><button class="ctrl-btn" data-reset>Reset</button><button class="ctrl-btn" data-share>Copy link</button></div></div>
  <div class="figure-header"><span class="prov-badge is-live"><span class="prov-glyph"></span>Live · Illustrative model</span></div>
  <div class="plot-stage"><div class="plot-legend">Box · Feasible　/　Cross · Target<br>Diamond · Minimum　/　Lights · States</div><canvas class="plot-canvas" aria-label="Six projected paths descend a quadratic potential. The horizontal target is adjustable." role="img" aria-describedby="descent-status"></canvas></div>
@@ -218,13 +219,13 @@
 <label>Magnification <input type="range" min="1" max="4" step="0.25" value="1" aria-label="Figure 3 magnification"><output>1×</output></label>
 <figcaption id="source-caption-3" class="figure-caption">The dashed ellipse marks the regime boundary. The paper reports that all 50 paths reach the central attractor after projection where needed. Instrument 04 uses six paths in a rectangular domain.</figcaption></figure></details>
 </section>
-<section class="paper-section" id="predictions" data-hud-label="5. Boundary predictions"><h2><span class="sec-num">05</span>Boundary predictions</h2>
+<section class="paper-section" id="predictions" data-hud-label="5. Boundary predictions"><h2><span class="sec-num">05 </span>Boundary predictions</h2>
 <p class="">Paper II predicts that sensitivity rises near the boundary and that the direction of escape matters <button type="button" class="cite-ref" data-ref="3">[3]</button> <button type="button" class="cite-ref" data-ref="4">[4]</button> <button type="button" class="cite-ref" data-ref="12">[12]</button>. In instrument 01, compare crossing the structural limit with crossing the scaling curve. The biological prediction is that these two perturbations produce different responses.</p>
 <p class="ii-caption">Restoring membership requires a change in the state, dynamics or constraint maps. Tightening another bound alone can only shrink the admissible set.</p>
 <div class="eq-plate" data-equation="ratio"><div class="eq-scroll">$$\frac{f_i}{f_j}=\left(\frac{a_j}{a_i}\right)^2$$</div></div>
 <p class="">The cross-scale ratio assumes equal diffusion coefficients and equal scaling constants at zero tolerance. With these held fixed, doubling length quarters the characteristic rate.</p>
 </section>
-<section class="paper-section" id="validation" data-hud-label="6. Computational findings"><h2><span class="sec-num">06</span>Computational findings</h2>
+<section class="paper-section" id="validation" data-hud-label="6. Computational findings"><h2><span class="sec-num">06 </span>Computational findings</h2>
 <p class="">Paper II, §§3–4 · Reported simulations</p>
 <div class="table-wrap"><table class="sci-table ii-results"><thead><tr><th>Investigation</th><th>Reported result</th><th>Interpretation</th></tr></thead><tbody>
 <tr><td>State selection</td><td><strong>1,341 / 5,000</strong> · 26.8%</td><td>Admissible sample in a 20-dimensional ambient space.</td></tr>
@@ -233,7 +234,7 @@
 <tr><td>Projected dynamics</td><td><strong>50 / 50</strong> converged</td><td>Monotonic descent, with mean Φ falling from 20.04 to 0.00 at displayed precision. 25 starts inside Γ and 25 outside, with projection before convergence.</td></tr>
 </tbody></table></div>
 </section>
-<section class="paper-section" id="scope" data-hud-label="7. From constraints to ARC"><h2><span class="sec-num">07</span>From constraints to ARC</h2>
+<section class="paper-section" id="scope" data-hud-label="7. From constraints to ARC"><h2><span class="sec-num">07 </span>From constraints to ARC</h2>
 <p class="">Paper II connects structural, spectral and scaling constraints to the stages of the <a href="../arc-operator/">ARC operator</a> <button type="button" class="cite-ref" data-ref="11">[11]</button>. Here \(\Gamma\) denotes a set of states. Paper I uses the same letter for a classified regime.</p>
 <div class="eq-plate" data-equation="arc"><div class="eq-scroll">$$\mathcal A=\mathcal G\circ\mathcal S\circ\mathcal R$$</div></div>
 <p class="">In §5 the paper associates \(\mathcal R\) with \(C_s\), \(\mathcal S\) with \(C_f\) and \(\mathcal G\) with \(C_a\). The sets describe which states qualify. The operator maps a state to its regime.</p>
@@ -245,7 +246,7 @@
  <p><strong>Computational evidence.</strong> The reported simulations use the author’s optimization routines. The four live models use their own stated parameters to explore the equations. The original runs await independent replication and the biological predictions await measurement.</p>
  <p><strong>Scope.</strong> Rank depends on the constraint gradients. The model assumes deterministic, finite-dimensional states and diffusion-dominated scaling. Noise, continuous tissue and active propagation require additional modeling.</p>
 </details>
-<section class="paper-section" id="references" data-hud-label="8. References"><h2><span class="sec-num">08</span>References</h2>
+<section class="paper-section" id="references" data-hud-label="8. References"><h2><span class="sec-num">08 </span>References</h2>
 
 <ol class="ref-list"><li class="ref-item"><span class="ref-num">[1]</span><span id="ref-1">Boyd S, Vandenberghe L (2004). Convex Optimization. Cambridge University Press.</span></li>
 <li class="ref-item"><span class="ref-num">[2]</span><span id="ref-2">Cervera J, Levin M, Mafe S (2026). Top-down perspectives on cell membrane potential and protein transcription. Scientific Reports 16, 1996. <a href="https://doi.org/10.1038/s41598-025-31696-6">DOI ↗</a></span></li>
@@ -257,7 +258,7 @@
 <li class="ref-item"><span class="ref-num">[8]</span><span id="ref-8">Manicka S, Levin M (2025). Field-mediated bioelectric basis of morphogenetic prepatterning. Cell Reports Physical Science. <a href="https://doi.org/10.1016/j.xcrp.2025.102865">DOI ↗</a></span></li>
 <li class="ref-item"><span class="ref-num">[9]</span><span id="ref-9">Munkres JR (2000). Topology, second edition. Prentice Hall.</span></li>
 <li class="ref-item"><span class="ref-num">[10]</span><span id="ref-10">Nunes CO, Barriga EH (2025). Bioelectricity in morphogenesis. Annual Review of Cell and Developmental Biology 41, 187–208. <a href="https://doi.org/10.1146/annurev-cellbio-101323-032747">DOI ↗</a></span></li>
-<li class="ref-item"><span class="ref-num">[11]</span><span id="ref-11">Rodríguez M (2026). A spectral operator for cross-scale regime classification. ARC Framework (Adaptive Regime Classifier). Zenodo. <a href="https://doi.org/10.5281/zenodo.19079394">DOI ↗</a></span></li>
+<li class="ref-item"><span class="ref-num">[11]</span><span id="ref-11">Rodríguez M. (2026). The ARC Operator: Spectral Regime Classification Across Scales. Zenodo. <a href="https://doi.org/10.5281/zenodo.19079394">DOI ↗</a></span></li>
 <li class="ref-item"><span class="ref-num">[12]</span><span id="ref-12">Shrivastava A et al. (2024). Evolution of bioelectric membrane potentials: Implications in cancer pathogenesis and therapeutic strategies. Journal of Membrane Biology 257, 281–305. <a href="https://doi.org/10.1007/s00232-024-00323-2">DOI ↗</a></span></li>
 <li class="ref-item"><span class="ref-num">[13]</span><span id="ref-13">Strogatz SH (2018). Nonlinear Dynamics and Chaos, second edition. CRC Press.</span></li>
 <li class="ref-item"><span class="ref-num">[14]</span><span id="ref-14">Zhang G, Levin M (2025). Bioelectricity is a universal multifaced signaling cue in living organisms. Molecular Biology of the Cell 36, pe2. <a href="https://doi.org/10.1091/mbc.E23-08-0312">DOI ↗</a></span></li>
