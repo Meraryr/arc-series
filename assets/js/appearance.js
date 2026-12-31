@@ -59,7 +59,7 @@ const ArcInk=(()=>{
  const key='arc-series:white-background',root=document.documentElement;
  let saved=true;
  try{saved=localStorage.getItem(key)!=='no'}catch{}
- if(saved)root.dataset.theme='light';
+ if(!saved)delete root.dataset.theme;
  function update(light){
    const button=document.getElementById('appearance');
    if(light)root.dataset.theme='light';else delete root.dataset.theme;
