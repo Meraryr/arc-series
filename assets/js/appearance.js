@@ -54,12 +54,26 @@ const ArcInk=(()=>{
  return {light,context};
 })();
 
-// Apply the saved preference before first paint. Only an explicit Obsidian preference overrides white.
+// Keep theme choices within one collection, including when previews share a host.
 (()=>{
- const key='arc-series:white-background',root=document.documentElement;
- let saved=true;
- try{saved=localStorage.getItem(key)!=='no'}catch{}
- if(!saved)delete root.dataset.theme;
+ const site=new URL('../../',document.currentScript.src).pathname;
+ const key='arc-series:white-background:'+site,root=document.documentElement;
+ function readLight(){
+   try{return localStorage.getItem(key)!=='no'}catch{return true}
+ }
+ function remember(light){
+   try{localStorage.setItem(key,light?'yes':'no')}catch{}
+ }
+ // A direct light link selects white once. Reloads respect later toggle changes.
+ const url=new URL(location.href);
+ const openWhite=url.searchParams.get('theme')==='light';
+ if(openWhite){
+   remember(true);
+   url.searchParams.delete('theme');
+   try{history.replaceState(history.state,'',url.href)}catch{}
+ }
+ const lightAtStart=openWhite||readLight();
+ if(!lightAtStart)delete root.dataset.theme;
  function update(light){
    const button=document.getElementById('appearance');
    if(light)root.dataset.theme='light';else delete root.dataset.theme;
@@ -67,20 +81,22 @@ const ArcInk=(()=>{
    button.title=light?'Switch to Obsidian':'Switch to white';
    button.querySelector('span').textContent=light?'Obsidian':'White';
  }
+ function sync(){
+   const light=readLight();
+   if(light!==ArcInk.light()){
+     update(light);
+     window.dispatchEvent(new Event('arc-theme'));
+   }
+ }
  window.addEventListener('DOMContentLoaded',()=>{
-   update(saved);
+   update(lightAtStart);
    document.getElementById('appearance').addEventListener('click',()=>{
      const light=!ArcInk.light();
      update(light);
-     try{localStorage.setItem(key,light?'yes':'no')}catch{}
+     remember(light);
      window.dispatchEvent(new Event('arc-theme'));
    });
-   window.addEventListener('pageshow',e=>{
-     if(!e.persisted)return;
-     try{
-       const light=localStorage.getItem(key)!=='no';
-       if(light!==ArcInk.light()){update(light);window.dispatchEvent(new Event('arc-theme'))}
-     }catch{}
-   });
+   window.addEventListener('storage',e=>{if(e.key===key||e.key===null)sync()});
+   window.addEventListener('pageshow',e=>{if(e.persisted)sync()});
  });
 })();
