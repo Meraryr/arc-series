@@ -77,6 +77,6 @@ Open [the local Hub](http://127.0.0.1:8000/). HTML, CSS, JavaScript, Canvas and 
 
 ## Research and rights
 
-© 2025–2026 Merary Rodríguez · More Human Than Human Project
+[© 2025–2026 Merary Rodríguez · More Human Than Human Project](COPYRIGHT.md)
 
 The public site implements interactive explanations and disclosed calculations. The ARC, ARK and BrainChain Core research implementations remain proprietary. No additional reuse license is granted for original material. Consult the linked records for manuscript terms and the [third-party notices](THIRD_PARTY_NOTICES.md) for KaTeX and its fonts.

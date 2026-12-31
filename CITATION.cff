@@ -3,6 +3,8 @@ message: Cite the software revision used for the interactive experience. Cite th
   individual Zenodo records for the research.
 title: The ARC Series · Cross-Scale Regime Architecture (interactive collection)
 type: software
+version: "1.0.0"
+date-released: 2026-12-31
 authors:
 - given-names: Merary
   family-names: Rodríguez

@@ -2,7 +2,9 @@
 
 These milestones track website development. [Manuscript records](docs/CITATION.md) have their own publication histories.
 
-## Unreleased
+## [v1.0.0](https://github.com/Meraryr/arc-series/releases/tag/v1.0.0) · 2026-12-31
+
+- First versioned software release of the five interactive monographs. Document original rights and existing manuscript licenses.
 
 - Introduce the illustrated repository guide, software citation, instrument index, verification summary and dependency notices.
 - Give each appearance button a consistent action name, preserve Rodríguez in BibTeX and clarify the Hub and Paper I social descriptions.
