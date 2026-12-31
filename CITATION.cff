@@ -1,0 +1,55 @@
+cff-version: 1.2.0
+message: Cite the software revision used for the interactive experience. Cite the
+  individual Zenodo records for the research.
+title: The ARC Series · Cross-Scale Regime Architecture (interactive collection)
+type: software
+authors:
+- given-names: Merary
+  family-names: Rodríguez
+repository-code: https://github.com/Meraryr/arc-series
+url: https://meraryr.github.io/arc-series/
+references:
+- type: generic
+  title: 'The ARC Operator: Spectral Regime Classification Across Scales'
+  authors:
+  - given-names: Merary
+    family-names: Rodríguez
+  year: 2026
+  doi: 10.5281/zenodo.19079394
+  url: https://zenodo.org/doi/10.5281/zenodo.19079394
+- type: generic
+  title: 'Tripartite Constraint Architecture: Emergent Regime Formation in Cross-Scale
+    Bioelectric Systems'
+  authors:
+  - given-names: Merary
+    family-names: Rodríguez
+  year: 2026
+  doi: 10.5281/zenodo.19631245
+  url: https://zenodo.org/doi/10.5281/zenodo.19631245
+- type: generic
+  title: Mitochondrial Spectral Encoding as a Mechanism for Regime Restoration in
+    Cross-Scale Bioelectric Systems
+  authors:
+  - given-names: Merary
+    family-names: Rodríguez
+  year: 2026
+  doi: 10.5281/zenodo.19663793
+  url: https://zenodo.org/doi/10.5281/zenodo.19663793
+- type: generic
+  title: 'Cross-Scale Regime Architecture in Microbiome-Associated Genetic Variants:
+    An ARC Operator Application to Phenome-Wide Host–Microbiome Data'
+  authors:
+  - given-names: Merary
+    family-names: Rodríguez
+  year: 2026
+  doi: 10.5281/zenodo.20128668
+  url: https://zenodo.org/doi/10.5281/zenodo.20128668
+- type: generic
+  title: 'Cross-Scale Transition Dynamics: State-Dependent Thresholds in Coupled Biological
+    Systems'
+  authors:
+  - given-names: Merary
+    family-names: Rodríguez
+  year: 2026
+  doi: 10.5281/zenodo.23021634
+  url: https://zenodo.org/doi/10.5281/zenodo.23021634

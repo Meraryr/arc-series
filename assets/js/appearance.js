@@ -77,8 +77,8 @@ const ArcInk=(()=>{
  function update(light){
    const button=document.getElementById('appearance');
    if(light)root.dataset.theme='light';else delete root.dataset.theme;
-   button.setAttribute('aria-pressed',String(light));
    button.title=light?'Switch to Obsidian':'Switch to white';
+   button.setAttribute('aria-label',button.title);
    button.querySelector('span').textContent=light?'Obsidian':'White';
  }
  function sync(){
