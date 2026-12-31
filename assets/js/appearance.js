@@ -54,11 +54,11 @@ const ArcInk=(()=>{
  return {light,context};
 })();
 
-// Apply the saved preference before first paint. No preference means the release palette.
+// Apply the saved preference before first paint. Only an explicit Obsidian preference overrides white.
 (()=>{
  const key='arc-series:white-background',root=document.documentElement;
- let saved=false;
- try{saved=localStorage.getItem(key)==='yes'}catch{}
+ let saved=true;
+ try{saved=localStorage.getItem(key)!=='no'}catch{}
  if(saved)root.dataset.theme='light';
  function update(light){
    const button=document.getElementById('appearance');
@@ -78,7 +78,7 @@ const ArcInk=(()=>{
    window.addEventListener('pageshow',e=>{
      if(!e.persisted)return;
      try{
-       const light=localStorage.getItem(key)==='yes';
+       const light=localStorage.getItem(key)!=='no';
        if(light!==ArcInk.light()){update(light);window.dispatchEvent(new Event('arc-theme'))}
      }catch{}
    });
