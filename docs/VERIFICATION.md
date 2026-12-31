@@ -29,7 +29,7 @@ The following benchmarks summarize the publication reviews. The Paper II checks 
 
 Physical iPhone Safari and Android Chrome checks remain open for this revision, including native swipe, rotation and sustained animation performance. A complete keyboard and magnification review, VoiceOver, TalkBack and formal contrast and accessibility audits are also outstanding. Browser emulation alone cannot establish accessibility conformance.
 
-## v1.1.0 typography candidate
+## v1.1.0 typography verification
 
 The visual regression covered six routes in Chromium and WebKit at 320, 390 and 1360 CSS pixels, in White and Obsidian, with reduced motion. All 72 combinations loaded Space Grotesk Medium and Space Mono, reported upright title accents and had no recorded request failures, external font calls, browser errors, KaTeX errors or horizontal page overflow. The width check on selected headings, labels, buttons and outputs identified two pre-existing visually hidden Paper IV status elements. Their accessible presentation is unchanged.
 

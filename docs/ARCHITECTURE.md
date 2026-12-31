@@ -27,7 +27,7 @@ The count follows the numbered research links in each publication. Hero models, 
 
 ## Computational typography
 
-Each page loads [space.css](../assets/css/space.css) last among the stylesheets, before appearance.js. It owns the font faces and the shared type stacks. Space Grotesk 400, 500, 600 and 700 serve prose, headings and interface emphasis. Space Mono 400 and 700 serve instrument labels, values, provenance and metadata. The [local subsets and checksums](../assets/vendor/fonts/) require no remote font service. The upright title accent uses color and medium weight. Prose can synthesize italics for scientific emphasis. Platform fonts supply missing symbols. KaTeX retains its own fonts.
+Each page loads [space.css](../assets/css/space.css) last among the stylesheets, before appearance.js. Space Grotesk and Space Mono are the official ARC Series and More Human Than Human Project typefaces. Space Grotesk 400, 500, 600 and 700 serve prose, headings and interface emphasis. Space Mono 400 and 700 serve instrument labels, values, provenance and metadata. The [local subsets and checksums](../assets/vendor/fonts/) require no remote font service. The upright title accent uses color and medium weight. Prose can synthesize italics for scientific emphasis. Platform fonts supply missing symbols. KaTeX retains its own fonts.
 
 Canvas context font strings use the matching stacks in appearance.js. The shared readiness promise requests the annotation and reading faces and waits for the browser font set. Renderers repaint from current values without restarting playback or applying presets. SVG annotations use the CSS stack. The chart and instrument models are unchanged.
 
