@@ -21,7 +21,7 @@ function surface(el){
       c.beginPath();c.arc(x,y,r,0,tau);c.fill();c.shadowBlur=0;
     }
     function text(s,x,y,color=dim,align='left',size=11){
-      c.textAlign=align;c.font=size+'px "IBM Plex Mono",monospace';c.fillStyle=color;c.fillText(s,x,y);
+      c.textAlign=align;c.font=size+'px "Space Mono",ui-monospace,SFMono-Regular,Menlo,monospace';c.fillStyle=color;c.fillText(s,x,y);
     }
     function rect(x,y,a,b,color){c.fillStyle=color;c.fillRect(x,y,a,b)}
     function ring(x,y,r,color){c.beginPath();c.arc(x,y,r,0,tau);c.strokeStyle=color;c.lineWidth=1;c.stroke()}
@@ -358,6 +358,13 @@ const tours={
   kinetics:[0,1,8],
   mode:[1,5,8]
 };
+// Repaint annotations from the existing state, without calling refresh or advancing time.
+const annotationFonts = document.fonts && Promise.all([
+  document.fonts.load('400 12px "Space Mono"', '42 Hz · −'),
+  document.fonts.load('700 12px "Space Mono"'),
+  document.fonts.load('400 16px "Space Grotesk"'),
+  document.fonts.load('500 32px "Space Grotesk"')
+]).then(() => document.fonts.ready).catch(() => undefined);
 function lab(id,formula,note,model,draw){
   const root=$('#'+id+'-lab'),el=root.querySelector('canvas'),input=root.querySelector('input');
   const result=root.querySelector('.result'),paint=surface(el),key=input.name;
@@ -411,6 +418,7 @@ function lab(id,formula,note,model,draw){
   input.oninput=()=>{takeControl();refresh()};
   root.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>apply({[key]:b.dataset.set},false));
   Publication.instrument(root.id,()=>({[key]:+input.value}),apply);
+  if (annotationFonts) annotationFonts.then(render);
   refresh();new ResizeObserver(render).observe(el);window.addEventListener('arc-theme',()=>render());
 
 }
