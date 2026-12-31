@@ -12,7 +12,7 @@
     const L=40,T=35,W=w-L-24,H=h-80;
     const X=v=>L+(v-x0)/(x1-x0)*W,Y=v=>T+H-(v-y0)/(y1-y0)*H;
     const text=(s,x,y,col,align='center')=>{
-      g.fillStyle=col;g.font='11px monospace';g.textAlign=align;g.fillText(s,x,y);
+      g.fillStyle=col;g.font='11px ' + arcMono;g.textAlign=align;g.fillText(s,x,y);
     };
     function path(points,color,width=1,fill=false,dash=[]){
       g.beginPath();g.setLineDash(dash);
@@ -49,7 +49,7 @@
       if(fill){g.fillStyle=fill;g.fill()}
     }
     function label(t,x,y,col=ivory,align='left'){
-      g.fillStyle=col;g.textAlign=align;g.font='11px monospace';g.fillText(t,x,y);
+      g.fillStyle=col;g.textAlign=align;g.font='11px ' + arcMono;g.fillText(t,x,y);
     }
     function section(z){
       if(gain){
@@ -207,7 +207,7 @@
       if(changeView)changeView(s.surface===1);
       set(s);
     });
-    new ResizeObserver(draw).observe(c);window.addEventListener('arc-theme',()=>draw());draw();
+    new ResizeObserver(draw).observe(c);window.addEventListener('arc-theme',()=>draw());arcTypeReady.then(()=>draw());draw();
   }
 
   // A one-dimensional readout of the very same slice, with its original x scale.
@@ -215,7 +215,7 @@
     const g=ArcInk.context(c),y=c.clientHeight-39;
     g.restore();
     g.fillStyle='#080f19';g.fillRect(0,y-51,c.clientWidth,90);
-    g.textAlign='left';g.font='11px monospace';g.fillStyle=ivory;
+    g.textAlign='left';g.font='11px ' + arcMono;g.fillStyle=ivory;
     g.fillText(caption,12,y-26);
     g.textAlign='right';g.fillStyle=color;g.fillText(note,c.clientWidth-12,y-26);
     const x0=map(from),x1=map(to);
@@ -422,7 +422,7 @@
       '<polyline fill="none" points="'+points.slice(0,n+1).join(' ')+'" stroke="'+gold+'" stroke-width="2"/>',
       '<path d="M'+x(n)+' 5V57" stroke="'+gold+'" opacity=".65"/>',
       '<circle cx="'+x(n)+'" cy="'+y(gaps[n])+'" r="4" fill="'+gold+'"/>');
-    svg.innerHTML='<g font-family="monospace" font-size="10" fill="#bfcbd6">'+pieces.join('')+'</g>';
+    svg.innerHTML='<g style="font-family:var(--font-mono)" font-size="10" fill="#bfcbd6">'+pieces.join('')+'</g>';
     const guide=document.querySelector('#descent-guide');
     guide.textContent=n===0?'These are the six starting points after projection. Move Iteration to follow them toward the diamond.':
       gaps[n]===0?'All six paths have reached the minimum to numerical precision. The log plot places zero at its lower edge.':

@@ -4,7 +4,7 @@
 :is(a,button,canvas,summary):focus-visible{outline:2px solid var(--teal);outline-offset:4px}
 #overview,#papers,#architecture,#citations,#thesis{scroll-margin-top:var(--hud-h)}
 h1{font-size:min(6.55vw,103px)}
-.deck{font:clamp(23px,2.32vw,36px)/1.15 var(--font-serif);letter-spacing:-.03em;margin:14px 0 0;color:#eee6d9}
+.deck{font:clamp(23px,2.32vw,36px)/1.15 var(--font-sans);letter-spacing:-.03em;margin:14px 0 0;color:#eee6d9}
 .lead{max-width:43ch;margin:25px 0 0;font:clamp(16px,1.28vw,19px)/1.58 var(--font-sans);color:var(--champagne)}
 .actions .secondary,.cite-head button{background:transparent;color:var(--ivory);border:1px solid #dfbd805c}
 .actions .secondary:hover,.cite-head button:hover{border-color:var(--gold);color:var(--gold);background:none}
@@ -19,7 +19,7 @@ h1{font-size:min(6.55vw,103px)}
 #papers,main{padding:0 var(--edge)}
 #papers{padding-block:24px 48px}
 .shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:26px -1.3vw 0}
-.shelf a{padding:0 1.3vw;border-left:1px solid #ffffff22;font:clamp(18px,1.55vw,26px)/1.2 var(--font-serif);color:var(--ivory);text-decoration:none;letter-spacing:-.02em}
+.shelf a{padding:0 1.3vw;border-left:1px solid #ffffff22;font:clamp(18px,1.55vw,26px)/1.2 var(--font-sans);color:var(--ivory);text-decoration:none;letter-spacing:-.02em}
 .shelf a:first-child{border:none}
 .shelf img{display:block;width:100%;height:clamp(130px,11vw,186px);object-fit:contain;margin:7px 0 12px;transition:transform .35s}
 .shelf small,article small,.record-row small{display:flex;align-items:center;justify-content:space-between;font:12px/1.6 var(--font-mono);color:var(--gold);letter-spacing:.12em;text-transform:uppercase}
@@ -28,17 +28,17 @@ h1{font-size:min(6.55vw,103px)}
 .shelf a:is(:hover,:focus-visible) img{transform:scale(1.07)}
 main>section{padding:68px 0}
 main>section+section,footer{border-top:var(--hair)}
-h2{font:clamp(38px,4vw,64px)/1.1 var(--font-serif);letter-spacing:-.045em;margin:24px 0 34px}
+h2{font:clamp(38px,4vw,64px)/1.1 var(--font-sans);letter-spacing:-.045em;margin:24px 0 34px}
 h2 i{color:var(--gold)}
 .study{display:grid;grid-template-columns:32% 1fr;gap:7%;align-items:start}
 .steps{display:grid}
-.steps button{cursor:pointer;display:flex;align-items:center;gap:18px;color:var(--champagne);background:none;text-align:left;border:none;border-bottom:1px solid #ffffff26;padding:19px 12px;font:clamp(20px,1.9vw,30px) var(--font-serif)}
+.steps button{cursor:pointer;display:flex;align-items:center;gap:18px;color:var(--champagne);background:none;text-align:left;border:none;border-bottom:1px solid #ffffff26;padding:19px 12px;font:clamp(20px,1.9vw,30px) var(--font-sans)}
 .steps button b{width:44px;color:var(--gold);font:14px var(--font-mono)}
 .steps [aria-pressed=true]{background:linear-gradient(90deg,#dfbd8017,transparent);box-shadow:inset 2px 0 var(--gold);color:var(--ivory)}
 .steps button:hover{color:var(--gold)}
 article{max-width:690px}
 article small{color:var(--teal)}
-h3{font:clamp(30px,3vw,46px)/1.13 var(--font-serif);letter-spacing:-.03em;margin:12px 0}
+h3{font:clamp(30px,3vw,46px)/1.13 var(--font-sans);letter-spacing:-.03em;margin:12px 0}
 article p,details p{margin:14px 0 20px;line-height:1.55}
 article a,.cite-head button,details summary,footer{font:15px var(--font-sans)}
 article a,footer a,.record-row a{text-decoration:none}
@@ -51,7 +51,7 @@ details p{max-width:70ch;font-size:18px}
 .cite-head,footer{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .cite-head button{padding:14px 16px;border-radius:4px;cursor:pointer}
 .record-row{display:grid;grid-template-columns:6% 1fr 210px;gap:18px;padding:24px 0;align-items:center;border-top:1px solid #ffffff26}
-.record-row>a{font:clamp(19px,1.7vw,26px)/1.25 var(--font-serif);color:var(--ivory);max-width:53ch}
+.record-row>a{font:clamp(19px,1.7vw,26px)/1.25 var(--font-sans);color:var(--ivory);max-width:53ch}
 .record-row div{font:13px/1.9 var(--font-mono);text-align:right;color:var(--champagne)}
 .record-row div a{display:block}
 footer{padding:32px 0;color:var(--champagne)}

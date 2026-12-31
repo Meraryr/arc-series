@@ -301,7 +301,7 @@
     // Minimal metallic labels
     stages.forEach((st) => {
       ctx.fillStyle = '#e1bb7b';
-      ctx.font = (compact ? '10px' : '11px') + ' "IBM Plex Mono", monospace';
+      ctx.font = (compact ? '10px' : '11px') + ' ' + arcMono;
       ctx.textAlign = 'center';
       ctx.fillText(st.sym + ' · ' + st.sub, st.x, h - 12);
     });
@@ -453,7 +453,7 @@
       c.setLineDash([]);
       flare(x,y,17,rgb);
       c.fillStyle='rgb('+rgb+')';
-      c.font='italic '+ Math.max(.12,15/scale)+'px serif';
+      c.font='italic '+ Math.max(.12,15/scale)+'px ' + arcSans;
       c.fillText(label,x+.05,y-.04);
     }
     c.rotate(-.32);
@@ -652,7 +652,7 @@
       ctx.fillStyle = '#0b0a08';
       ctx.fillRect(mx - 20, my - 8, 40, 15);
       ctx.fillStyle = '#fff0d7';
-      ctx.font = '11px "IBM Plex Mono", monospace';
+      ctx.font = '11px ' + arcMono;
       ctx.textAlign = 'center';
       ctx.fillText(wgt.toFixed(2), mx, my + 3);
       ctx.restore();
@@ -673,7 +673,7 @@
       ctx.beginPath(); ctx.arc(n.x, n.y, nr, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
       ctx.fillStyle = '#fff0d7';
-      ctx.font = '10.5px "IBM Plex Mono", monospace';
+      ctx.font = '10.5px ' + arcMono;
       ctx.textAlign = 'center';
       ctx.fillText(n.id, n.x, n.y + 3.5);
     });
@@ -688,7 +688,7 @@
 
     // Matrix title
     ctx.fillStyle = '#e1bb7b';
-    ctx.font = '10.5px "IBM Plex Mono", monospace';
+    ctx.font = '10.5px ' + arcMono;
     ctx.textAlign = 'center';
     ctx.fillText('M = M^T (disclosed 3x3 example)', matCx, matCy - halfH - 10);
 
@@ -710,7 +710,7 @@
     ctx.lineTo(matCx + halfW - 8, matCy + halfH);
     ctx.stroke();
 
-    ctx.font = (compact ? '11.5px' : '12.5px') + ' "IBM Plex Mono", monospace';
+    ctx.font = (compact ? '11.5px' : '12.5px') + ' ' + arcMono;
     for (let i = 0; i < 3; i++) {
       for (let j = 0; j < 3; j++) {
         const vx = matCx + (j - 1) * cellW;
@@ -858,7 +858,7 @@
 
       ctx.fillStyle = colors[k];
       ctx.beginPath(); ctx.arc(tip.x, tip.y, k === 2 ? 5.0 : 3.8, 0, Math.PI * 2); ctx.fill();
-      ctx.font = '11.5px "IBM Plex Mono", monospace';
+      ctx.font = '11.5px ' + arcMono;
       ctx.textAlign = 'left';
       ctx.fillText(labels[k], tip.x + 8, tip.y + 4);
       ctx.restore();
@@ -882,7 +882,7 @@
         ctx.beginPath(); ctx.arc(pTip.x, pTip.y, k === 2 ? 4.6 : 2.9, 0, Math.PI * 2); ctx.fill();
         if (k === 2) {
           ctx.fillStyle = '#fff0d7';
-          ctx.font = '11px "IBM Plex Mono", monospace';
+          ctx.font = '11px ' + arcMono;
           ctx.fillText('v₃′', pTip.x + 8, pTip.y - 5);
         }
         ctx.restore();
@@ -917,7 +917,7 @@
     if (!compact) {
       const sx = w * 0.74;
       ctx.fillStyle = '#e1bb7b';
-      ctx.font = '10.5px "IBM Plex Mono", monospace';
+      ctx.font = '10.5px ' + arcMono;
       ctx.textAlign = 'left';
       ctx.fillText('COMPUTED SPECTRUM', sx, 42);
       for (let k = 2; k >= 0; k--) {
@@ -1047,7 +1047,7 @@
     ctx.fillStyle='#526071';ctx.fillRect(24,h-18,w-48,2);
     ctx.fillStyle='#e1bb7b75';ctx.fillRect(axis(-illustrativeBand),h-22,axis(illustrativeBand)-axis(-illustrativeBand),10);
     ctx.fillStyle=reg.color;ctx.beginPath();ctx.arc(axis(fig1A),h-17,5,0,Math.PI*2);ctx.fill();
-    ctx.font='12px monospace';ctx.textAlign='center';ctx.fillText('−',12,h-13);ctx.fillText('+',w-12,h-13);
+    ctx.font='12px ' + arcMono;ctx.textAlign='center';ctx.fillText('−',12,h-13);ctx.fillText('+',w-12,h-13);
     if (aValLabel) aValLabel.textContent = 'A(ω) = ' + (fig1A >= 0 ? '+' : '') + fig1A.toFixed(2);
     if (fig1Readout) {
       fig1Readout.textContent = reg.name + ' · ' + (reg.name === 'BOUND' ? 'A(ω) < 0' : reg.name === 'FREE' ? 'A(ω) > 0' : 'A(ω) ≈ 0');
@@ -1262,7 +1262,7 @@
         const x = xK(lk);
         ctx.beginPath(); ctx.moveTo(x + 0.5, padT); ctx.lineTo(x + 0.5, padT + ph); ctx.stroke();
         ctx.fillStyle = '#acbaca';
-        ctx.font = '11px "IBM Plex Mono", monospace';
+        ctx.font = '11px ' + arcMono;
         ctx.textAlign = 'center';
         ctx.fillText('10^' + lk, Math.min(x,w-18), padT + ph + 14);
       }
@@ -1270,7 +1270,7 @@
         const y = yF(lf);
         ctx.beginPath(); ctx.moveTo(padL, y + 0.5); ctx.lineTo(w - padR, y + 0.5); ctx.stroke();
         ctx.fillStyle = '#acbaca';
-        ctx.font = '11px "IBM Plex Mono", monospace';
+        ctx.font = '11px ' + arcMono;
         ctx.textAlign = 'right';
         ctx.fillText('10^' + lf, padL - 6, y + 3.5);
       }
@@ -1347,7 +1347,7 @@
       ctx.strokeStyle = 'rgba(225, 187, 123, 0.34)';
       ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ph); ctx.lineTo(w - padR, padT + ph); ctx.stroke();
 
-      ctx.font = '11px "IBM Plex Mono", monospace';
+      ctx.font = '11px ' + arcMono;
       ctx.fillStyle='#090f16ea';
       ctx.fillRect(padL+3,padT+2,114,17);
       ctx.fillRect(w-padR-135,padT+(compact?19:2),135,17);
@@ -1382,7 +1382,7 @@
       ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ph); ctx.stroke();
 
       ctx.fillStyle = '#e1bb7b';
-      ctx.font = '10.5px "IBM Plex Mono", monospace';
+      ctx.font = '10.5px ' + arcMono;
       ctx.textAlign = 'left';
       ctx.fillText('Relative · 1/n²', 12, 16);
       ctx.fillText('Hz · log', w-67, 16);
@@ -1405,7 +1405,7 @@
         ctx.beginPath(); ctx.moveTo(padL + 4, y); ctx.lineTo(w - padR - 4, y); ctx.stroke();
 
         ctx.fillStyle = '#b5a894';
-        ctx.font = '11px "IBM Plex Mono", monospace';
+        ctx.font = '11px ' + arcMono;
         ctx.textAlign = 'right';
         ctx.fillText('n=' + n, padL - 6, y + 3.5);
 
@@ -1425,7 +1425,7 @@
       });
 
       ctx.fillStyle = '#acbaca';
-      ctx.font = '9.5px "IBM Plex Mono", monospace';
+      ctx.font = '9.5px ' + arcMono;
       ctx.textAlign = 'center';
       ctx.fillText('ω_n = (D / a₀²) · (1 / n²)', w / 2, h - 8);
     }
@@ -1632,7 +1632,7 @@
           const x = xOf(rx);
           ctx.beginPath(); ctx.moveTo(x + 0.5, padT); ctx.lineTo(x + 0.5, padT + ph); ctx.stroke();
           ctx.fillStyle = '#acbaca';
-          ctx.font = '11px "IBM Plex Mono", monospace';
+          ctx.font = '11px ' + arcMono;
           ctx.textAlign = 'center';
           ctx.fillText(rx.toFixed(1) + 'x', x, padT + ph + 14);
         });
@@ -1640,7 +1640,7 @@
           const y = yOf(ry);
           ctx.beginPath(); ctx.moveTo(padL, y + 0.5); ctx.lineTo(w - padR, y + 0.5); ctx.stroke();
           ctx.fillStyle = '#acbaca';
-          ctx.font = '11px "IBM Plex Mono", monospace';
+          ctx.font = '11px ' + arcMono;
           ctx.textAlign = 'right';
           ctx.fillText(ry + 'x', padL - 6, y + 3.5);
         });
@@ -1723,7 +1723,7 @@
         ctx.strokeStyle = 'rgba(225, 187, 123, 0.34)';
         ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ph); ctx.lineTo(w - padR, padT + ph); ctx.stroke();
 
-        ctx.font = '11px "IBM Plex Mono", monospace';
+        ctx.font = '11px ' + arcMono;
         ctx.fillStyle = '#68b89e';
         ctx.textAlign = 'right';
         ctx.fillText('D₂/D₁ ¼–4 · dashed = 1', w - padR - 6, padT - 8);
@@ -1750,7 +1750,7 @@
           const x = xL(d);
           ctx.beginPath(); ctx.moveTo(x + 0.5, padT); ctx.lineTo(x + 0.5, padT + ph); ctx.stroke();
           ctx.fillStyle = '#acbaca';
-          ctx.font = '11px "IBM Plex Mono", monospace';
+          ctx.font = '11px ' + arcMono;
           ctx.textAlign = 'center';
           ctx.fillText('10^' + d, x, padT + ph + 14);
         });
@@ -1758,7 +1758,7 @@
           const y = yL(d);
           ctx.beginPath(); ctx.moveTo(padL, y + 0.5); ctx.lineTo(w - padR, y + 0.5); ctx.stroke();
           ctx.fillStyle = '#acbaca';
-          ctx.font = '11px "IBM Plex Mono", monospace';
+          ctx.font = '11px ' + arcMono;
           ctx.textAlign = 'right';
           ctx.fillText('10^' + d, padL - 6, y + 3.5);
         });
@@ -1767,7 +1767,7 @@
         ctx.fillStyle = 'rgba(104, 184, 158, 0.13)';
         ctx.fillRect(dg1, padT, dg2 - dg1, ph);
         ctx.fillStyle = 'rgba(104, 184, 158, 0.88)';
-        ctx.font = '9px "IBM Plex Mono", monospace';
+        ctx.font = '9px ' + arcMono;
         ctx.textAlign = 'center';
         ctx.fillText('Comparison', (dg1 + dg2) / 2, padT + 13);
         ctx.fillText('10^-7..10^-4 m', (dg1 + dg2) / 2, padT + 24);
@@ -1780,7 +1780,7 @@
         ctx.fillStyle = '#fff0d7';
         ctx.beginPath(); ctx.arc(xL(-15), yL(logYOf(-15)), 4, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#e8dfd0';
-        ctx.font = '9.5px "IBM Plex Mono", monospace';
+        ctx.font = '9.5px ' + arcMono;
         ctx.textAlign = 'left';
         ctx.fillText('Extrapolation', xL(-15) + 8, yL(logYOf(-15)) + 12);
 
@@ -1804,7 +1804,7 @@
         ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ph); ctx.lineTo(w - padR, padT + ph); ctx.stroke();
 
         ctx.fillStyle = '#b5a894';
-        ctx.font = '11px "IBM Plex Mono", monospace';
+        ctx.font = '11px ' + arcMono;
         ctx.textAlign = 'center';
         ctx.fillText('Characteristic length a_0 (m)', padL + pw / 2, h - 6);
 
@@ -1918,7 +1918,7 @@
       arc(r,Math.min(end,unity),Math.max(end,unity),gold,3);
       ctx.save();ctx.shadowBlur=10;ctx.shadowColor=gold;
       point(r,end,gold,4.5);ctx.restore();
-      ctx.font='11px "IBM Plex Mono", monospace';ctx.textAlign='center';
+      ctx.font='11px ' + arcMono;ctx.textAlign='center';
       ctx.fillStyle=teal;
       ctx.fillText(relative ? 'LENGTH  '+relLenRatio.toFixed(2)+'×' : 'LENGTH  10^'+currentLogA0.toFixed(1)+' m',cx,15);
       const label=ratio<.01||ratio>=1000?ratio.toExponential(2):ratio.toFixed(2);
@@ -2172,6 +2172,7 @@
     Publication.animate(reticleCanvas,dt=>{drawFig3(true,dt);});
     window.addEventListener('resize',renderAll);
     window.addEventListener('arc-theme',renderAll);
+    arcTypeReady.then(renderAll);
   }
   let referencePhase=0, samplePhase=0;
   function renderAll(){

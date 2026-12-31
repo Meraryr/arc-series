@@ -2,7 +2,7 @@
 .model-bar{bottom:1%}
 .refs{overflow-wrap:anywhere}
 .refs li{margin-bottom:16px;scroll-margin-top:90px}
-.paper-section h3{font:normal clamp(24px,3vw,31px) var(--font-serif);color:var(--champagne);margin-top:40px}
+.paper-section h3{font:normal clamp(24px,3vw,31px) var(--font-sans);color:var(--champagne);margin-top:40px}
 .instrument-plate{margin-bottom:22px}
 .plot-stage canvas{cursor:ew-resize}
 #guide,.presets [aria-pressed=true]{border-color:var(--gold);color:var(--gold)}

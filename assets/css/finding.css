@@ -1,6 +1,6 @@
 .finding{display:flex;align-items:center;gap:12px;margin:12px 0;flex-wrap:wrap}
 .finding .ctrl-btn{color:var(--gold);min-height:44px;border-color:var(--gold-hairline);font-size:12px}
-.finding span:not(:empty){flex:1 1 240px;color:var(--ivory);font:16px/1.38 var(--font-serif)}
+.finding span:not(:empty){flex:1 1 240px;color:var(--ivory);font:16px/1.38 var(--font-sans)}
 .finding span:empty{display:none}
 .finding button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media(max-width:500px){

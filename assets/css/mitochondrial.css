@@ -1,4 +1,4 @@
-.sub {font:clamp(19px,1.7vw,26px)/1.35 var(--font-serif);max-width:24em;margin-top:16px;color:var(--champagne)}
+.sub {font:clamp(19px,1.7vw,26px)/1.35 var(--font-sans);max-width:24em;margin-top:16px;color:var(--champagne)}
 h1{font-size:min(4.45vw,69px)}
 .model canvas {left:-3%;width:106%}
 .paper-body,.instrument-plate {min-width:0}

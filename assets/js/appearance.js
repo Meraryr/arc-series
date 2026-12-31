@@ -100,3 +100,14 @@ const ArcInk=(()=>{
    window.addEventListener('pageshow',e=>{if(e.persisted)sync()});
  });
 })();
+
+// Canvas font syntax cannot resolve CSS variables.
+const arcMono = '"Space Mono",ui-monospace,SFMono-Regular,Menlo,monospace';
+const arcSans = '"Space Grotesk",system-ui,-apple-system,BlinkMacSystemFont,sans-serif';
+// Repaint annotations from the existing state, without calling refresh or advancing time.
+const arcTypeReady = document.fonts ? Promise.all([
+  document.fonts.load('400 12px "Space Mono"', '42 Hz · −'),
+  document.fonts.load('700 12px "Space Mono"'),
+  document.fonts.load('400 16px "Space Grotesk"'),
+  document.fonts.load('500 32px "Space Grotesk"')
+]).then(() => document.fonts.ready).catch(() => undefined) : Promise.resolve();

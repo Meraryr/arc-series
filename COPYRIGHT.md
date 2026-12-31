@@ -35,3 +35,5 @@ KaTeX 0.16.11, including auto-render and stylesheets, is distributed under the M
 The bundled KaTeX fonts are distributed under the SIL Open Font License 1.1. Copyright © 2009–2010 Design Science, Inc. and © 2014–2018 Khan Academy. Retain the copyright notices and license with redistributed fonts. Observe the reserved font names, restrictions on selling fonts by themselves and other conditions in the full license.
 
 The complete notices are included in [KaTeX LICENSE](assets/vendor/katex/LICENSE) and [font OFL.txt](assets/vendor/katex/fonts/OFL.txt). See [third-party notices](THIRD_PARTY_NOTICES.md) for the component inventory. These licenses apply to the respective third-party materials.
+
+Space Grotesk © 2020 The Space Grotesk Project Authors and Space Mono © 2016 The Space Mono Project Authors are distributed under the SIL Open Font License 1.1. Retain the [Space Grotesk notice](assets/vendor/fonts/space-grotesk-OFL.txt) and [Space Mono notice](assets/vendor/fonts/space-mono-OFL.txt) with redistributed font files. These font terms do not change the ownership or licensing of the surrounding work.

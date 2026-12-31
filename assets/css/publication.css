@@ -3,13 +3,11 @@
   --obsidian:#090c10; --surface:#10151b; --ivory:#f6f1e6; --ink:#dfded8;
   --champagne:#bcbcb9; --ink-subtle:#a6abb2; --gold:#dfbd80;
   --gold-dim:#c3a571; --hud-h:74px; --edge:max(6vw,(100vw - 1360px)/2);
-  --font-sans:Arial,sans-serif; --font-serif:Georgia,'Times New Roman',serif;
-  --font-mono:'Liberation Mono',monospace;
 }
 body {font-size:20px}
 .hud-bar {background:#090c10ed; padding:0 var(--edge);text-transform:none;letter-spacing:normal}
 .mast,.hud-right a {text-decoration:none;color:var(--ivory)}
-.mast {display:flex;align-items:center;gap:14px;font:22px var(--font-serif);letter-spacing:-.7px}
+.mast {display:flex;align-items:center;gap:14px;font:22px var(--font-sans);letter-spacing:-.7px}
 .mast svg,.hud-right a:hover {color:var(--gold)}
 .hud-right {gap:clamp(20px,3vw,48px);font:14px var(--font-sans)}
 .hud-right a {color:#d9d9d6}
@@ -23,7 +21,7 @@ body {font-size:20px}
 .eyebrow:before {width:40px}
 h1 {font-size:min(4.75vw,73px);line-height:1.055;letter-spacing:-.046em;white-space:nowrap}
 h1 i {color:var(--gold);font-weight:400}
-.byline {margin:26px 0 4px;font:18px var(--font-serif);color:var(--ivory)}
+.byline {margin:26px 0 4px;font:18px var(--font-sans);color:var(--ivory)}
 .byline span {margin-left:6px;color:var(--champagne)}
 .record {font:12px var(--font-mono);letter-spacing:.04em;text-decoration:none}
 .actions,.model-bar,.tools,.tools>div,.rule,.directory small {display:flex;align-items:center;gap:12px}
@@ -37,7 +35,7 @@ h1 i {color:var(--gold);font-weight:400}
 .model canvas:active {cursor:grabbing}
 .model-bar {position:absolute;bottom:5%;width:100%;justify-content:center;gap:9px;color:var(--gold);font-size:17px}
 .model-bar > small:first-child {border-left:0;padding-left:0}
-.byline .timeline {display:block;margin:5px 0 0;font:15px/1.45 var(--font-serif)}
+.byline .timeline {display:block;margin:5px 0 0;font:15px/1.45 var(--font-sans)}
 .byline .timeline span {margin:0;white-space:nowrap}
 .model-bar small {font:11px var(--font-mono);color:#b4bdc7;margin:0 8px;padding-left:16px;border-left:1px solid #ffffff40}
 .model-bar button {border-radius:50%;background:#11171f;color:var(--ivory);border:1px solid #ffffff40;width:35px;height:35px;font-size:18px;cursor:pointer}
@@ -46,7 +44,7 @@ h1 i {color:var(--gold);font-weight:400}
 .rule {gap:20px}
 .rule:after {content:"";height:1px;background:var(--gold-hairline);flex:1}
 .directory {display:grid;grid-template-columns:repeat(4,1fr);margin-top:28px}
-.directory a {font:clamp(19px,1.7vw,26px) var(--font-serif);letter-spacing:-.02em;color:var(--ivory);text-decoration:none;padding:0 2.1vw;border-left:1px solid #ffffff26}
+.directory a {font:clamp(19px,1.7vw,26px) var(--font-sans);letter-spacing:-.02em;color:var(--ivory);text-decoration:none;padding:0 2.1vw;border-left:1px solid #ffffff26}
 .directory a:first-child {padding-left:0;border:0}
 .directory a:last-child {padding-right:0}
 .directory small,.tools {justify-content:space-between}
@@ -57,13 +55,13 @@ h1 i {color:var(--gold);font-weight:400}
 main {border-top:1px solid var(--gold-hairline)}
 .reading {margin:60px auto 0;width:min(760px,90vw)}
 .abstract-plate {border:none;padding:0}
-.plate-kicker,.paper-section h2 {font:36px var(--font-serif);text-transform:none;color:var(--ivory);letter-spacing:-.03em}
+.plate-kicker,.paper-section h2 {font:36px var(--font-sans);text-transform:none;color:var(--ivory);letter-spacing:-.03em}
 .monograph-layout {max-width:1420px}
 .paper-section> :is(p,h2,h3,.prop-card,.ip-plate,.boundary-plate,.eq-plate,.ref-list) {max-width:760px;margin-inline:auto}
 @media(min-width:1180px){.monograph-layout {grid-template-columns:200px minmax(0,1fr);gap:36px}}
 .instrument-plate {margin:54px 0}
 .tools {margin-bottom:20px;flex-wrap:wrap}
-.tools h3 {margin:0;font:30px var(--font-serif)}
+.tools h3 {margin:0;font:30px var(--font-sans)}
 .tools>div {gap:6px;flex-wrap:wrap}
 .plot-stage {background:radial-gradient(ellipse,#16212e,#0b1016 86%);box-shadow:none;border-radius:2px}
 .plot-canvas {height:clamp(360px,34vw,480px)}
@@ -196,7 +194,7 @@ main .katex:not(.eq-scroll *) {font-size:1.04em}
 /* Shared end matter. Keep the native disclosure and fragment destinations. */
 .scientific-notes {border-block:1px solid #d9ba7545;margin:2rem auto;max-width:100%;overflow-wrap:anywhere}
 .scientific-notes,.scientific-notes [id] {scroll-margin-top:110px}
-.scientific-notes>summary {font:22px/1.4 var(--font-serif);padding:16px 0}
+.scientific-notes>summary {font:22px/1.4 var(--font-sans);padding:16px 0}
 .scientific-notes small {display:inline-block;font:12px/1.6 var(--font-mono);color:var(--champagne);margin-inline-start:12px}
 .scientific-notes p {font:15px/1.65 var(--font-sans);margin:0 0 1em}
 .scientific-notes pre {white-space:pre-wrap;font-size:12px}

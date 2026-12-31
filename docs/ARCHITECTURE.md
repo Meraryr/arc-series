@@ -24,3 +24,11 @@ The count follows the numbered research links in each publication. Hero models, 
 ## Artwork and sources
 
 [Scientific figures](../assets/figures/) accompany the papers. [Collection images](../assets/collection/) and [social cards](../assets/og/) serve different publishing contexts. The [README plates](artwork/) use stills from the site's own six reduced-motion canvases with the Hub mark and editorial typography. The banner has wide and compact compositions. GitHub can select a light or dark still using picture sources. These static plates have no instrument state or quantitative scale.
+
+## Computational typography
+
+Each page loads [space.css](../assets/css/space.css) last among the stylesheets, before appearance.js. It owns the font faces and the shared type stacks. Space Grotesk 400, 500, 600 and 700 serve prose, headings and interface emphasis. Space Mono 400 and 700 serve instrument labels, values, provenance and metadata. The [local subsets and checksums](../assets/vendor/fonts/) require no remote font service. The upright title accent uses color and medium weight. Prose can synthesize italics for scientific emphasis. Platform fonts supply missing symbols. KaTeX retains its own fonts.
+
+Canvas context font strings use the matching stacks in appearance.js. The shared readiness promise requests the annotation and reading faces and waits for the browser font set. Renderers repaint from current values without restarting playback or applying presets. SVG annotations use the CSS stack. The chart and instrument models are unchanged.
+
+The repository plates and six social images reuse the original illustrations with retypeset captions. [Project identity assets](identity/) preserve the separate square emblem and supply reusable portfolio tokens.

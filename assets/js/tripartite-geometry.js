@@ -74,7 +74,7 @@
       if(z>0)for(const p of face.slice(0,4))glow(p[0],p[1],7,c+'65');
       for(const [x,y] of face)dot(x,y,2,'#fff5d8');
     }
-    ctx.font='italic '+Math.max(15,R*.09)+'px Georgia';ctx.textAlign='center';
+    ctx.font='italic '+Math.max(15,R*.09)+'px ' + arcSans;ctx.textAlign='center';
     ctx.fillStyle='#fffbe8';ctx.fillText('Γ',0,5);
     ['s','f','a'].forEach((s,i)=>{
       const a=(-.5+2*i/3)*Math.PI;
@@ -95,5 +95,5 @@
   };
   document.querySelector('#home-view').onclick=reset;
   Publication.animate(canvas,dt=>{if(!drag){rotate(.075*dt,0)}});
-  new ResizeObserver(draw).observe(canvas);window.addEventListener('arc-theme',()=>draw());draw();
+  new ResizeObserver(draw).observe(canvas);window.addEventListener('arc-theme',()=>draw());arcTypeReady.then(()=>draw());draw();
 })();

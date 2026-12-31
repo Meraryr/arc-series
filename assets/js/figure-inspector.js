@@ -24,7 +24,7 @@ const FigureInspector = ({canvas, source, plot, frame, pixelX, setup}) => {
     if(!image.naturalWidth) return;
     const gold='#e5be7d',teal='#70d6c2',blue='#95bfff',ink='#f4eedf';
     function label(s,x,y,color,align='left',size=12){
-      ctx.fillStyle=color;ctx.textAlign=align;ctx.font=size+'px monospace';ctx.fillText(s,x,y);
+      ctx.fillStyle=color;ctx.textAlign=align;ctx.font=size+'px ' + arcMono;ctx.fillText(s,x,y);
     }
     function line(x,y,u,v,color,width=1){
       ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke();

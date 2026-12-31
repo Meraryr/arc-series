@@ -20,7 +20,7 @@ function surface(el){
       c.beginPath();c.arc(x,y,r,0,tau);c.fill();c.shadowBlur=0;
     }
     function text(s,x,y,color=dim,align='left',size=11){
-      c.textAlign=align;c.font=size+'px "IBM Plex Mono",monospace';c.fillStyle=color;c.fillText(s,x,y);
+      c.textAlign=align;c.font=size+'px ' + arcMono;c.fillStyle=color;c.fillText(s,x,y);
     }
     function rect(x,y,a,b,color){c.fillStyle=color;c.fillRect(x,y,a,b)}
     function ring(x,y,r,color){c.beginPath();c.arc(x,y,r,0,tau);c.strokeStyle=color;c.lineWidth=1;c.stroke()}
@@ -259,6 +259,7 @@ function lab(id,formula,note,names,summary,draw){
    choose(Math.round(min+(max-min)*(e.clientX-box.left)/box.width));
  },()=>true);
  Publication.instrument(id+'-lab',()=>({step:+input.value}),s=>choose(s.step));
+ arcTypeReady.then(()=>render(g=>draw(g,+input.value,progress)));
  new ResizeObserver(refresh).observe(el);window.addEventListener('arc-theme',()=>refresh());refresh();
 }
 

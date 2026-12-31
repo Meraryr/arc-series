@@ -28,3 +28,13 @@ The following benchmarks summarize the publication reviews. The Paper II checks 
 ## Outstanding checks
 
 Physical iPhone Safari and Android Chrome checks remain open for this revision, including native swipe, rotation and sustained animation performance. A complete keyboard and magnification review, VoiceOver, TalkBack and formal contrast and accessibility audits are also outstanding. Browser emulation alone cannot establish accessibility conformance.
+
+## v1.1.0 typography candidate
+
+The visual regression covered six routes in Chromium and WebKit at 320, 390 and 1360 CSS pixels, in White and Obsidian, with reduced motion. All 72 combinations loaded Space Grotesk Medium and Space Mono, reported upright title accents and had no recorded request failures, external font calls, browser errors, KaTeX errors or horizontal page overflow. The width check on selected headings, labels, buttons and outputs identified two pre-existing visually hidden Paper IV status elements. Their accessible presentation is unchanged.
+
+Chromium at 390px compared initial and adjusted share parameters against v1.0.0 for 23 controls across the 21 principal instruments and two supporting views. The first range in each panel was set to 62% of its span with native rounding. Papers I and II also used 31% for supplementary readout comparisons. The recorded values matched. One share state per paper was reopened with a simulated clipboard. Keyboard checks opened the menus and switched appearance. The Hub retained Obsidian on reload and respected a direct White link. Each paper's guide was started. At 320px all five papers drew Canvas labels in Space Mono and the Paper II gap history SVG used the same stack. Wide equations in the sampled scroll containers retained local scrolling.
+
+The six HTML documents match the v1.0.0 baseline byte for byte after removing the single new stylesheet link. This preserves the text, equations, citations and DOI destinations. The original figure assets and KaTeX distribution are unchanged. The comparison checks link preservation, without testing external resolver availability.
+
+These browser checks do not cover every animation frame, input combination, glyph fallback, clipping condition or guide sequence. Physical iPhone and Android checks, assistive technology testing, platform banner cropping and native clipboard permissions remain open.

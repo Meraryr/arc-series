@@ -34,9 +34,6 @@
   --regime-bound-border: rgba(209, 110, 90, 0.40);
 
   --hud-h: 36px;
-  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --measure: 760px;
   --wide-measure: 1100px;
@@ -60,7 +57,7 @@ body {
   padding: var(--hud-h) 0 0;
   background: var(--obsidian);
   color: var(--ink);
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 18px;
   line-height: 1.72;
   -webkit-font-smoothing: antialiased;
@@ -412,7 +409,7 @@ h1, h2, h3, h4 {
 }
 
 h1 {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(30px, 4.4vw, 52px);
   line-height: 1.12;
   letter-spacing: -0.02em;
@@ -1417,7 +1414,7 @@ table.sci-table td.mono {
 }
 
 .card-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 21px;
   line-height: 1.24;
   color: var(--ivory);

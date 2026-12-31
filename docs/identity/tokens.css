@@ -1,0 +1,9 @@
+:root {
+ --font-sans:'Space Grotesk',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+ --font-mono:'Space Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+ --display-weight:500; --display-tracking:-.025em; --reading-weight:400;
+ --background:#fff; --title:#19292d; --text:#29393b; --accent:#855d26; --teal:#11695f;
+}
+[data-theme="obsidian"] {
+ --background:#090c10; --title:#f6f1e6; --text:#dfded8; --accent:#dfbd80; --teal:#80d6c5;
+}

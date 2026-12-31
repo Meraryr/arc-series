@@ -21,7 +21,7 @@ function surface(el){
       c.beginPath();c.arc(x,y,r,0,tau);c.fill();c.shadowBlur=0;
     }
     function text(s,x,y,color=dim,align='left',size=11){
-      c.textAlign=align;c.font=size+'px "IBM Plex Mono",monospace';c.fillStyle=color;c.fillText(s,x,y);
+      c.textAlign=align;c.font=size+'px ' + arcMono;c.fillStyle=color;c.fillText(s,x,y);
     }
     function rect(x,y,a,b,color){c.fillStyle=color;c.fillRect(x,y,a,b)}
     function ring(x,y,r,color){c.beginPath();c.arc(x,y,r,0,tau);c.strokeStyle=color;c.lineWidth=1;c.stroke()}
@@ -359,6 +359,7 @@ function lab(name,formula,note,read,draw,steps){
   if(living)root.querySelector('[data-reset]').addEventListener('click',()=>{
     sequence=true;scene.time=scene.turn=progress=0;pose(1);render();
   });
+  arcTypeReady.then(render);
   refresh();new ResizeObserver(render).observe(el);window.addEventListener('arc-theme',()=>render());
 }
 lab('variants',tex`d(v)=\sum_{j=1}^{13}\mathbf{1}[v_j=v]`,

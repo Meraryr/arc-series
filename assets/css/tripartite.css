@@ -1,5 +1,5 @@
 /* Scope publication-specific layout without changing the master. */
-#top .subtitle-ii {font:clamp(16px,1.46vw,22px)/1.4 var(--font-serif);max-width:34ch;margin:17px 0 0;color:var(--champagne)}
+#top .subtitle-ii {font:clamp(16px,1.46vw,22px)/1.4 var(--font-sans);max-width:34ch;margin:17px 0 0;color:var(--champagne)}
 #top .byline {margin-top:18px}
 #top .model canvas {width:110%;left:-5%;height:90%}
 #top .model-bar {bottom:3%}
